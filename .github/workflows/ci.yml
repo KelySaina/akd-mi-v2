@@ -86,7 +86,7 @@ jobs:
       - name: Build
         working-directory: frontend
         env:
-          NEXT_PUBLIC_API_URL: http://localhost:4100
+          NEXT_PUBLIC_API_URL: http://localhost:14100
         run: npm run build
 
   # Deploy over SSH, like the other stacks on this host. The previous version of

@@ -39,7 +39,7 @@ model Instance {
   city          String?
   country       String?
   logoUrl       String?
-  publicUrl     String?       // e.g. http://localhost:3100
+  publicUrl     String?       // e.g. http://localhost:13100
   apiUrl        String?
   status        InstanceStatus @default(PROVISIONING)
   isPublished   Boolean       @default(false)

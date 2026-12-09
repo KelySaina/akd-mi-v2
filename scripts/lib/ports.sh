@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Port allocation helpers
 # Each instance gets a 10-port window starting at BASE.
-# Instance N (0-indexed) uses: WEB=3100+N*10, API=4100+N*10, DB=5100+N*10,
-#                              REDIS=6100+N*10, MINIO=7100+N*10, MINIO_UI=7101+N*10
+# Instance N (0-indexed) uses: WEB=13100+N*10, API=14100+N*10, DB=15100+N*10,
+#                              REDIS=16100+N*10, MINIO=17100+N*10, MINIO_UI=17101+N*10
 
-WEB_BASE=3100
-API_BASE=4100
-DB_BASE=5100
-REDIS_BASE=6100
-MINIO_BASE=7100
+WEB_BASE=13100
+API_BASE=14100
+DB_BASE=15100
+REDIS_BASE=16100
+MINIO_BASE=17100
 
 count_instances() {
     local n=0
