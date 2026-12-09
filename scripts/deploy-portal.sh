@@ -54,6 +54,11 @@ preflight() {
        JWT_SECRET and PORTAL_DB_PASSWORD at minimum, or the portal boots with
        the placeholder values from the example."
 
+  # Pull in keys .env.example gained since portal/.env was written (append-only,
+  # never overwrites). Without this, a new setting such as AKDMI_BASE_DOMAIN stays
+  # silently unset on the server until someone notices instances have no hostnames.
+  bash ./scripts/sync-env.sh portal || true
+
   for key in JWT_SECRET PORTAL_DB_PASSWORD; do
     v="$(read_env "$key")"
     case "$v" in
