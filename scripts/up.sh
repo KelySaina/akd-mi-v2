@@ -10,6 +10,17 @@ require_instance_exists "$SLUG"
 
 step "Starting instance: $SLUG"
 
+# An instance with public hostnames sits behind Caddy on https. A PUBLIC_*_URL that
+# is still http:// is baked into the frontend at build time and the browser blocks
+# every API call as mixed content ("NetworkError" on login). Say so before the build,
+# not after the user hits it.
+_env="$INSTANCES_DIR/$SLUG/.env"
+if grep -qE '^WEB_HOST=.+' "$_env" 2>/dev/null && grep -qE '^PUBLIC_(WEB|API)_URL=http://' "$_env"; then
+    warn "$SLUG has WEB_HOST set but PUBLIC_WEB_URL/PUBLIC_API_URL use http://."
+    warn "Behind Caddy these must be https:// or the browser blocks the API calls."
+    warn "Fix: sudo sed -i -E 's#^(PUBLIC_WEB_URL|PUBLIC_API_URL|S3_PUBLIC_ENDPOINT)=http://#\\1=https://#' $_env"
+fi
+
 step "Pulling/building images"
 compose_cmd "$SLUG" build --pull
 
