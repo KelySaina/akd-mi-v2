@@ -42,7 +42,10 @@ services:
       AKDMI_BIND_HOST: ${BIND_HOST:-127.0.0.1}
       # Legacy, still honoured by init.sh when AKDMI_BASE_DOMAIN is empty.
       AKDMI_PUBLIC_HOST: ${AKDMI_PUBLIC_HOST:-localhost}
-      AKDMI_PUBLIC_SCHEME: ${AKDMI_PUBLIC_SCHEME:-http}
+      # Empty on purpose: init.sh then picks its own default (https with a base domain,
+      # http for the localhost legacy mode). A hard "http" here overrode that and gave
+      # domain instances http:// API URLs behind an https:// page (mixed content).
+      AKDMI_PUBLIC_SCHEME: ${AKDMI_PUBLIC_SCHEME:-}
     ports:
       # Loopback: the portal is reached through the host's Caddy, which terminates
       # TLS for it like every other app on the box. Published here only so Caddy
