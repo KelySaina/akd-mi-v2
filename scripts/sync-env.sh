@@ -41,9 +41,14 @@ is_placeholder() {
 missing=()
 while IFS= read -r k; do missing+=("$k"); done \
     < <(comm -23 <(keys_of "$EXAMPLE") <(keys_of "$ENVF"))
+# "Obsolete" must also count keys the example documents but leaves commented out
+# (e.g. "# AKDMI_PROJECT_DIR=/path"): they are optional, not removed.
+documented_keys() {
+    { keys_of "$EXAMPLE"; sed -nE 's/^#[[:space:]]*([A-Z][A-Z0-9_]*)=.*/\1/p' "$EXAMPLE"; } | sort -u
+}
 obsolete=()
 while IFS= read -r k; do obsolete+=("$k"); done \
-    < <(comm -13 <(keys_of "$EXAMPLE") <(keys_of "$ENVF"))
+    < <(comm -13 <(documented_keys) <(keys_of "$ENVF"))
 
 added=(); needs_human=()
 for k in ${missing[@]+"${missing[@]}"}; do
