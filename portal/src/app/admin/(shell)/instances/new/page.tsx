@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { PageHeader, Button } from '@/components/AdminShell';
 import { JobRunner, type JobSnapshot } from '@/components/JobRunner';
 import { ArrowLeft, Sparkles, KeyRound, Copy, Check, Info, ListChecks, ExternalLink } from 'lucide-react';
@@ -9,6 +10,7 @@ import { copyToClipboard } from '@/lib/clipboard';
 type Category = { code: string; label: string };
 
 export default function NewInstancePage() {
+    const t = useTranslations('portal.newInstance');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [jobId, setJobId] = useState<string | null>(null);
@@ -49,7 +51,7 @@ export default function NewInstancePage() {
             });
             const j = await r.json();
             if (!r.ok) throw new Error(j.error ?? r.statusText);
-            if (!j.jobId) throw new Error('server did not return a jobId');
+            if (!j.jobId) throw new Error(t('noJobIdError'));
             setJobId(j.jobId);
         } catch (e: any) { setError(e.message); setBusy(false); }
     }
@@ -64,7 +66,7 @@ export default function NewInstancePage() {
                 password: snap.result.admin.password,
             });
         } else if (snap.status === 'failed' || snap.status === 'canceled') {
-            setError(snap.error ?? `provisioning ${snap.status}`);
+            setError(snap.error ?? t('provisioningStatusError', { status: snap.status }));
         }
     }
 
@@ -80,27 +82,26 @@ export default function NewInstancePage() {
     if (creds) {
         return (
             <>
-                <PageHeader title="Instance created" subtitle={creds.slug} />
+                <PageHeader title={t('createdTitle')} subtitle={creds.slug} />
                 <div className="p-6 max-w-2xl space-y-4">
                     <div className="card p-5 border-emerald-300 dark:border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-500/5">
                         <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-medium">
-                            <Sparkles className="size-4" /> Provisioned successfully
+                            <Sparkles className="size-4" /> {t('provisionedSuccess')}
                         </div>
                         <p className="text-sm muted mt-2">
-                            Save the initial administrator credentials below — they are only shown here.
-                            They are also stored in <code>instances/{creds.slug}/.env</code> on the host.
+                            {t.rich('credsIntro', { slug: creds.slug, code: (chunks) => <code>{chunks}</code> })}
                         </p>
                         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                            <Field label="Admin email" value={creds.email} />
-                            <Field label="Admin password" value={creds.password} mono />
+                            <Field label={t('fields.adminEmail')} value={creds.email} />
+                            <Field label={t('fields.adminPassword')} value={creds.password} mono />
                         </div>
                         <div className="mt-4 flex items-center gap-2">
                             <Button onClick={copyCreds} variant="outline">
                                 {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-                                {copied ? 'Copied' : 'Copy credentials'}
+                                {copied ? t('copied') : t('copyCredentials')}
                             </Button>
                             <Link href={`/admin/instances/${creds.slug}`}>
-                                <Button><KeyRound className="size-4" /> Open instance</Button>
+                                <Button><KeyRound className="size-4" /> {t('openInstance')}</Button>
                             </Link>
                         </div>
                     </div>
@@ -114,37 +115,37 @@ export default function NewInstancePage() {
     return (
         <>
             <PageHeader
-                title="New instance"
-                action={<Link href="/admin/instances"><Button variant="ghost"><ArrowLeft className="size-4" /> Back</Button></Link>}
+                title={t('title')}
+                action={<Link href="/admin/instances"><Button variant="ghost"><ArrowLeft className="size-4" /> {t('back')}</Button></Link>}
             />
 
             <div className="page-fit p-4 lg:p-6 gap-4 lg:gap-6 grid grid-cols-1 md:grid-cols-2">
                 {/* ── LEFT: Form ──────────────────────────────────────────── */}
                 <form onSubmit={submit} className="scroll-card card">
                     <header className="px-5 py-3 border-b border-[var(--border)] flex items-center justify-between">
-                        <h2 className="font-semibold">Configuration</h2>
-                        <span className="text-xs muted">Fill in identity &amp; metadata</span>
+                        <h2 className="font-semibold">{t('configuration')}</h2>
+                        <span className="text-xs muted">{t('fillIdentity')}</span>
                     </header>
 
                     <div className="scroll-card-body p-5 space-y-6">
                         <section className="space-y-3">
-                            <SectionTitle>Identity</SectionTitle>
+                            <SectionTitle>{t('sectionIdentity')}</SectionTitle>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <FieldInput
-                                    label="Slug" required value={form.slug}
+                                    label={t('fields.slug')} required value={form.slug}
                                     onChange={(v) => setForm({ ...form, slug: v })}
-                                    placeholder="paris-tech"
-                                    hint="Lowercase letters, digits, dashes. 3–32 chars."
+                                    placeholder={t('fields.slugPlaceholder')}
+                                    hint={t('fields.slugHint')}
                                     disabled={!!jobId}
                                 />
                                 <FieldInput
-                                    label="Name" required value={form.name}
+                                    label={t('fields.name')} required value={form.name}
                                     onChange={(v) => setForm({ ...form, name: v })}
-                                    placeholder="Paris Tech Institute"
+                                    placeholder={t('fields.namePlaceholder')}
                                     disabled={!!jobId}
                                 />
                                 <label className="block">
-                                    <span className="block text-xs muted mb-1">Category</span>
+                                    <span className="block text-xs muted mb-1">{t('fields.category')}</span>
                                     <select
                                         value={form.category}
                                         onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -159,9 +160,9 @@ export default function NewInstancePage() {
                                     </select>
                                 </label>
                                 <div className="block">
-                                    <span className="block text-xs muted mb-1">Visibility</span>
+                                    <span className="block text-xs muted mb-1">{t('fields.visibility')}</span>
                                     <label className="h-[38px] flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] px-3 bg-[var(--panel)] cursor-pointer">
-                                        <span className="text-sm">Publish in public directory</span>
+                                        <span className="text-sm">{t('fields.publishToggle')}</span>
                                         <Toggle
                                             checked={form.isPublished}
                                             onChange={(v) => setForm({ ...form, isPublished: v })}
@@ -173,13 +174,13 @@ export default function NewInstancePage() {
                         </section>
 
                         <section className="space-y-3">
-                            <SectionTitle>Location &amp; description</SectionTitle>
+                            <SectionTitle>{t('sectionLocation')}</SectionTitle>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <FieldInput label="City" value={form.city} onChange={(v) => setForm({ ...form, city: v })} disabled={!!jobId} />
-                                <FieldInput label="Country" value={form.country} onChange={(v) => setForm({ ...form, country: v })} disabled={!!jobId} />
+                                <FieldInput label={t('fields.city')} value={form.city} onChange={(v) => setForm({ ...form, city: v })} disabled={!!jobId} />
+                                <FieldInput label={t('fields.country')} value={form.country} onChange={(v) => setForm({ ...form, country: v })} disabled={!!jobId} />
                             </div>
                             <label className="block">
-                                <span className="block text-xs muted mb-1">Description</span>
+                                <span className="block text-xs muted mb-1">{t('fields.description')}</span>
                                 <textarea
                                     value={form.description}
                                     onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -199,15 +200,15 @@ export default function NewInstancePage() {
 
                     <footer className="px-5 py-3 border-t border-[var(--border)] flex items-center justify-between gap-3 bg-[var(--panel)]">
                         <span className="text-xs muted">
-                            Runs <code className="text-[var(--ink)]">akd-mi init → up → seed</code>
+                            {t.rich('footerRuns', { code: (chunks) => <code className="text-[var(--ink)]">{chunks}</code> })}
                         </span>
                         <div className="flex items-center gap-2">
-                            <Link href="/admin/instances"><Button variant="ghost" type="button">Cancel</Button></Link>
+                            <Link href="/admin/instances"><Button variant="ghost" type="button">{t('cancel')}</Button></Link>
                             {!jobId
-                                ? <Button type="submit" disabled={!canSubmit}>{busy ? 'Starting…' : 'Create & start'}</Button>
+                                ? <Button type="submit" disabled={!canSubmit}>{busy ? t('starting') : t('createAndStart')}</Button>
                                 : jobDone && jobDone.status !== 'succeeded'
-                                    ? <Button type="button" variant="outline" onClick={() => { setJobId(null); setJobDone(null); setError(null); }}>Try again</Button>
-                                    : <Button type="button" disabled>Provisioning…</Button>}
+                                    ? <Button type="button" variant="outline" onClick={() => { setJobId(null); setJobDone(null); setError(null); }}>{t('tryAgain')}</Button>
+                                    : <Button type="button" disabled>{t('provisioningEllipsis')}</Button>}
                         </div>
                     </footer>
                 </form>
@@ -217,8 +218,8 @@ export default function NewInstancePage() {
                     <header className="px-5 py-3 border-b border-[var(--border)] flex items-center justify-between">
                         <h2 className="font-semibold flex items-center gap-2">
                             {jobId
-                                ? <><ListChecks className="size-4 text-indigo-500" /> Provisioning {form.slug}</>
-                                : <><Info className="size-4 text-indigo-500" /> What will happen</>}
+                                ? <><ListChecks className="size-4 text-indigo-500" /> {t('provisioningSlug', { slug: form.slug })}</>
+                                : <><Info className="size-4 text-indigo-500" /> {t('whatWillHappen')}</>}
                         </h2>
                         {jobDone && (
                             <span className={[
@@ -236,22 +237,19 @@ export default function NewInstancePage() {
                         {jobId ? (
                             <div className="p-4 space-y-3">
                                 <Link href={`/admin/jobs/${jobId}`} className="inline-flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-300 hover:underline">
-                                    <ExternalLink className="size-3" /> Open in Jobs page (keeps running if you navigate away)
+                                    <ExternalLink className="size-3" /> {t('openInJobsPage')}
                                 </Link>
                                 <JobRunner jobId={jobId} onDone={onJobDone} />
                             </div>
                         ) : (
                             <div className="p-5 space-y-4 text-sm">
                                 <ol className="space-y-3">
-                                    <Step n={1} title="akd-mi init"
-                                          body="Creates the instance directory, allocates a port window, and generates a random admin password and JWT secrets." />
-                                    <Step n={2} title="akd-mi up"
-                                          body="Builds (or reuses) Docker images and starts the database, Redis, MinIO, API and web containers." />
-                                    <Step n={3} title="akd-mi seed"
-                                          body="Applies the schema and seeds the initial admin account. Credentials will be shown once on the next screen." />
+                                    <Step n={1} title="akd-mi init" body={t('steps.init')} />
+                                    <Step n={2} title="akd-mi up" body={t('steps.up')} />
+                                    <Step n={3} title="akd-mi seed" body={t('steps.seed')} />
                                 </ol>
                                 <p className="muted text-xs">
-                                    Live progress, logs and an option to cancel will appear here once you click <b className="text-[var(--ink)]">Create &amp; start</b>.
+                                    {t.rich('liveProgressHint', { action: t('createAndStart'), b: (chunks) => <b className="text-[var(--ink)]">{chunks}</b> })}
                                 </p>
                             </div>
                         )}

@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     BookOpen, ScrollText, Award, Building2, CalendarDays,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -18,8 +19,9 @@ function icon(type: string) {
     return Globe;
 }
 
-export default function AcademicLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
-    const motto = inst?.description?.split(/[.!?]/)[0]?.trim() || 'Veritas · Lux · Scientia';
+export default async function AcademicLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
+    const motto = inst?.description?.split(/[.!?]/)[0]?.trim() || t('academic.motto');
     return (
         <main className="min-h-screen bg-[#fbf8f1] text-slate-900 font-serif">
             <header className="sticky top-0 z-30 bg-[#fbf8f1]/95 backdrop-blur border-b-2 border-double border-brand-700/40">
@@ -35,7 +37,7 @@ export default function AcademicLanding({ inst, name, category, primaryAddress, 
                         )}
                         <div className="min-w-0">
                             <div className="text-lg md:text-xl font-bold tracking-wide truncate">{name}</div>
-                            <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-slate-500 truncate">{category} · Est. {inst?.foundedYear ?? '—'}</div>
+                            <div className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-slate-500 truncate">{category} · {t('academic.header.established', { year: inst?.foundedYear ?? '—' })}</div>
                         </div>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
@@ -69,10 +71,10 @@ export default function AcademicLanding({ inst, name, category, primaryAddress, 
             {/* Pillars */}
             <section className="bg-white border-y border-slate-200">
                 <div className="max-w-6xl mx-auto px-5 md:px-10 py-12 md:py-16 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
-                    <Pillar icon={BookOpen} title="Scholarship" body="Rigorous curricula crafted by distinguished faculty." />
-                    <Pillar icon={ScrollText} title="Tradition" body="A legacy of academic excellence and integrity." />
-                    <Pillar icon={Award} title="Distinction" body="Graduates recognized across industry and academia." />
-                    <Pillar icon={Building2} title="Community" body="Mentorship, residential life and lifelong networks." />
+                    <Pillar icon={BookOpen} title={t('academic.pillars.scholarship.title')} body={t('academic.pillars.scholarship.body')} />
+                    <Pillar icon={ScrollText} title={t('academic.pillars.tradition.title')} body={t('academic.pillars.tradition.body')} />
+                    <Pillar icon={Award} title={t('academic.pillars.distinction.title')} body={t('academic.pillars.distinction.body')} />
+                    <Pillar icon={Building2} title={t('academic.pillars.community.title')} body={t('academic.pillars.community.body')} />
                 </div>
             </section>
 
@@ -81,7 +83,7 @@ export default function AcademicLanding({ inst, name, category, primaryAddress, 
                 <section id="about" className="max-w-5xl mx-auto px-5 md:px-10 py-14 md:py-20">
                     <div className="flex items-center gap-4 mb-8">
                         <span className="h-px flex-1 bg-slate-300" />
-                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight">About the Institution</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight">{t('academic.about.heading')}</h2>
                         <span className="h-px flex-1 bg-slate-300" />
                     </div>
                     <div className="md:columns-2 md:gap-10 text-slate-800 leading-relaxed text-base md:text-lg whitespace-pre-line">
@@ -91,7 +93,7 @@ export default function AcademicLanding({ inst, name, category, primaryAddress, 
                         {inst.description.trim().slice(1)}
                     </div>
                     {inst.legalName && inst.legalName !== inst.name && (
-                        <p className="mt-8 text-sm text-slate-500 text-center italic">Legal name: {inst.legalName}</p>
+                        <p className="mt-8 text-sm text-slate-500 text-center italic">{t('academic.about.legalName', { legalName: inst.legalName })}</p>
                     )}
                 </section>
             )}
@@ -100,7 +102,7 @@ export default function AcademicLanding({ inst, name, category, primaryAddress, 
             {gallery.length > 0 && (
                 <section id="gallery" className="bg-slate-50 border-y border-slate-200 py-14 md:py-20">
                     <div className="max-w-6xl mx-auto px-5 md:px-10">
-                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-10">Campus & Halls</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-10">{t('academic.gallery.heading')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                             {gallery.map((m) => (
                                 <figure key={m.id} className="overflow-hidden border-4 border-white shadow-md">
@@ -116,11 +118,11 @@ export default function AcademicLanding({ inst, name, category, primaryAddress, 
 
             {/* Contact */}
             <section id="contact" className="max-w-5xl mx-auto px-5 md:px-10 py-14 md:py-20">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-10">Correspondence</h2>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-10">{t('academic.contact.heading')}</h2>
                 <div className="grid md:grid-cols-2 gap-6">
                     {(inst?.addresses ?? []).length > 0 && (
                         <div className="border border-slate-300 bg-white p-6">
-                            <div className="text-[11px] tracking-[0.25em] uppercase text-brand-700 mb-4 flex items-center gap-2"><MapPin className="size-4" /> Addresses</div>
+                            <div className="text-[11px] tracking-[0.25em] uppercase text-brand-700 mb-4 flex items-center gap-2"><MapPin className="size-4" /> {t('academic.contact.addresses')}</div>
                             <ul className="space-y-4 text-sm">
                                 {inst!.addresses.map((a) => (
                                     <li key={a.id}>
@@ -134,7 +136,7 @@ export default function AcademicLanding({ inst, name, category, primaryAddress, 
                     )}
                     {(inst?.contacts ?? []).length > 0 && (
                         <div className="border border-slate-300 bg-white p-6">
-                            <div className="text-[11px] tracking-[0.25em] uppercase text-brand-700 mb-4 flex items-center gap-2"><Phone className="size-4" /> Channels</div>
+                            <div className="text-[11px] tracking-[0.25em] uppercase text-brand-700 mb-4 flex items-center gap-2"><Phone className="size-4" /> {t('academic.contact.channels')}</div>
                             <ul className="space-y-2 text-sm">
                                 {inst!.contacts.map((c) => {
                                     const Icon = icon(c.type);
@@ -158,7 +160,7 @@ export default function AcademicLanding({ inst, name, category, primaryAddress, 
             <footer className="border-t-2 border-double border-brand-700/40 bg-white">
                 <div className="max-w-6xl mx-auto px-5 md:px-10 py-6 text-xs md:text-sm text-slate-500 flex flex-col md:flex-row gap-2 md:justify-between items-center">
                     <span className="flex items-center gap-2"><CalendarDays className="size-3.5" /> © {new Date().getFullYear()} {name}</span>
-                    <span className="italic">Powered by AKD-MI</span>
+                    <span className="italic">{t('academic.footer.poweredBy')}</span>
                 </div>
             </footer>
         </main>

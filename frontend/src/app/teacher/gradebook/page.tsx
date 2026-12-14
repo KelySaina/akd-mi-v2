@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { ClipboardCheck, Filter, Search, BookOpen, TrendingUp } from 'lucide-react';
 import { Topbar } from '@/components/Topbar';
 import { api } from '@/lib/api';
@@ -34,6 +35,7 @@ export default function GradebookPage() {
     const [gradesLoading, setGradesLoading] = useState(false);
     const [yearFilter, setYearFilter] = useState<string>('all');
     const [search, setSearch] = useState('');
+    const t = useTranslations('teacher');
 
     // Only enrolled / completed / dropped are "active" for grading; we show "enrolled" and "completed"
     const active = useMemo(
@@ -132,7 +134,7 @@ export default function GradebookPage() {
 
     return (
         <>
-            <Topbar title="Gradebook" />
+            <Topbar title={t('gradebook.title')} />
             <main className="p-6 space-y-4">
                 {/* Filters */}
                 <div className="rounded-xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-4 flex flex-wrap items-center gap-3">
@@ -142,7 +144,7 @@ export default function GradebookPage() {
                             type="search"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Search students or courses…"
+                            placeholder={t('gradebook.searchPlaceholder')}
                             className="flex-1 bg-transparent outline-none text-sm"
                         />
                     </div>
@@ -153,11 +155,11 @@ export default function GradebookPage() {
                             onChange={(e) => setYearFilter(e.target.value)}
                             className="px-2 py-1.5 rounded-md border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-sm"
                         >
-                            {years.map((y) => <option key={y} value={y}>{y === 'all' ? 'All years' : y}</option>)}
+                            {years.map((y) => <option key={y} value={y}>{y === 'all' ? t('gradebook.allYearsOption') : y}</option>)}
                         </select>
                     </div>
                     <div className="text-xs text-ink-500 ml-auto">
-                        {matrix.students.length} student{matrix.students.length !== 1 ? 's' : ''} · {matrix.courses.length} course{matrix.courses.length !== 1 ? 's' : ''}
+                        {t('gradebook.studentsAndCourses', { s: matrix.students.length, c: matrix.courses.length })}
                     </div>
                 </div>
 
@@ -184,7 +186,7 @@ export default function GradebookPage() {
                                             {a != null ? `${a.toFixed(1)}%` : '—'}
                                         </div>
                                         <div className="text-xs text-ink-500 inline-flex items-center gap-1">
-                                            <TrendingUp className="size-3.5" /> class avg
+                                            <TrendingUp className="size-3.5" /> {t('gradebook.classAvg')}
                                         </div>
                                     </div>
                                 </Link>
@@ -197,25 +199,25 @@ export default function GradebookPage() {
                 <div className="rounded-xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 overflow-hidden">
                     <div className="px-4 py-3 border-b border-ink-200 dark:border-ink-800 flex items-center gap-2">
                         <ClipboardCheck className="size-4 text-brand-500" />
-                        <div className="text-sm font-semibold">Student × Course matrix</div>
-                        {gradesLoading && <span className="text-xs text-ink-400 ml-2">loading grades…</span>}
+                        <div className="text-sm font-semibold">{t('gradebook.studentCourseMatrix')}</div>
+                        {gradesLoading && <span className="text-xs text-ink-400 ml-2">{t('gradebook.loadingGrades')}</span>}
                     </div>
                     {loadingEnr ? (
-                        <div className="p-12 text-center text-sm text-ink-500">Loading enrollments…</div>
+                        <div className="p-12 text-center text-sm text-ink-500">{t('gradebook.loadingEnrollments')}</div>
                     ) : matrix.students.length === 0 ? (
-                        <div className="p-12 text-center text-sm text-ink-500">No enrolled students match your filters.</div>
+                        <div className="p-12 text-center text-sm text-ink-500">{t('gradebook.noStudentsMatchFilters')}</div>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead className="bg-ink-50 dark:bg-ink-800/60 text-ink-600 dark:text-ink-300">
                                     <tr>
-                                        <th className="sticky left-0 bg-ink-50 dark:bg-ink-800/60 z-10 text-left px-4 py-2 font-medium">Student</th>
+                                        <th className="sticky left-0 bg-ink-50 dark:bg-ink-800/60 z-10 text-left px-4 py-2 font-medium">{t('gradebook.studentColumn')}</th>
                                         {matrix.courses.map((c) => (
                                             <th key={c.id} className="px-3 py-2 text-center font-mono text-xs font-medium whitespace-nowrap" title={c.title}>
                                                 {c.code}
                                             </th>
                                         ))}
-                                        <th className="px-3 py-2 text-center font-medium">Overall</th>
+                                        <th className="px-3 py-2 text-center font-medium">{t('gradebook.overallColumn')}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-ink-100 dark:divide-ink-800">
@@ -237,7 +239,7 @@ export default function GradebookPage() {
                                                             <Link
                                                                 href={`/teacher/gradebook/${c.id}${yearFilter !== 'all' ? `?year=${yearFilter}` : ''}#student-${s.id}`}
                                                                 className={`inline-block min-w-[3.4rem] px-2 py-1 rounded-md border text-xs font-semibold ${tone(cell.pct)} hover:scale-105 transition`}
-                                                                title={`${cell.gradeCount} grade${cell.gradeCount !== 1 ? 's' : ''}`}
+                                                                title={t('gradebook.gradeCount', { n: cell.gradeCount })}
                                                             >
                                                                 {cell.pct != null ? `${cell.pct.toFixed(0)}%` : '—'}
                                                             </Link>

@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Smile, Sun, Palette, Heart, Sparkles,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -18,7 +19,8 @@ function icon(type: string) {
     return Globe;
 }
 
-export default function KidsLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function KidsLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-sky-50 text-ink-900 overflow-x-hidden">
             {/* playful blobs */}
@@ -53,14 +55,14 @@ export default function KidsLanding({ inst, name, category, primaryAddress, gall
             <section className="max-w-6xl mx-auto px-5 md:px-10 pt-10 md:pt-16 pb-14 md:pb-20 grid md:grid-cols-2 gap-10 items-center">
                 <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white text-pink-600 text-xs font-bold shadow-sm">
-                        <Sparkles className="size-3.5" /> Learning is fun
+                        <Sparkles className="size-3.5" /> {t('kids.hero.badge')}
                     </div>
                     <h1 className="mt-5 text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1] text-ink-900">
-                        Big <span className="text-pink-500">dreams</span><br />
-                        start <span className="text-sky-500">small</span>!
+                        {t('kids.hero.titleMain')} <span className="text-pink-500">{t('kids.hero.titleHighlight1')}</span><br />
+                        {t('kids.hero.titleSecondary')} <span className="text-sky-500">{t('kids.hero.titleHighlight2')}</span>!
                     </h1>
                     <p className="mt-6 text-lg md:text-xl text-ink-700 max-w-lg leading-relaxed">
-                        {inst?.description ?? `At ${name} every child explores, plays, and grows in a safe, joyful environment.`}
+                        {inst?.description ?? t('kids.hero.descriptionFallback', { name })}
                     </p>
                     <div className="mt-8 flex flex-wrap items-center gap-3">
                         <AccessCTA variant="hero" />
@@ -89,10 +91,10 @@ export default function KidsLanding({ inst, name, category, primaryAddress, gall
             {/* Activity cards */}
             <section className="max-w-6xl mx-auto px-5 md:px-10 pb-14">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-                    <Activity color="bg-yellow-300" icon={Palette} label="Art & Crafts" />
-                    <Activity color="bg-pink-300"   icon={Smile}   label="Story time" />
-                    <Activity color="bg-sky-300"    icon={Sun}     label="Outdoor play" />
-                    <Activity color="bg-emerald-300" icon={Heart}  label="Music" />
+                    <Activity color="bg-yellow-300" icon={Palette} label={t('kids.activities.artCrafts')} />
+                    <Activity color="bg-pink-300"   icon={Smile}   label={t('kids.activities.storyTime')} />
+                    <Activity color="bg-sky-300"    icon={Sun}     label={t('kids.activities.outdoorPlay')} />
+                    <Activity color="bg-emerald-300" icon={Heart}  label={t('kids.activities.music')} />
                 </div>
             </section>
 
@@ -100,7 +102,7 @@ export default function KidsLanding({ inst, name, category, primaryAddress, gall
             {inst?.description && (
                 <section id="about" className="max-w-4xl mx-auto px-5 md:px-10 pb-14 md:pb-20">
                     <div className="rounded-[2rem] bg-white p-8 md:p-12 shadow-xl border-4 border-yellow-200">
-                        <div className="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold mb-4">About us</div>
+                        <div className="inline-block px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold mb-4">{t('kids.about.badge')}</div>
                         <p className="text-lg md:text-xl leading-relaxed text-ink-700 whitespace-pre-line">{inst.description}</p>
                     </div>
                 </section>
@@ -109,7 +111,7 @@ export default function KidsLanding({ inst, name, category, primaryAddress, gall
             {/* Gallery */}
             {gallery.length > 0 && (
                 <section id="gallery" className="max-w-6xl mx-auto px-5 md:px-10 pb-14 md:pb-20">
-                    <h2 className="text-3xl md:text-4xl font-black tracking-tight mb-6">Look at us!</h2>
+                    <h2 className="text-3xl md:text-4xl font-black tracking-tight mb-6">{t('kids.gallery.heading')}</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                         {gallery.map((m, i) => (
                             <figure key={m.id} className={`rounded-3xl overflow-hidden border-4 border-white shadow-lg ${i % 3 === 1 ? 'rotate-1' : i % 3 === 2 ? '-rotate-1' : ''}`}>
@@ -123,11 +125,11 @@ export default function KidsLanding({ inst, name, category, primaryAddress, gall
 
             {/* Contact */}
             <section id="contact" className="max-w-5xl mx-auto px-5 md:px-10 pb-14 md:pb-20">
-                <h2 className="text-3xl md:text-4xl font-black tracking-tight text-center mb-8">Come visit!</h2>
+                <h2 className="text-3xl md:text-4xl font-black tracking-tight text-center mb-8">{t('kids.contact.heading')}</h2>
                 <div className="grid md:grid-cols-2 gap-4">
                     {(inst?.addresses ?? []).length > 0 && (
                         <div className="rounded-3xl bg-white p-6 shadow-lg border-4 border-sky-200">
-                            <div className="text-xs uppercase tracking-wider text-sky-700 font-bold flex items-center gap-2 mb-3"><MapPin className="size-3.5" /> Where</div>
+                            <div className="text-xs uppercase tracking-wider text-sky-700 font-bold flex items-center gap-2 mb-3"><MapPin className="size-3.5" /> {t('kids.contact.where')}</div>
                             <ul className="space-y-3 text-sm">
                                 {inst!.addresses.map((a) => (
                                     <li key={a.id}>
@@ -141,7 +143,7 @@ export default function KidsLanding({ inst, name, category, primaryAddress, gall
                     )}
                     {(inst?.contacts ?? []).length > 0 && (
                         <div className="rounded-3xl bg-white p-6 shadow-lg border-4 border-pink-200">
-                            <div className="text-xs uppercase tracking-wider text-pink-700 font-bold flex items-center gap-2 mb-3"><Phone className="size-3.5" /> Say hi</div>
+                            <div className="text-xs uppercase tracking-wider text-pink-700 font-bold flex items-center gap-2 mb-3"><Phone className="size-3.5" /> {t('kids.contact.sayHi')}</div>
                             <ul className="space-y-1.5 text-sm">
                                 {inst!.contacts.map((c) => {
                                     const Icon = icon(c.type);
@@ -163,7 +165,7 @@ export default function KidsLanding({ inst, name, category, primaryAddress, gall
 
             <footer className="px-5 md:px-10 py-6 text-xs md:text-sm text-ink-500 max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between gap-2">
                 <span>© {new Date().getFullYear()} {name} 🎈</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('kids.footer.poweredBy')}</span>
             </footer>
         </main>
     );

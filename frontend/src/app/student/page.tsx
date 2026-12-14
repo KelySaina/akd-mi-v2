@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { BookOpen, Award, TrendingUp, GraduationCap, ArrowRight, Cake } from 'lucide-react';
 import { Topbar } from '@/components/Topbar';
 import { Badge } from '@/components/DataTable';
@@ -11,11 +12,12 @@ const STATUS_TONES: Record<string, 'default' | 'success' | 'warn' | 'danger' | '
 
 export default function StudentHomePage() {
   const { me, loading, error } = useStudentMe();
+  const t = useTranslations('student');
 
   if (loading) {
     return (
       <>
-        <Topbar title="Overview" />
+        <Topbar title={t('dashboard.title')} />
         <main className="p-6"><div className="max-w-5xl mx-auto h-64 rounded-2xl shimmer" /></main>
       </>
     );
@@ -23,9 +25,9 @@ export default function StudentHomePage() {
   if (!me) {
     return (
       <>
-        <Topbar title="Overview" />
+        <Topbar title={t('dashboard.title')} />
         <main className="p-6 max-w-5xl mx-auto">
-          <div className="text-sm text-rose-700">{error ?? 'No student profile linked to your account.'}</div>
+          <div className="text-sm text-rose-700">{error ?? t('dashboard.noProfile')}</div>
         </main>
       </>
     );
@@ -40,7 +42,7 @@ export default function StudentHomePage() {
 
   return (
     <>
-      <Topbar title="Overview" />
+      <Topbar title={t('dashboard.title')} />
       <main className="p-4 lg:p-6 max-w-6xl w-full mx-auto space-y-4">
         {/* Hero */}
         <div className="rounded-2xl bg-grad-brand text-white p-5 relative overflow-hidden">
@@ -53,14 +55,14 @@ export default function StudentHomePage() {
                   {me.user.name.split(/\s+/).slice(0, 2).map((s) => s[0]?.toUpperCase()).join('')}
                 </div>}
             <div className="min-w-0 flex-1">
-              <div className="text-xs uppercase tracking-wider text-white/70">Welcome back,</div>
+              <div className="text-xs uppercase tracking-wider text-white/70">{t('dashboard.welcomeBack')}</div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h2 className="text-xl font-bold truncate">{me.user.name}</h2>
                 <Badge tone={STATUS_TONES[status] ?? 'default'}>{status}</Badge>
               </div>
               <div className="text-white/85 text-sm flex flex-wrap items-center gap-x-3">
                 <span className="inline-flex items-center gap-1"><GraduationCap className="size-3.5" /> {me.studentNumber}</span>
-                {me.enrollmentYear && <span className="inline-flex items-center gap-1"><Cake className="size-3.5" /> class of {me.enrollmentYear}</span>}
+                {me.enrollmentYear && <span className="inline-flex items-center gap-1"><Cake className="size-3.5" /> {t('dashboard.classOf', { year: me.enrollmentYear })}</span>}
                 {me.program?.name && <span>· {me.program.name}</span>}
               </div>
             </div>
@@ -69,9 +71,9 @@ export default function StudentHomePage() {
 
         {/* Stats */}
         <div className="grid sm:grid-cols-3 gap-3">
-          <Stat icon={<BookOpen className="size-5" />} label="Active courses" value={String(currentCourses.length)} hint={currentYear ?? 'No enrollments yet'} />
-          <Stat icon={<Award className="size-5" />}    label="Evaluations" value={String(allGrades.length)} hint="across all years" />
-          <Stat icon={<TrendingUp className="size-5" />} label="Overall average" value={overall === null ? '—' : `${overall.toFixed(1)}/100`} hint="all evaluations" />
+          <Stat icon={<BookOpen className="size-5" />} label={t('dashboard.statActiveCourses')} value={String(currentCourses.length)} hint={currentYear ?? t('dashboard.noEnrollmentsYet')} />
+          <Stat icon={<Award className="size-5" />}    label={t('dashboard.statEvaluations')} value={String(allGrades.length)} hint={t('dashboard.acrossAllYears')} />
+          <Stat icon={<TrendingUp className="size-5" />} label={t('dashboard.statOverallAverage')} value={overall === null ? '—' : `${overall.toFixed(1)}/100`} hint={t('dashboard.allEvaluations')} />
         </div>
 
         {error && (
@@ -81,9 +83,9 @@ export default function StudentHomePage() {
         <div className="grid lg:grid-cols-2 gap-4">
           {/* Current courses */}
           <Card>
-            <CardHeader title="Current courses" hint={currentYear ? `Academic year ${currentYear}` : 'No academic year set'} link={{ href: '/student/enrollments', label: 'View all' }} />
+            <CardHeader title={t('dashboard.currentCourses')} hint={currentYear ? t('dashboard.academicYear', { year: currentYear }) : t('dashboard.noAcademicYearSet')} link={{ href: '/student/enrollments', label: t('dashboard.viewAll') }} />
             {currentCourses.length === 0 ? (
-              <Empty>No courses for the latest academic year.</Empty>
+              <Empty>{t('dashboard.noCoursesForYear')}</Empty>
             ) : (
               <ul className="divide-y divide-ink-100 dark:divide-ink-800">
                 {currentCourses.slice(0, 5).map((e) => {
@@ -108,9 +110,9 @@ export default function StudentHomePage() {
 
           {/* Latest grades */}
           <Card>
-            <CardHeader title="Latest evaluations" hint="Across all your courses" link={{ href: '/student/grades', label: 'View all' }} />
+            <CardHeader title={t('dashboard.latestEvaluations')} hint={t('dashboard.acrossAllYourCourses')} link={{ href: '/student/grades', label: t('dashboard.viewAll') }} />
             {latestGrades.length === 0 ? (
-              <Empty>No evaluations recorded yet.</Empty>
+              <Empty>{t('dashboard.noEvaluationsRecorded')}</Empty>
             ) : (
               <ul className="divide-y divide-ink-100 dark:divide-ink-800">
                 {latestGrades.map((g) => {

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { KeyRound, ShieldCheck, UserPlus } from 'lucide-react';
 import { Topbar, PrimaryButton } from '@/components/Topbar';
 import { DataTable, Avatar, Badge } from '@/components/DataTable';
@@ -18,18 +19,11 @@ type User = {
 
 const ROLES: Role[] = ['INSTANCE_ADMIN', 'MANAGER', 'TEACHER', 'STUDENT'];
 
-const ROLE_LABEL: Record<Role, string> = {
-  INSTANCE_ADMIN: 'Admin',
-  MANAGER: 'Manager',
-  TEACHER: 'Teacher',
-  STUDENT: 'Student',
-};
-
-const ROLE_HINT: Record<Role, string> = {
-  INSTANCE_ADMIN: 'Full administrative access (settings, users, billing).',
-  MANAGER: 'Can manage students, teachers, courses, enrollments.',
-  TEACHER: 'Can grade students and upload syllabus/materials for assigned courses.',
-  STUDENT: 'Can view enrollments, grades, and request enrollments.',
+const ROLE_KEY: Record<Role, string> = {
+  INSTANCE_ADMIN: 'admin',
+  MANAGER: 'manager',
+  TEACHER: 'teacher',
+  STUDENT: 'student',
 };
 
 function ToneForRole(r: Role): 'brand' | 'success' | 'warn' | 'default' {
@@ -40,6 +34,7 @@ function ToneForRole(r: Role): 'brand' | 'success' | 'warn' | 'default' {
 }
 
 export default function UsersPage() {
+  const t = useTranslations('admin');
   const dialog = useDialog();
   const [rows, setRows] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
@@ -72,16 +67,16 @@ export default function UsersPage() {
 
   async function regenerate(u: User) {
     const ok = await dialog.confirm({
-      title: 'Regenerate password?',
-      message: `Generate a new password for ${u.name} (${u.email})? All their active sessions will be revoked.`,
-      confirmLabel: 'Regenerate',
+      title: t('users.regenerateConfirm.title'),
+      message: t('users.regenerateConfirm.message', { name: u.name, email: u.email }),
+      confirmLabel: t('users.regenerateConfirm.confirmLabel'),
     });
     if (!ok) return;
     try {
       const res = await api.post<{ generatedPassword: string }>(`/password-resets/admin-regenerate/${u.id}`);
       setRegenResult({ user: u.name, password: res.generatedPassword });
     } catch (e: any) {
-      dialog.alert({ title: 'Failed', message: e.message, tone: 'danger' });
+      dialog.alert({ title: t('users.failed'), message: e.message, tone: 'danger' });
     }
   }
 
@@ -101,7 +96,7 @@ export default function UsersPage() {
       setRolesEdit(null);
       await load();
     } catch (e: any) {
-      dialog.alert({ title: 'Failed to update roles', message: e.message, tone: 'danger' });
+      dialog.alert({ title: t('users.rolesUpdateFailed'), message: e.message, tone: 'danger' });
     }
   }
 
@@ -115,7 +110,7 @@ export default function UsersPage() {
 
   return (
     <>
-      <Topbar title="Users" action={<PrimaryButton onClick={() => setOpenCreate(true)}>New user</PrimaryButton>} />
+      <Topbar title={t('users.title')} action={<PrimaryButton onClick={() => setOpenCreate(true)}>{t('users.newUser')}</PrimaryButton>} />
       <main className="p-6 lg:p-8 max-w-7xl w-full mx-auto">
         {error && <div className="mb-4 text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{error}</div>}
 
@@ -126,9 +121,9 @@ export default function UsersPage() {
         ) : (
           <DataTable
             rows={rows}
-            empty="No users yet — create one."
+            empty={t('users.empty')}
             columns={[
-              { key: 'user', header: 'User', render: (r) => (
+              { key: 'user', header: t('users.columns.user'), render: (r) => (
                 <div className="flex items-center gap-3">
                   <Avatar name={r.name} src={r.avatarUrl} />
                   <div>
@@ -137,39 +132,39 @@ export default function UsersPage() {
                   </div>
                 </div>
               ) },
-              { key: 'role', header: 'Roles', render: (r) => {
+              { key: 'role', header: t('users.columns.roles'), render: (r) => {
                 const effective: Role[] = r.roles ?? [r.role, ...(r.extraRoles ?? [])];
                 const set = Array.from(new Set(effective));
                 return (
                   <div className="flex flex-wrap gap-1.5 items-center">
                     {set.map((role) => (
                       <Badge key={role} tone={ToneForRole(role)}>
-                        {role === r.role ? '★ ' : ''}{ROLE_LABEL[role]}
+                        {role === r.role ? '★ ' : ''}{t(`users.roles.${ROLE_KEY[role]}.label`)}
                       </Badge>
                     ))}
                   </div>
                 );
               } },
-              { key: 'status', header: 'Status', render: (r) => (
-                <Badge tone={r.isActive ? 'success' : 'danger'}>{r.isActive ? 'active' : 'disabled'}</Badge>
+              { key: 'status', header: t('users.columns.status'), render: (r) => (
+                <Badge tone={r.isActive ? 'success' : 'danger'}>{r.isActive ? t('users.status.active') : t('users.status.disabled')}</Badge>
               ) },
-              { key: 'created', header: 'Created', render: (r) =>
+              { key: 'created', header: t('users.columns.created'), render: (r) =>
                 <span className="text-ink-500">{new Date(r.createdAt).toLocaleDateString()}</span> },
               { key: 'actions', header: '', render: (r) => (
                 <div className="flex items-center gap-1.5 justify-end">
                   <button
                     onClick={() => openRolesEditor(r)}
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border border-ink-200 dark:border-ink-700 text-ink-700 dark:text-ink-200 hover:bg-ink-50 dark:hover:bg-ink-800 transition"
-                    title="Edit roles"
+                    title={t('users.editRolesTitle')}
                   >
-                    <ShieldCheck className="size-3.5" /> Roles
+                    <ShieldCheck className="size-3.5" /> {t('users.rolesButton')}
                   </button>
                   <button
                     onClick={() => regenerate(r)}
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border border-ink-200 dark:border-ink-700 text-ink-700 dark:text-ink-200 hover:bg-ink-50 dark:hover:bg-ink-800 transition"
-                    title="Regenerate password"
+                    title={t('users.regeneratePasswordTitle')}
                   >
-                    <KeyRound className="size-3.5" /> Reset
+                    <KeyRound className="size-3.5" /> {t('users.resetButton')}
                   </button>
                 </div>
               ) },
@@ -182,67 +177,67 @@ export default function UsersPage() {
       <Modal
         open={openCreate}
         onClose={() => setOpenCreate(false)}
-        title="Create a new user"
-        description="Provision an account and assign the right role. Additional roles can be stacked from the user row afterwards."
+        title={t('users.createModal.title')}
+        description={t('users.createModal.description')}
         icon={<UserPlus className="size-5" />}
         intent="primary"
         size="xl"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setOpenCreate(false)}>Cancel</Button>
+            <Button variant="ghost" onClick={() => setOpenCreate(false)}>{t('users.cancel')}</Button>
             <Button type="submit" onClick={() => (document.getElementById('user-form') as HTMLFormElement)?.requestSubmit()}>
-              <UserPlus className="size-4" /> Create user
+              <UserPlus className="size-4" /> {t('users.createModal.submit')}
             </Button>
           </>
         }
       >
         <form id="user-form" onSubmit={create} className="space-y-6">
           <FormSection
-            title="Identity"
-            description="How the user will be addressed and signed in."
+            title={t('users.createModal.identitySection.title')}
+            description={t('users.createModal.identitySection.description')}
             required
           >
             <FormGrid cols={2}>
               <TextInput
-                label="Full name"
+                label={t('users.createModal.fullName')}
                 value={form.name}
                 onChange={(v) => setForm({ ...form, name: v })}
                 required
-                placeholder="e.g. Jane Doe"
-                hint="Displayed across the platform."
+                placeholder={t('users.createModal.fullNamePlaceholder')}
+                hint={t('users.createModal.fullNameHint')}
                 maxLength={120}
               />
               <TextInput
-                label="Email"
+                label={t('users.createModal.email')}
                 type="email"
                 value={form.email}
                 onChange={(v) => setForm({ ...form, email: v })}
                 required
-                placeholder="name@institution.tld"
-                hint="Used as the sign-in identifier. Must be unique."
+                placeholder={t('users.createModal.emailPlaceholder')}
+                hint={t('users.createModal.emailHint')}
               />
             </FormGrid>
           </FormSection>
 
           <FormSection
-            title="Initial password"
-            description="Share this with the user out-of-band. They can request a reset later from /forgot-password."
+            title={t('users.createModal.passwordSection.title')}
+            description={t('users.createModal.passwordSection.description')}
             required
           >
             <TextInput
-              label="Password"
+              label={t('users.createModal.password')}
               type="password"
               value={form.password}
               onChange={(v) => setForm({ ...form, password: v })}
               required
-              placeholder="At least 8 characters"
-              hint="Minimum 8 characters. Use a strong, unique password — the user can change it later."
+              placeholder={t('users.createModal.passwordPlaceholder')}
+              hint={t('users.createModal.passwordHint')}
             />
           </FormSection>
 
           <FormSection
-            title="Primary role"
-            description="Drives where the user lands after sign-in and the API privileges they hold by default."
+            title={t('users.createModal.roleSection.title')}
+            description={t('users.createModal.roleSection.description')}
             required
           >
             <label className="block">
@@ -251,13 +246,13 @@ export default function UsersPage() {
                 onChange={(e) => setForm({ ...form, role: e.target.value as Role })}
                 className="w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/30"
               >
-                {ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
+                {ROLES.map((r) => <option key={r} value={r}>{t(`users.roles.${ROLE_KEY[r]}.label`)}</option>)}
               </select>
-              <span className="block text-xs text-ink-500 dark:text-ink-400 mt-1.5">{ROLE_HINT[form.role]}</span>
+              <span className="block text-xs text-ink-500 dark:text-ink-400 mt-1.5">{t(`users.roles.${ROLE_KEY[form.role]}.hint`)}</span>
             </label>
             <FormFull>
               <div className="text-xs text-ink-500 dark:text-ink-400 bg-ink-50 dark:bg-ink-800/60 rounded-lg px-3 py-2 border border-ink-200 dark:border-ink-700">
-                Tip: you can grant additional roles (e.g. give a Teacher the Manager privileges) from the user's row after creation.
+                {t('users.createModal.roleTip')}
               </div>
             </FormFull>
           </FormSection>
@@ -268,23 +263,23 @@ export default function UsersPage() {
       <Modal
         open={!!rolesEdit}
         onClose={() => setRolesEdit(null)}
-        title={rolesEdit ? `Manage roles — ${rolesEdit.user.name}` : 'Manage roles'}
-        description="Set the primary role (controls landing page) and stack additional API-only privileges."
+        title={rolesEdit ? t('users.rolesModal.titleWithName', { name: rolesEdit.user.name }) : t('users.rolesModal.title')}
+        description={t('users.rolesModal.description')}
         icon={<ShieldCheck className="size-5" />}
         intent="primary"
         size="lg"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setRolesEdit(null)}>Cancel</Button>
-            <Button onClick={saveRoles}><ShieldCheck className="size-4" /> Save roles</Button>
+            <Button variant="ghost" onClick={() => setRolesEdit(null)}>{t('users.cancel')}</Button>
+            <Button onClick={saveRoles}><ShieldCheck className="size-4" /> {t('users.rolesModal.save')}</Button>
           </>
         }
       >
         {rolesEdit && (
           <div className="space-y-6">
             <FormSection
-              title="Primary role"
-              description="Determines where the user lands after sign-in and which UI scope they see."
+              title={t('users.rolesModal.primaryRole.title')}
+              description={t('users.rolesModal.primaryRole.description')}
               required
             >
               <select
@@ -297,14 +292,14 @@ export default function UsersPage() {
                 }}
                 className="w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/30"
               >
-                {ROLES.map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
+                {ROLES.map((r) => <option key={r} value={r}>{t(`users.roles.${ROLE_KEY[r]}.label`)}</option>)}
               </select>
-              <span className="block text-xs text-ink-500 dark:text-ink-400 mt-1.5">{ROLE_HINT[rolesEdit.primary]}</span>
+              <span className="block text-xs text-ink-500 dark:text-ink-400 mt-1.5">{t(`users.roles.${ROLE_KEY[rolesEdit.primary]}.hint`)}</span>
             </FormSection>
 
             <FormSection
-              title="Additional granted roles"
-              description="Stack roles to grant extra privileges without changing the landing page (e.g. a Teacher with Manager rights)."
+              title={t('users.rolesModal.additionalRoles.title')}
+              description={t('users.rolesModal.additionalRoles.description')}
             >
               <div className="space-y-2">
                 {ROLES.filter((r) => r !== rolesEdit.primary).map((r) => {
@@ -325,8 +320,8 @@ export default function UsersPage() {
                         onChange={() => toggleExtra(r)}
                       />
                       <div className="min-w-0">
-                        <div className="text-sm font-medium">{ROLE_LABEL[r]}</div>
-                        <div className="text-xs text-ink-500 dark:text-ink-400">{ROLE_HINT[r]}</div>
+                        <div className="text-sm font-medium">{t(`users.roles.${ROLE_KEY[r]}.label`)}</div>
+                        <div className="text-xs text-ink-500 dark:text-ink-400">{t(`users.roles.${ROLE_KEY[r]}.hint`)}</div>
                       </div>
                     </label>
                   );
@@ -341,13 +336,13 @@ export default function UsersPage() {
       <Modal
         open={!!regenResult}
         onClose={() => setRegenResult(null)}
-        title="Password regenerated"
-        footer={<Button onClick={() => setRegenResult(null)}>Done</Button>}
+        title={t('users.regenModal.title')}
+        footer={<Button onClick={() => setRegenResult(null)}>{t('users.done')}</Button>}
       >
         {regenResult && (
           <div className="space-y-3">
             <p className="text-sm text-ink-600 dark:text-ink-300">
-              A new password has been generated for <strong>{regenResult.user}</strong>. Share it securely — it will not be shown again.
+              {t.rich('users.regenModal.message', { name: regenResult.user, strong: (chunks) => <strong>{chunks}</strong> })}
             </p>
             <PasswordReveal password={regenResult.password} />
           </div>

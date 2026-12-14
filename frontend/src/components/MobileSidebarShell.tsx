@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 import { Menu, X } from 'lucide-react';
 import { categoryTheme } from '@/lib/category';
 
@@ -20,6 +21,7 @@ export function MobileSidebarShell({
     subtitle: string;
     children: ReactNode;
 }) {
+    const t = useTranslations('shared');
     const [open, setOpen] = useState(false);
 
     useEffect(() => {
@@ -47,7 +49,7 @@ export function MobileSidebarShell({
                     type="button"
                     onClick={() => setOpen(true)}
                     className="inline-flex items-center justify-center size-10 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-700 dark:text-ink-100 hover:bg-ink-50 dark:hover:bg-ink-700 transition shadow-sm"
-                    aria-label="Open menu"
+                    aria-label={t('mobileSidebarShell.openMenu')}
                     aria-expanded={open}
                     aria-controls="role-mobile-drawer"
                 >
@@ -77,12 +79,12 @@ export function MobileSidebarShell({
                         className="absolute top-0 left-0 h-full w-[82%] max-w-xs bg-white dark:bg-ink-900 border-r border-ink-200 dark:border-ink-800 shadow-2xl flex flex-col"
                     >
                         <div className="flex items-center justify-between px-4 py-3 border-b border-ink-200 dark:border-ink-800">
-                            <span className="text-xs uppercase tracking-wider text-ink-500 dark:text-ink-400">Navigation</span>
+                            <span className="text-xs uppercase tracking-wider text-ink-500 dark:text-ink-400">{t('mobileSidebarShell.navigation')}</span>
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
                                 className="inline-flex items-center justify-center size-9 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500 dark:text-ink-400"
-                                aria-label="Close menu"
+                                aria-label={t('mobileSidebarShell.closeMenu')}
                             >
                                 <X className="size-5" />
                             </button>

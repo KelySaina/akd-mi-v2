@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Sparkles, ArrowRight,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -22,7 +23,8 @@ function icon(type: string) {
  * Vibrant: full-bleed color blocks, oversized gradient headlines, playful
  * chunky cards. Drops the muted palette for big saturated brand surfaces.
  */
-export default function VibrantLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function VibrantLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-white dark:bg-ink-950 text-ink-900 dark:text-ink-100 overflow-x-hidden">
             {/* Floating pill nav */}
@@ -50,10 +52,10 @@ export default function VibrantLanding({ inst, name, category, primaryAddress, g
             <section className="relative px-4 sm:px-6 md:px-10 lg:px-14 pt-12 sm:pt-20 md:pt-28 pb-16 sm:pb-24 max-w-7xl mx-auto">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-bold mb-6 sm:mb-8 border-2 border-brand-200 dark:border-brand-500/30">
                     <Sparkles className="size-3.5" />
-                    {inst?.foundedYear ? `Since ${inst.foundedYear}` : 'Hello there'}
+                    {inst?.foundedYear ? t('vibrant.hero.since', { year: inst.foundedYear }) : t('vibrant.hero.helloThere')}
                 </div>
                 <h1 className="font-black tracking-tighter leading-[0.9] text-[clamp(2.5rem,10vw,8rem)]">
-                    <span className="block">Welcome to</span>
+                    <span className="block">{t('vibrant.hero.heading')}</span>
                     <span className="block text-grad-brand break-words">{name}.</span>
                 </h1>
                 {inst?.description && (
@@ -65,7 +67,7 @@ export default function VibrantLanding({ inst, name, category, primaryAddress, g
                     <AccessCTA variant="hero" />
                     {inst?.description && (
                         <a href="#about" className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-white dark:bg-ink-900 border-2 border-ink-900 dark:border-ink-100 font-bold hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0_0_rgba(15,23,42,0.9)] dark:hover:shadow-[4px_4px_0_0_rgba(241,245,249,0.6)] transition text-sm sm:text-base">
-                            Learn more <ArrowRight className="size-4" />
+                            {t('vibrant.hero.learnMore')} <ArrowRight className="size-4" />
                         </a>
                     )}
                 </div>
@@ -77,10 +79,10 @@ export default function VibrantLanding({ inst, name, category, primaryAddress, g
             {/* Facts in colored chunky cards */}
             <section className="px-4 sm:px-6 md:px-10 lg:px-14 pb-12 sm:pb-16 max-w-7xl mx-auto">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                    <ChunkyStat tone="brand"  label="Founded" value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
-                    <ChunkyStat tone="accent" label="Type"    value={category} />
-                    <ChunkyStat tone="ink"    label="City"    value={primaryAddress?.city ?? '—'} />
-                    <ChunkyStat tone="brand"  label="Country" value={primaryAddress?.country ?? '—'} />
+                    <ChunkyStat tone="brand"  label={t('vibrant.facts.founded')} value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
+                    <ChunkyStat tone="accent" label={t('vibrant.facts.type')}    value={category} />
+                    <ChunkyStat tone="ink"    label={t('vibrant.facts.city')}    value={primaryAddress?.city ?? '—'} />
+                    <ChunkyStat tone="brand"  label={t('vibrant.facts.country')} value={primaryAddress?.country ?? '—'} />
                 </div>
             </section>
 
@@ -88,13 +90,13 @@ export default function VibrantLanding({ inst, name, category, primaryAddress, g
             {inst?.description && (
                 <section id="about" className="bg-grad-brand text-white">
                     <div className="px-4 sm:px-6 md:px-10 lg:px-14 py-16 sm:py-20 md:py-24 max-w-5xl mx-auto">
-                        <div className="text-xs uppercase tracking-[0.25em] text-white/80 mb-4 font-bold">About</div>
+                        <div className="text-xs uppercase tracking-[0.25em] text-white/80 mb-4 font-bold">{t('vibrant.about.eyebrow')}</div>
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-6 sm:mb-8">{name}</h2>
                         <p className="text-base sm:text-lg md:text-xl leading-relaxed whitespace-pre-line text-white/95 max-w-3xl">
                             {inst.description}
                         </p>
                         {inst.legalName && inst.legalName !== inst.name && (
-                            <p className="mt-6 text-xs sm:text-sm text-white/70">Legal name: {inst.legalName}</p>
+                            <p className="mt-6 text-xs sm:text-sm text-white/70">{t('vibrant.about.legalName', { legalName: inst.legalName })}</p>
                         )}
                     </div>
                 </section>
@@ -104,7 +106,7 @@ export default function VibrantLanding({ inst, name, category, primaryAddress, g
             {gallery.length > 0 && (
                 <section id="gallery" className="px-4 sm:px-6 md:px-10 lg:px-14 py-16 sm:py-20 md:py-24 max-w-7xl mx-auto">
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-8 sm:mb-10">
-                        On <span className="text-grad-brand">campus</span>
+                        {t('vibrant.gallery.heading')} <span className="text-grad-brand">{t('vibrant.gallery.highlight')}</span>
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                         {gallery.map((m) => (
@@ -123,13 +125,13 @@ export default function VibrantLanding({ inst, name, category, primaryAddress, g
             {/* Contact: side-by-side chunky panels */}
             <section id="contact" className="px-4 sm:px-6 md:px-10 lg:px-14 py-16 sm:py-20 md:py-24 max-w-6xl mx-auto">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-8 sm:mb-10">
-                    Say <span className="text-grad-brand">hi</span>.
+                    {t('vibrant.contact.heading')} <span className="text-grad-brand">{t('vibrant.contact.highlight')}</span>.
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
                     {(inst?.addresses ?? []).length > 0 ? (
                         <ChunkyPanel>
                             <div className="flex items-center gap-2 mb-4 font-bold uppercase tracking-wider text-xs">
-                                <MapPin className="size-4 text-brand-600 dark:text-brand-400" /> Addresses
+                                <MapPin className="size-4 text-brand-600 dark:text-brand-400" /> {t('vibrant.contact.addressesLabel')}
                             </div>
                             <ul className="space-y-4">
                                 {inst!.addresses.map((a) => (
@@ -142,13 +144,13 @@ export default function VibrantLanding({ inst, name, category, primaryAddress, g
                             </ul>
                         </ChunkyPanel>
                     ) : (
-                        <ChunkyPanel><p className="text-sm text-ink-500">No address published yet.</p></ChunkyPanel>
+                        <ChunkyPanel><p className="text-sm text-ink-500">{t('vibrant.contact.noAddress')}</p></ChunkyPanel>
                     )}
 
                     {(inst?.contacts ?? []).length > 0 ? (
                         <ChunkyPanel>
                             <div className="flex items-center gap-2 mb-4 font-bold uppercase tracking-wider text-xs">
-                                <Phone className="size-4 text-brand-600 dark:text-brand-400" /> Channels
+                                <Phone className="size-4 text-brand-600 dark:text-brand-400" /> {t('vibrant.contact.channelsLabel')}
                             </div>
                             <ul className="space-y-1.5">
                                 {inst!.contacts.map((c) => {
@@ -165,14 +167,14 @@ export default function VibrantLanding({ inst, name, category, primaryAddress, g
                             </ul>
                         </ChunkyPanel>
                     ) : (
-                        <ChunkyPanel><p className="text-sm text-ink-500">No contact channels yet.</p></ChunkyPanel>
+                        <ChunkyPanel><p className="text-sm text-ink-500">{t('vibrant.contact.noContact')}</p></ChunkyPanel>
                     )}
                 </div>
             </section>
 
             <footer className="px-4 sm:px-6 md:px-10 lg:px-14 py-5 sm:py-6 text-xs sm:text-sm text-ink-500 border-t-2 border-ink-900 dark:border-ink-100 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                 <span className="font-bold">© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('vibrant.footer.poweredBy')}</span>
             </footer>
         </main>
     );

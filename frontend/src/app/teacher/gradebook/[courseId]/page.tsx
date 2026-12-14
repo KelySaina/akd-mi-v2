@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { ArrowLeft, BookOpen, Plus, Trash2, Pencil, ClipboardList } from 'lucide-react';
 import { Topbar } from '@/components/Topbar';
 import { Avatar } from '@/components/DataTable';
@@ -65,6 +66,7 @@ export default function GradebookCoursePage() {
     const [addOpen, setAddOpen] = useState(false);
     const [editing, setEditing] = useState<Assessment | null>(null);
     const [form, setForm] = useState({ name: '', maxScore: '100', weight: '1' });
+    const t = useTranslations('teacher');
 
     const load = useCallback(async () => {
         setError(null);
@@ -118,7 +120,7 @@ export default function GradebookCoursePage() {
                 }
             } else {
                 const score = Number(trimmed.replace(',', '.'));
-                if (Number.isNaN(score)) { setError('Score must be a number'); return; }
+                if (Number.isNaN(score)) { setError(t('gradebookDetail.errorScoreMustBeNumber')); return; }
                 if (existing) {
                     if (score === existing.score) return;
                     await api.patch(`/grades/${existing.id}`, { score });
@@ -147,11 +149,11 @@ export default function GradebookCoursePage() {
     }
     async function saveAssessment() {
         const name = form.name.trim();
-        if (!name) { setError('Name is required'); return; }
+        if (!name) { setError(t('gradebookDetail.errorNameRequired')); return; }
         const maxScore = Number(form.maxScore);
         const weight = Number(form.weight);
-        if (!Number.isFinite(maxScore) || maxScore <= 0) { setError('Max score must be > 0'); return; }
-        if (!Number.isFinite(weight) || weight < 0) { setError('Weight must be ≥ 0'); return; }
+        if (!Number.isFinite(maxScore) || maxScore <= 0) { setError(t('gradebookDetail.errorMaxScorePositive')); return; }
+        if (!Number.isFinite(weight) || weight < 0) { setError(t('gradebookDetail.errorWeightNonNegative')); return; }
         try {
             if (editing) {
                 await api.patch(`/assessments/${editing.id}`, { name, maxScore, weight });
@@ -171,12 +173,12 @@ export default function GradebookCoursePage() {
     async function removeAssessment(a: Assessment) {
         const usedCount = grades.filter((g) => g.assessmentId === a.id).length;
         const ok = await dialog.confirm({
-            title: `Remove “${a.name}”?`,
+            title: t('gradebookDetail.removeConfirmTitle', { name: a.name }),
             message: usedCount > 0
-                ? `This will also delete ${usedCount} grade${usedCount === 1 ? '' : 's'} recorded under this assessment.`
-                : 'No grades are recorded yet. The column will be removed.',
+                ? t('gradebookDetail.removeConfirmMessageWithGrades', { n: usedCount })
+                : t('gradebookDetail.removeConfirmMessageNoGrades'),
             tone: 'danger',
-            confirmLabel: 'Remove',
+            confirmLabel: t('gradebookDetail.removeConfirmLabel'),
         });
         if (!ok) return;
         try {
@@ -188,7 +190,7 @@ export default function GradebookCoursePage() {
     if (loading) {
         return (
             <>
-                <Topbar title="Gradebook" />
+                <Topbar title={t('gradebookDetail.title')} />
                 <main className="p-6"><div className="max-w-6xl mx-auto h-64 rounded-2xl shimmer" /></main>
             </>
         );
@@ -196,10 +198,10 @@ export default function GradebookCoursePage() {
     if (!course) {
         return (
             <>
-                <Topbar title="Gradebook" />
+                <Topbar title={t('gradebookDetail.title')} />
                 <main className="p-6 max-w-5xl mx-auto">
-                    <div className="text-sm text-rose-700">{error ?? 'Course not found.'}</div>
-                    <Link href="/teacher/gradebook" className="mt-3 inline-flex items-center gap-1 text-brand-700 hover:underline"><ArrowLeft className="size-4" /> Back to gradebook</Link>
+                    <div className="text-sm text-rose-700">{error ?? t('gradebookDetail.courseNotFound')}</div>
+                    <Link href="/teacher/gradebook" className="mt-3 inline-flex items-center gap-1 text-brand-700 hover:underline"><ArrowLeft className="size-4" /> {t('gradebookDetail.backToGradebook')}</Link>
                 </main>
             </>
         );
@@ -207,10 +209,10 @@ export default function GradebookCoursePage() {
 
     return (
         <>
-            <Topbar title="Gradebook" />
+            <Topbar title={t('gradebookDetail.title')} />
             <main className="p-4 lg:p-6 max-w-7xl w-full mx-auto space-y-4">
                 <Link href="/teacher/gradebook" className="inline-flex items-center gap-1 text-sm text-ink-500 dark:text-ink-400 hover:text-amber-700 dark:hover:text-amber-300">
-                    <ArrowLeft className="size-4" /> All courses
+                    <ArrowLeft className="size-4" /> {t('gradebookDetail.allCourses')}
                 </Link>
 
                 <div className="rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 relative overflow-hidden">
@@ -220,10 +222,10 @@ export default function GradebookCoursePage() {
                             <BookOpen className="size-6" />
                         </div>
                         <div className="min-w-0 flex-1">
-                            <div className="text-xs uppercase tracking-wider text-white/70"><code>{course.code}</code> · {course.credits} credit{course.credits !== 1 ? 's' : ''}</div>
+                            <div className="text-xs uppercase tracking-wider text-white/70"><code>{course.code}</code> · {t('courseDetail.creditCount', { n: course.credits })}</div>
                             <h2 className="text-xl font-bold truncate">{course.title}</h2>
                             <div className="text-xs text-white/80 mt-1">
-                                {assessments.length} assessment{assessments.length === 1 ? '' : 's'} · {visible.length} student{visible.length !== 1 ? 's' : ''}
+                                {t('gradebookDetail.assessmentsAndStudents', { a: assessments.length, s: visible.length })}
                             </div>
                         </div>
                     </div>
@@ -235,19 +237,19 @@ export default function GradebookCoursePage() {
                         onChange={(e) => setYearFilter(e.target.value)}
                         className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
                     >
-                        <option value="all">All academic years</option>
+                        <option value="all">{t('gradebookDetail.allAcademicYears')}</option>
                         {years.map((y) => <option key={y} value={y}>{y}</option>)}
                     </select>
-                    <Button onClick={openAdd}><Plus className="size-4" /> Add assessment</Button>
+                    <Button onClick={openAdd}><Plus className="size-4" /> {t('gradebookDetail.addAssessment')}</Button>
                     <span className="text-xs text-ink-500 dark:text-ink-400">
-                        Tip: click any cell, type a score and press Enter to save. Empty + Enter clears the grade.
+                        {t('gradebookDetail.tip')}
                     </span>
                 </div>
 
                 {error && (
                     <div className="text-sm text-rose-700 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
                         <span>{error}</span>
-                        <button onClick={() => setError(null)} className="text-rose-600 hover:underline text-xs">dismiss</button>
+                        <button onClick={() => setError(null)} className="text-rose-600 hover:underline text-xs">{t('gradebookDetail.dismiss')}</button>
                     </div>
                 )}
 
@@ -255,27 +257,27 @@ export default function GradebookCoursePage() {
                     {assessments.length === 0 ? (
                         <div className="p-12 text-center">
                             <ClipboardList className="size-10 mx-auto text-ink-300 dark:text-ink-600 mb-3" />
-                            <div className="text-sm text-ink-600 dark:text-ink-300 font-medium">No assessments yet</div>
+                            <div className="text-sm text-ink-600 dark:text-ink-300 font-medium">{t('gradebookDetail.noAssessmentsYet')}</div>
                             <div className="text-xs text-ink-500 dark:text-ink-400 mt-1 mb-4">
-                                Define the gradeable items for this course (e.g. Midterm, Final, Quiz 1).
+                                {t('gradebookDetail.noAssessmentsHint')}
                             </div>
-                            <Button onClick={openAdd}><Plus className="size-4" /> Add the first assessment</Button>
+                            <Button onClick={openAdd}><Plus className="size-4" /> {t('gradebookDetail.addFirstAssessment')}</Button>
                         </div>
                     ) : visible.length === 0 ? (
-                        <div className="p-12 text-center text-sm text-ink-500">No students in this course {yearFilter !== 'all' ? `for ${yearFilter}.` : '.'}</div>
+                        <div className="p-12 text-center text-sm text-ink-500">{t('gradebookDetail.noStudentsInCourse', { hasYear: yearFilter !== 'all' ? 'yes' : 'other', year: yearFilter })}</div>
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead className="bg-ink-50 dark:bg-ink-800/60 text-ink-600 dark:text-ink-300">
                                     <tr>
-                                        <th className="sticky left-0 bg-ink-50 dark:bg-ink-800/60 z-10 text-left px-4 py-2 font-medium min-w-[14rem]">Student</th>
+                                        <th className="sticky left-0 bg-ink-50 dark:bg-ink-800/60 z-10 text-left px-4 py-2 font-medium min-w-[14rem]">{t('gradebookDetail.studentColumn')}</th>
                                         {assessments.map((a) => (
                                             <th key={a.id} className="px-3 py-2 text-center font-medium whitespace-nowrap min-w-[7rem]">
                                                 <div className="flex items-center justify-center gap-1 group">
                                                     <button
                                                         onClick={() => openEdit(a)}
                                                         className="hover:text-brand-600 dark:hover:text-brand-300 inline-flex items-center gap-1"
-                                                        title="Edit assessment"
+                                                        title={t('gradebookDetail.editAssessment')}
                                                     >
                                                         <span>{a.name}</span>
                                                         <Pencil className="size-3 opacity-0 group-hover:opacity-60" />
@@ -283,7 +285,7 @@ export default function GradebookCoursePage() {
                                                     <button
                                                         onClick={() => removeAssessment(a)}
                                                         className="opacity-0 group-hover:opacity-100 text-rose-500 hover:text-rose-700 transition"
-                                                        title="Remove assessment"
+                                                        title={t('gradebookDetail.removeAssessment')}
                                                     >
                                                         <Trash2 className="size-3.5" />
                                                     </button>
@@ -291,7 +293,7 @@ export default function GradebookCoursePage() {
                                                 <div className="text-[10px] font-normal text-ink-400">/ {a.maxScore} · ×{a.weight}</div>
                                             </th>
                                         ))}
-                                        <th className="px-3 py-2 text-center font-medium">Average</th>
+                                        <th className="px-3 py-2 text-center font-medium">{t('gradebookDetail.averageColumn')}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-ink-100 dark:divide-ink-800">
@@ -339,10 +341,10 @@ export default function GradebookCoursePage() {
             <Modal
                 open={addOpen}
                 onClose={() => setAddOpen(false)}
-                title={editing ? `Edit assessment · ${editing.name}` : 'Add a new assessment'}
+                title={editing ? t('gradebookDetail.editAssessmentModalTitle', { name: editing.name }) : t('gradebookDetail.addAssessmentModalTitle')}
                 description={editing
-                    ? 'Update the assessment definition. Existing grade scores are kept; the maximum score is propagated.'
-                    : 'Define a gradeable item for this course. It becomes a column in the gradebook.'}
+                    ? t('gradebookDetail.editAssessmentDescription')
+                    : t('gradebookDetail.addAssessmentDescription')}
                 icon={<ClipboardList className="size-5" />}
                 intent="primary"
                 size="lg"
@@ -350,42 +352,42 @@ export default function GradebookCoursePage() {
                     <>
                         {editing && (
                             <Button variant="danger" onClick={async () => { setAddOpen(false); await removeAssessment(editing); }}>
-                                <Trash2 className="size-4" /> Delete
+                                <Trash2 className="size-4" /> {t('gradebookDetail.deleteButton')}
                             </Button>
                         )}
-                        <Button variant="ghost" onClick={() => setAddOpen(false)}>Cancel</Button>
+                        <Button variant="ghost" onClick={() => setAddOpen(false)}>{t('gradebookDetail.cancel')}</Button>
                         <Button onClick={saveAssessment}>
-                            <ClipboardList className="size-4" /> {editing ? 'Save changes' : 'Create assessment'}
+                            <ClipboardList className="size-4" /> {editing ? t('gradebookDetail.saveChanges') : t('gradebookDetail.createAssessment')}
                         </Button>
                     </>
                 }
             >
-                <FormSection title="Identity" description="How this assessment appears as a column header." required>
+                <FormSection title={t('gradebookDetail.identitySectionTitle')} description={t('gradebookDetail.identitySectionDescription')} required>
                     <TextInput
-                        label="Name"
+                        label={t('gradebookDetail.nameLabel')}
                         value={form.name}
                         onChange={(v) => setForm({ ...form, name: v })}
                         required
-                        placeholder="Midterm exam"
+                        placeholder={t('gradebookDetail.namePlaceholder')}
                         maxLength={120}
-                        hint="Examples: Midterm, Final, Quiz 1, Lab report."
+                        hint={t('gradebookDetail.nameHint')}
                     />
                 </FormSection>
-                <FormSection title="Scoring" description="Scale and contribution to the weighted average.">
+                <FormSection title={t('gradebookDetail.scoringSectionTitle')} description={t('gradebookDetail.scoringSectionDescription')}>
                     <FormGrid cols={2}>
                         <TextInput
-                            label="Max score"
+                            label={t('gradebookDetail.maxScoreLabel')}
                             type="number"
                             value={form.maxScore}
                             onChange={(v) => setForm({ ...form, maxScore: v })}
-                            hint="Value cells are graded out of (e.g. 20, 100)."
+                            hint={t('gradebookDetail.maxScoreHint')}
                         />
                         <TextInput
-                            label="Weight"
+                            label={t('gradebookDetail.weightLabel')}
                             type="number"
                             value={form.weight}
                             onChange={(v) => setForm({ ...form, weight: v })}
-                            hint="Relative weight in the course average. Use 1 for equal weighting."
+                            hint={t('gradebookDetail.weightHint')}
                         />
                     </FormGrid>
                 </FormSection>

@@ -1,0 +1,850 @@
+{
+  "layout": {},
+  "dashboard": {
+    "title": "Tableau de bord",
+    "welcomeBack": "Bon retour",
+    "greeting": "Voici ce qui se passe dans votre établissement aujourd'hui.",
+    "cards": {
+      "users": "Utilisateurs",
+      "students": "Étudiants",
+      "teachers": "Enseignants",
+      "courses": "Cours"
+    },
+    "recentActivity": "Activité récente",
+    "viewAll": "Tout afficher",
+    "noActivity": "Aucune activité pour le moment.",
+    "quickLinks": "Accès rapides",
+    "links": {
+      "addStudent": "Ajouter un étudiant",
+      "addTeacher": "Ajouter un enseignant",
+      "newCourse": "Nouveau cours",
+      "modules": "Modules",
+      "institution": "Établissement",
+      "reports": "Rapports"
+    }
+  },
+  "activity": {
+    "title": "Activité",
+    "heading": "Activité récente",
+    "subtitle": "Ce qui se passe dans votre établissement",
+    "refresh": "Actualiser",
+    "all": "Tout",
+    "kinds": {
+      "student": "Étudiants",
+      "teacher": "Enseignants",
+      "course": "Cours",
+      "enrollment": "Inscriptions",
+      "grade": "Notes",
+      "media": "Médias",
+      "status": "Changements de statut",
+      "settings": "Paramètres",
+      "deletion": "Suppressions"
+    },
+    "empty": "Aucune activité pour le moment."
+  },
+  "courses": {
+    "title": "Cours",
+    "newCourse": "Nouveau cours",
+    "empty": "Aucun cours pour le moment — créez le premier.",
+    "noDescription": "Aucune description.",
+    "unassigned": "— non assigné —",
+    "teacherPrefix": "Enseignant :",
+    "credits": "{n, plural, one {# crédit} other {# crédits}}",
+    "edit": "Modifier",
+    "attachments": "Pièces jointes",
+    "deleteCourseLabel": "Supprimer le cours",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "saveChanges": "Enregistrer les modifications",
+    "createCourse": "Créer le cours",
+    "status": {
+      "active": "actif",
+      "archived": "archivé"
+    },
+    "deleteConfirm": {
+      "title": "Supprimer le cours",
+      "message": "Supprimer « {code} — {title} » ?\n\nCela supprimera les inscriptions et pièces jointes de ce cours. Les fichiers resteront dans la médiathèque.",
+      "confirmLabel": "Supprimer le cours"
+    },
+    "modal": {
+      "createTitle": "Créer un nouveau cours",
+      "editTitle": "Modifier le cours · {code}",
+      "createDescription": "Un cours regroupe des étudiants autour d'un syllabus et d'un enseignant. Vous pourrez ajouter des pièces jointes et des colonnes de notes plus tard.",
+      "editDescription": "Mettez à jour les détails du cours. Les modifications s'appliquent immédiatement à toutes les inscriptions actuelles et futures."
+    },
+    "form": {
+      "identitySection": {
+        "title": "Identité du cours",
+        "description": "Affiché dans les catalogues, emplois du temps et bulletins de notes."
+      },
+      "code": "Code",
+      "codeHint": "Identifiant court (valable pour tout l'établissement).",
+      "titleLabel": "Titre",
+      "titlePlaceholder": "Introduction à l'informatique",
+      "academicSection": {
+        "title": "Configuration académique",
+        "description": "Poids et responsable du cours."
+      },
+      "creditsLabel": "Crédits",
+      "creditsHint": "Nombre de crédits attribués à la validation.",
+      "teacherLabel": "Enseignant",
+      "teacherUnassigned": "— Non assigné —",
+      "teacherLoadFailed": "Échec du chargement des enseignants",
+      "teacherErrorHint": "Impossible de charger les enseignants : {error}",
+      "teacherEmptyHint": "Aucun enseignant pour le moment — créez-en un depuis la page Enseignants pour l'assigner ici.",
+      "teacherCountHint": "{n, plural, one {# enseignant disponible} other {# enseignants disponibles}}.",
+      "descSection": {
+        "title": "Description",
+        "description": "De quoi parle ce cours. Affiché aux étudiants avant leur inscription."
+      },
+      "descLabel": "Description du cours",
+      "descPlaceholder": "Résumé succinct des objectifs, prérequis et modalités d'évaluation."
+    },
+    "attachModal": {
+      "title": "Pièces jointes",
+      "titleWithCode": "Pièces jointes · {code}",
+      "description": "Choisissez syllabus, supports et documents complémentaires depuis la médiathèque de l'établissement, ou téléversez de nouveaux fichiers."
+    }
+  },
+  "enrollments": {
+    "title": "Inscriptions",
+    "bulkEnroll": "Inscription groupée",
+    "pendingBanner": "{n, plural, one {# demande d'inscription} other {# demandes d'inscription}} en attente de validation",
+    "review": "Examiner →",
+    "searchPlaceholder": "Rechercher un étudiant, un code ou un titre…",
+    "allStatuses": "Tous les statuts",
+    "allYears": "Toutes les années",
+    "countOf": "{visible} sur {total}",
+    "noMatch": "Aucune inscription ne correspond à ces filtres.",
+    "columns": {
+      "student": "Étudiant",
+      "course": "Cours",
+      "year": "Année",
+      "teacher": "Enseignant",
+      "status": "Statut"
+    },
+    "approve": "Approuver",
+    "reject": "Rejeter",
+    "changeStatus": "Changer le statut",
+    "delete": "Supprimer",
+    "deleteFailed": "Échec de la suppression",
+    "updateFailed": "Échec de la mise à jour",
+    "deleteConfirm": {
+      "title": "Supprimer l'inscription ?",
+      "message": "Supprimer définitivement l'inscription de {name} au cours {code} ? Cette action est irréversible."
+    },
+    "pageOf": "Page {page} sur {total}",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "cancel": "Annuler",
+    "bulkModal": {
+      "title": "Inscrire plusieurs étudiants à des cours",
+      "completeTitle": "Inscription groupée terminée",
+      "completeMessage": "{created, plural, one {# inscription créée} other {# inscriptions créées}}.",
+      "completeMessageWithSkipped": "{created, plural, one {# inscription créée} other {# inscriptions créées}}, {skipped} ignorée(s) (déjà inscrit).",
+      "failedTitle": "Échec de l'inscription groupée",
+      "willCreate": "{n, plural, one {<b>#</b> inscription sera créée} other {<b>#</b> inscriptions seront créées}}",
+      "pickHint": "Sélectionnez au moins un étudiant et un cours",
+      "enrolling": "Inscription en cours…",
+      "enrollCount": "Inscrire {n}",
+      "enroll": "Inscrire",
+      "academicContext": "Contexte académique",
+      "academicYear": "Année académique",
+      "semester": "Semestre",
+      "studentsColumn": "Étudiants",
+      "coursesColumn": "Cours",
+      "noStudentsMatch": "Aucun étudiant ne correspond à votre recherche.",
+      "noStudentsYet": "Aucun étudiant pour le moment — créez-en un depuis la page Étudiants.",
+      "noCoursesMatch": "Aucun cours ne correspond à votre recherche.",
+      "noCoursesYet": "Aucun cours pour le moment — créez-en un depuis la page Cours.",
+      "clear": "Effacer",
+      "selectAll": "Tout sélectionner",
+      "selectAllVisible": "Sélectionner les éléments visibles",
+      "searchPlaceholder": "Rechercher…",
+      "thisYear": "cette année",
+      "skipNote": "Les inscriptions déjà existantes pour <b>{year}</b> seront automatiquement ignorées. L'enseignant par défaut du cours est assigné sauf modification ultérieure."
+    },
+    "statuses": {
+      "pending": "En attente",
+      "enrolled": "Inscrit",
+      "rejected": "Rejeté",
+      "dropped": "Abandonné",
+      "withdrawn": "Retiré",
+      "completed": "Terminé"
+    }
+  },
+  "institution": {
+    "title": "Établissement",
+    "notFound": "Aucun établissement trouvé.",
+    "uncategorized": "Non catégorisé",
+    "cancel": "Annuler",
+    "tabs": {
+      "profile": "Profil",
+      "addresses": "Adresses",
+      "contacts": "Contacts"
+    },
+    "profile": {
+      "name": "Nom",
+      "legalName": "Raison sociale",
+      "category": "Catégorie",
+      "foundedYear": "Année de fondation",
+      "website": "Site web",
+      "description": "Description",
+      "descriptionPlaceholder": "Présentez votre établissement aux visiteurs…",
+      "logo": "Logo",
+      "logoHint": "Un format carré fonctionne mieux.",
+      "cover": "Couverture",
+      "coverHint": "Image large pour la bannière d'accueil.",
+      "publishLabel": "Publier le profil de l'établissement publiquement",
+      "saving": "Enregistrement",
+      "saveChanges": "Enregistrer les modifications",
+      "saved": "Enregistré."
+    },
+    "addresses": {
+      "title": "Adresses",
+      "subtitle": "Où votre établissement opère.",
+      "add": "Ajouter une adresse",
+      "empty": "Aucune adresse pour le moment.",
+      "primary": "Principale",
+      "edit": "Modifier",
+      "save": "Enregistrer",
+      "deleteTitle": "Supprimer l'adresse",
+      "deleteMessage": "Supprimer cette adresse ?",
+      "delete": "Supprimer",
+      "addTitle": "Ajouter une adresse",
+      "editTitle": "Modifier l'adresse",
+      "form": {
+        "label": "Libellé",
+        "labelPlaceholder": "Siège, Annexe, Campus Nord…",
+        "street": "Adresse",
+        "line2": "Complément d'adresse",
+        "line2Placeholder": "Bâtiment, étage…",
+        "city": "Ville",
+        "region": "Région / Province",
+        "postalCode": "Code postal",
+        "country": "Pays",
+        "markPrimary": "Marquer comme adresse principale"
+      }
+    },
+    "contacts": {
+      "title": "Contacts",
+      "subtitle": "Numéros de téléphone, e-mails, réseaux sociaux…",
+      "add": "Ajouter un contact",
+      "addTitle": "Ajouter un contact",
+      "empty": "Aucun canal de contact pour le moment.",
+      "primary": "principal",
+      "deleteTitle": "Supprimer le contact",
+      "deleteMessage": "Supprimer ce contact ?",
+      "delete": "Supprimer",
+      "form": {
+        "type": "Type",
+        "value": "Valeur",
+        "label": "Libellé",
+        "labelPlaceholder": "Accueil principal, Admissions…",
+        "markPrimary": "Marquer comme principal"
+      }
+    }
+  },
+  "media": {
+    "title": "Médiathèque",
+    "upload": "Téléverser",
+    "uploading": "Téléversement…",
+    "searchPlaceholder": "Rechercher par nom ou URL…",
+    "allKinds": "Tous les types",
+    "itemCount": "{n, plural, one {# élément} other {# éléments}}",
+    "dropHint": "Déposez des fichiers ici ou cliquez sur <upload>Téléverser</upload>.",
+    "dropSubHint": "Les images sont stockées sur MinIO et réutilisables dans toute l'application.",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "copyUrl": "Copier l'URL",
+    "copied": "Copié",
+    "exampleLabel": "ex. :",
+    "deleteConfirm": {
+      "title": "Supprimer le média",
+      "message": "Supprimer ce média ? Il sera retiré de tous les cours auxquels il est associé.",
+      "confirmLabel": "Supprimer"
+    },
+    "kindModal": {
+      "title": "De quel type de fichiers s'agit-il ?",
+      "descriptionSingle": "Choisissez une catégorie pour « {name} » — cela détermine où il apparaîtra dans l'application.",
+      "descriptionMultiple": "Choisissez une catégorie pour les {n} fichiers — cela détermine où ils apparaîtront dans l'application."
+    },
+    "uploadCount": "Téléverser {n, plural, one {# fichier} other {# fichiers}}",
+    "kinds": {
+      "auto": {
+        "label": "Auto intelligent",
+        "blurb": "Détermine le type selon le format du fichier. Les images deviennent des photos de galerie, les vidéos des vidéos, le reste des documents.",
+        "example": "À utiliser quand vous téléversez un lot mixte et voulez simplement qu'il soit trié."
+      },
+      "logo": {
+        "label": "Logo",
+        "blurb": "Le symbole de votre établissement — affiché dans la barre supérieure, sur la page d'accueil publique et sur les liens partagés.",
+        "example": "Un PNG/SVG transparent du logo de l'école."
+      },
+      "cover": {
+        "label": "Couverture",
+        "blurb": "Grande image d'en-tête utilisée en haut de la page d'accueil et dans les bannières.",
+        "example": "Une photo panoramique du campus ou d'une salle de classe."
+      },
+      "gallery": {
+        "label": "Galerie",
+        "blurb": "Photos réutilisables pour les vignettes de cours, les comptes rendus d'événements, les diaporamas et les emplacements décoratifs du site.",
+        "example": "Photos de classe, instantanés d'événements, illustrations."
+      },
+      "document": {
+        "label": "Document",
+        "blurb": "PDF et documents téléchargeables que les étudiants ou le personnel pourraient avoir besoin de lire ou d'imprimer.",
+        "example": "Syllabus, brochure, formulaire d'inscription, règlement intérieur."
+      },
+      "video": {
+        "label": "Vidéo",
+        "blurb": "Vidéos promotionnelles ou de cours. Stockées telles quelles ; intégrez-les par URL si besoin.",
+        "example": "Vidéo de bienvenue, bande-annonce de cours."
+      },
+      "other": {
+        "label": "Autre",
+        "blurb": "Tout ce qui ne correspond pas aux catégories ci-dessus. N'apparaît pas dans les sélecteurs d'images par défaut.",
+        "example": "Feuilles de calcul, archives, fichiers bruts."
+      }
+    },
+    "editModal": {
+      "title": "Modifier le média",
+      "kind": "Type",
+      "sortOrder": "Ordre d'affichage",
+      "caption": "Légende"
+    }
+  },
+  "messages": {
+    "title": "Messages"
+  },
+  "modules": {
+    "title": "Modules",
+    "intro": "Activez ou désactivez des fonctionnalités pour cet établissement. Les modules désactivés sont masqués pour les utilisateurs finaux.",
+    "items": {
+      "courses": {
+        "label": "Cours",
+        "description": "Programmes, cours, syllabus."
+      },
+      "students": {
+        "label": "Étudiants",
+        "description": "Dossiers étudiants et inscriptions."
+      },
+      "teachers": {
+        "label": "Enseignants",
+        "description": "Profils du personnel et affectations."
+      },
+      "grades": {
+        "label": "Notes",
+        "description": "Carnets de notes et bulletins."
+      },
+      "schedule": {
+        "label": "Emploi du temps",
+        "description": "Emplois du temps hebdomadaires."
+      },
+      "library": {
+        "label": "Bibliothèque",
+        "description": "Livres, emprunts et ressources."
+      },
+      "messaging": {
+        "label": "Messagerie",
+        "description": "Annonces internes et messages privés."
+      },
+      "reports": {
+        "label": "Rapports",
+        "description": "Analyses et indicateurs clés."
+      }
+    }
+  },
+  "reports": {
+    "title": "Rapports",
+    "heading": "Rapports et analyses",
+    "blurb": "Entonnoirs d'inscription, cartes de chaleur d'assiduité, répartitions des notes — tout au même endroit.",
+    "comingSoon": "Bientôt disponible"
+  },
+  "requests": {
+    "title": "Demandes",
+    "studentApplications": "Candidatures étudiantes",
+    "passwordResets": "Réinitialisations de mot de passe",
+    "refresh": "Actualiser",
+    "loading": "Chargement…",
+    "caughtUp": "Vous êtes à jour.",
+    "reject": "Rejeter",
+    "done": "Terminé",
+    "failed": "Échec",
+    "passwords": {
+      "pending": "En attente",
+      "all": "Toutes",
+      "loadFailed": "Échec du chargement des demandes",
+      "noPendingRequests": "Aucune demande en attente",
+      "noRequests": "Aucune demande",
+      "reasonPrefix": "Motif :",
+      "resolvedAt": "résolu le {date}",
+      "regenerate": "Régénérer",
+      "regeneratedTitle": "Mot de passe régénéré",
+      "regeneratedMessage": "Un nouveau mot de passe a été généré pour <strong>{name}</strong>. Partagez-le de façon sécurisée — il ne sera plus affiché par la suite.",
+      "regenerateConfirm": {
+        "title": "Régénérer le mot de passe ?",
+        "message": "Un nouveau mot de passe va être généré pour {name} ({email}). Toutes ses sessions actives seront révoquées. Continuer ?",
+        "confirmLabel": "Régénérer"
+      },
+      "rejectConfirm": {
+        "title": "Rejeter la demande ?",
+        "message": "Rejeter la demande de réinitialisation de mot de passe de {name} ? Il/elle pourra soumettre une nouvelle demande plus tard.",
+        "confirmLabel": "Rejeter"
+      },
+      "source": {
+        "self": "Demande depuis l'application",
+        "forgot": "Mot de passe oublié (connexion)",
+        "admin": "Initié par un administrateur"
+      }
+    },
+    "applications": {
+      "loadFailed": "Échec du chargement des candidatures",
+      "approvalFailed": "Échec de l'approbation",
+      "rejectFailed": "Échec du rejet",
+      "pendingCount": "{n, plural, one {# candidature en attente} other {# candidatures en attente}}",
+      "noPending": "Aucune candidature en attente",
+      "noPendingHint": "Les nouveaux étudiants auto-inscrits apparaîtront ici.",
+      "pendingBadge": "en attente",
+      "appliedAt": "Candidature déposée le {date}",
+      "approving": "Approbation en cours…",
+      "approve": "Approuver",
+      "approvedTitle": "Étudiant approuvé",
+      "stayHere": "Rester ici",
+      "openProfile": "Ouvrir le profil pour compléter les détails",
+      "approvedMessage": "<strong>{name}</strong> peut maintenant se connecter. Partagez ce mot de passe à usage unique de façon sécurisée — il ne sera plus affiché par la suite.",
+      "approvedTip": "Astuce : ouvrez le profil pour renseigner la date de naissance, le programme, l'année d'inscription, le contact du tuteur et l'avatar.",
+      "rejectConfirm": {
+        "title": "Rejeter la candidature ?",
+        "message": "Cela supprimera définitivement la demande de compte de {name}. Continuer ?"
+      }
+    }
+  },
+  "schedule": {
+    "title": "Emploi du temps",
+    "heading": "Emploi du temps",
+    "blurb": "Créez des emplois du temps hebdomadaires, assignez des salles et des enseignants, et publiez-les aux étudiants.",
+    "comingSoon": "Bientôt disponible"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "heading": "Paramètres",
+    "subheading": "Configurez votre instance, votre image de marque et vos intégrations.",
+    "soon": "Bientôt",
+    "open": "Ouvrir",
+    "institutionCard": {
+      "title": "Établissement",
+      "description": "Identité, adresses, canaux de contact, image de marque et informations légales."
+    },
+    "siteBuilderCard": {
+      "title": "Créateur de site",
+      "description": "Choisissez le modèle de votre page d'accueil publique et prévisualisez les changements en direct."
+    },
+    "modulesCard": {
+      "title": "Modules",
+      "description": "Activez ou désactivez les modules disponibles sur votre instance."
+    },
+    "securityCard": {
+      "title": "Sécurité",
+      "description": "Sessions, politique de mots de passe et authentification à deux facteurs."
+    },
+    "apiKeysCard": {
+      "title": "Clés API",
+      "description": "Gérez les jetons utilisés par les intégrations et les clients automatisés."
+    },
+    "notificationsCard": {
+      "title": "Notifications",
+      "description": "Expéditeurs d'e-mails, modèles et préférences de synthèses."
+    },
+    "integrationsCard": {
+      "title": "Intégrations",
+      "description": "Connectez des services externes comme le SSO, le stockage ou les analyses."
+    }
+  },
+  "site": {
+    "title": "Créateur de site",
+    "heading": "Apparence du site",
+    "subheading": "Choisissez un modèle de page d'accueil et un thème de couleurs. Les deux s'appliquent instantanément à votre page d'accueil publique.",
+    "loadFailed": "Échec du chargement",
+    "saveFailed": "Échec de l'enregistrement",
+    "invalidHex": "Les couleurs personnalisées doivent être au format HEX valide (ex. #2563eb).",
+    "landingTemplate": "Modèle de page d'accueil",
+    "active": "Actif",
+    "selected": "Sélectionné",
+    "livePreview": "Aperçu en direct",
+    "colorTheme": "Thème de couleurs",
+    "yourOwn": "Votre propre thème",
+    "custom": "Personnalisé",
+    "primary": "Primaire",
+    "accent": "Accent",
+    "applied": "Appliqué",
+    "preview": "Aperçu",
+    "applyChanges": "Appliquer les modifications",
+    "noChanges": "Aucun changement",
+    "templates": {
+      "classic": {
+        "name": "Classique",
+        "description": "Dégradé sombre en maillage avec cartes en verre dépoli. Audacieux et immersif."
+      },
+      "modern": {
+        "name": "Moderne",
+        "description": "Lumineux et aéré, avec une bannière de couverture pleine largeur et un héros centré."
+      },
+      "minimal": {
+        "name": "Minimal",
+        "description": "Mise en page monochrome centrée sur la typographie. Grands espaces, traits fins."
+      },
+      "editorial": {
+        "name": "Éditorial",
+        "description": "Esprit magazine — titres en empattement, lettrine, corps de texte sur deux colonnes."
+      },
+      "vibrant": {
+        "name": "Vibrant",
+        "description": "Blocs de couleur pleine page audacieux et grands titres en dégradé."
+      },
+      "corporate": {
+        "name": "Corporate",
+        "description": "Structuré et rassurant, avec une colonne latérale et des accents de marque."
+      },
+      "academic": {
+        "name": "Académique",
+        "description": "Esprit serif d'université prestigieuse, blason bleu marine, sobre et intemporel."
+      },
+      "tech": {
+        "name": "Tech",
+        "description": "École de code / bootcamp. Ambiance terminal sombre, polices mono."
+      },
+      "art": {
+        "name": "Art & Design",
+        "description": "Mise en page brutaliste à grandes images pour écoles d'art, de design ou de mode."
+      },
+      "boutique": {
+        "name": "Boutique",
+        "description": "Catalogue de programmes façon e-commerce. Cartes, badges, navigation en rayons."
+      },
+      "salon": {
+        "name": "Salon & Bien-être",
+        "description": "Tons chauds dorés et roses pour instituts de beauté, bien-être et coiffure."
+      },
+      "kids": {
+        "name": "Enfants",
+        "description": "Formes colorées et ludiques pour écoles maternelles et primaires."
+      },
+      "culinary": {
+        "name": "Culinaire",
+        "description": "Tons bois et crème chaleureux pour écoles de cuisine et de pâtisserie."
+      },
+      "sports": {
+        "name": "Sport",
+        "description": "Police sans-serif percutante et énergique pour académies sportives et clubs de fitness."
+      },
+      "music": {
+        "name": "Musique",
+        "description": "Ambiance sombre de salle de concert avec projecteur de scène pour conservatoires de musique."
+      },
+      "language": {
+        "name": "Langues",
+        "description": "Héros de bienvenue multilingue pour écoles de langues."
+      },
+      "medical": {
+        "name": "Médical",
+        "description": "Blanc clinique et sarcelle apaisants pour écoles d'infirmiers et de médecine."
+      },
+      "agri": {
+        "name": "Agriculture",
+        "description": "Verts naturels et tons solaires pour écoles d'agriculture et de développement durable."
+      }
+    },
+    "themeFamilies": {
+      "soft": {
+        "name": "Doux",
+        "description": "Pastels et dégradés légers — convivial et accessible."
+      },
+      "bold": {
+        "name": "Audacieux",
+        "description": "Palettes énergiques qui se démarquent sur la page."
+      },
+      "mono": {
+        "name": "Mono & Terre",
+        "description": "Neutres sobres et posés pour un ton sérieux."
+      }
+    }
+  },
+  "students": {
+    "title": "Étudiants",
+    "newStudent": "Nouvel étudiant",
+    "searchPlaceholder": "Rechercher par nom, e-mail ou numéro d'étudiant…",
+    "allYears": "Toutes les années",
+    "allStatuses": "Tous les statuts",
+    "statusOptions": {
+      "active": "Actif",
+      "graduated": "Diplômé",
+      "suspended": "Suspendu",
+      "dropped": "Abandon",
+      "pending": "En attente"
+    },
+    "countOf": "{visible} sur {total}",
+    "noMatch": "Aucun étudiant ne correspond à ces filtres.",
+    "columns": {
+      "student": "Étudiant",
+      "studentNumber": "N° étudiant",
+      "program": "Programme",
+      "year": "Année",
+      "status": "Statut"
+    },
+    "open": "Ouvrir →",
+    "cancel": "Annuler",
+    "done": "Terminé",
+    "createStudent": "Créer l'étudiant",
+    "modal": {
+      "createdTitle": "Étudiant créé",
+      "createdDescription": "Un mot de passe a été généré. Partagez-le de façon sécurisée — il ne sera plus affiché par la suite.",
+      "enrolTitle": "Inscrire un nouvel étudiant",
+      "enrolDescription": "Créez le compte utilisateur et le profil étudiant en une seule étape. Un mot de passe sera généré automatiquement."
+    },
+    "form": {
+      "identitySection": {
+        "title": "Identité",
+        "description": "Comment l'étudiant sera désigné et se connectera."
+      },
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "ex. Alex Johnson",
+      "email": "E-mail",
+      "emailPlaceholder": "alex@ecole.tld",
+      "emailHint": "Utilisé pour se connecter. Doit être unique.",
+      "academicSection": {
+        "title": "Dossier académique",
+        "description": "Utilisé pour identifier l'étudiant au sein de l'établissement."
+      },
+      "studentNumber": "Numéro d'étudiant",
+      "studentNumberHint": "Identifiant interne affiché sur les relevés de notes et badges.",
+      "enrollmentYear": "Année d'inscription",
+      "enrollmentYearHint": "Année académique d'arrivée de l'étudiant. Optionnel.",
+      "passwordNote": "Un mot de passe sécurisé sera généré automatiquement et affiché une seule fois après la création."
+    }
+  },
+  "studentDetail": {
+    "title": "Étudiant",
+    "notFound": "Introuvable.",
+    "backToStudents": "Retour aux étudiants",
+    "allStudents": "Tous les étudiants",
+    "allAcademicYears": "Toutes les années académiques",
+    "disabled": "désactivé",
+    "classOf": "promotion {year}",
+    "cancel": "Annuler",
+    "tabs": {
+      "overview": "Aperçu",
+      "enrollments": "Inscriptions",
+      "grades": "Notes"
+    },
+    "overview": {
+      "fullName": "Nom complet",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "birthDate": "Date de naissance",
+      "studentNumber": "N° étudiant",
+      "enrollmentYear": "Année d'inscription",
+      "status": "Statut",
+      "avatar": "Avatar",
+      "avatarHint": "Photo de profil.",
+      "guardianName": "Nom du tuteur",
+      "guardianPhone": "Téléphone du tuteur",
+      "accountActive": "Le compte est actif (peut se connecter)",
+      "saving": "Enregistrement",
+      "saveChanges": "Enregistrer les modifications",
+      "saved": "Enregistré."
+    },
+    "enrollments": {
+      "title": "Inscriptions aux cours",
+      "subtitle": "Cours auxquels cet étudiant est inscrit, par année académique.",
+      "add": "Ajouter une inscription",
+      "addTitle": "Ajouter une inscription",
+      "noneForYear": "Aucune inscription pour l'année sélectionnée.",
+      "noneYet": "Aucune inscription pour le moment.",
+      "academicYear": "Année académique {year}",
+      "gradeCount": "{n, plural, one {# note} other {# notes}}",
+      "avg": "moy. {value}/100",
+      "remove": "Retirer l'inscription",
+      "removeTitle": "Retirer l'inscription",
+      "removeMessage": "Retirer cette inscription ? Les notes associées seront également supprimées.",
+      "form": {
+        "course": "Cours *",
+        "selectCourse": "Sélectionner un cours…",
+        "teacher": "Enseignant",
+        "unassigned": "— Non assigné —",
+        "academicYear": "Année académique",
+        "semester": "Semestre",
+        "fullYear": "Année complète"
+      }
+    },
+    "grades": {
+      "overallAverage": "Moyenne générale",
+      "overallAverageHint": "Sur l'ensemble des évaluations du périmètre sélectionné.",
+      "evaluation": "Évaluation",
+      "noEvaluations": "Aucune évaluation pour ce cours pour le moment.",
+      "avgInline": "· moy. {value}/100",
+      "noEnrollments": "Aucune inscription pour l'année sélectionnée — inscrivez d'abord l'étudiant à un cours.",
+      "editEvaluation": "Modifier l'évaluation",
+      "newEvaluation": "Nouvelle évaluation",
+      "newEvaluationWithCode": "Nouvelle évaluation — {code}",
+      "save": "Enregistrer",
+      "add": "Ajouter",
+      "deleteTitle": "Supprimer la note",
+      "deleteMessage": "Supprimer cette note ?",
+      "delete": "Supprimer",
+      "form": {
+        "assessment": "Évaluation",
+        "assessmentPlaceholder": "partiel, interro 1, final…",
+        "score": "Note",
+        "outOf": "Sur",
+        "comment": "Commentaire"
+      },
+      "edit": "Modifier"
+    },
+    "statuses": {
+      "pending": "En attente",
+      "active": "Actif",
+      "graduated": "Diplômé",
+      "suspended": "Suspendu",
+      "dropped": "Abandon"
+    }
+  },
+  "teachers": {
+    "title": "Enseignants",
+    "newTeacher": "Nouvel enseignant",
+    "empty": "Aucun enseignant pour le moment.",
+    "columns": {
+      "teacher": "Enseignant",
+      "staffNumber": "N° employé",
+      "title": "Titre"
+    },
+    "status": {
+      "active": "actif",
+      "disabled": "désactivé"
+    },
+    "cancel": "Annuler",
+    "done": "Terminé",
+    "createTeacher": "Créer l'enseignant",
+    "passwordRevealLabel": "Affiché une seule fois. Copiez-le et partagez-le avec l'enseignant maintenant — il ne pourra plus être récupéré ensuite.",
+    "modal": {
+      "createdTitle": "Enseignant créé",
+      "createdDescription": "Un mot de passe a été généré. Partagez-le de façon sécurisée — il ne sera plus affiché par la suite.",
+      "onboardTitle": "Intégrer un nouvel enseignant",
+      "onboardDescription": "Créez le compte utilisateur et le profil enseignant en une seule étape. Un mot de passe sera généré automatiquement."
+    },
+    "form": {
+      "identitySection": {
+        "title": "Identité",
+        "description": "Comment l'enseignant sera désigné et se connectera."
+      },
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "ex. Marie Curie",
+      "email": "E-mail",
+      "emailPlaceholder": "nom@ecole.tld",
+      "emailHint": "Utilisé pour se connecter. Doit être unique.",
+      "staffSection": {
+        "title": "Profil du personnel",
+        "description": "Métadonnées optionnelles affichées sur le profil de l'enseignant et dans les affectations de cours."
+      },
+      "staffNumber": "Numéro d'employé",
+      "staffNumberPlaceholder": "ex. STF-014",
+      "staffNumberHint": "Identifiant interne. Laisser vide si non utilisé.",
+      "titleLabel": "Titre",
+      "titlePlaceholder": "ex. M., Dr, Pr",
+      "titleHint": "Titre honorifique affiché avant le nom.",
+      "passwordNote": "Un mot de passe sécurisé sera généré automatiquement et affiché une seule fois après la création."
+    }
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "newUser": "Nouvel utilisateur",
+    "empty": "Aucun utilisateur pour le moment — créez-en un.",
+    "columns": {
+      "user": "Utilisateur",
+      "roles": "Rôles",
+      "status": "Statut",
+      "created": "Créé le"
+    },
+    "status": {
+      "active": "actif",
+      "disabled": "désactivé"
+    },
+    "editRolesTitle": "Modifier les rôles",
+    "rolesButton": "Rôles",
+    "regeneratePasswordTitle": "Régénérer le mot de passe",
+    "resetButton": "Réinitialiser",
+    "cancel": "Annuler",
+    "done": "Terminé",
+    "failed": "Échec",
+    "rolesUpdateFailed": "Échec de la mise à jour des rôles",
+    "roles": {
+      "admin": {
+        "label": "Admin",
+        "hint": "Accès administratif complet (paramètres, utilisateurs, facturation)."
+      },
+      "manager": {
+        "label": "Gestionnaire",
+        "hint": "Peut gérer les étudiants, enseignants, cours et inscriptions."
+      },
+      "teacher": {
+        "label": "Enseignant",
+        "hint": "Peut noter les étudiants et téléverser syllabus/supports pour les cours assignés."
+      },
+      "student": {
+        "label": "Étudiant",
+        "hint": "Peut consulter ses inscriptions, ses notes, et demander des inscriptions."
+      }
+    },
+    "regenerateConfirm": {
+      "title": "Régénérer le mot de passe ?",
+      "message": "Générer un nouveau mot de passe pour {name} ({email}) ? Toutes ses sessions actives seront révoquées.",
+      "confirmLabel": "Régénérer"
+    },
+    "createModal": {
+      "title": "Créer un nouvel utilisateur",
+      "description": "Créez un compte et assignez-lui le rôle approprié. Des rôles supplémentaires pourront être ajoutés depuis la ligne de l'utilisateur ensuite.",
+      "submit": "Créer l'utilisateur",
+      "identitySection": {
+        "title": "Identité",
+        "description": "Comment l'utilisateur sera désigné et se connectera."
+      },
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "ex. Jane Doe",
+      "fullNameHint": "Affiché dans toute la plateforme.",
+      "email": "E-mail",
+      "emailPlaceholder": "nom@etablissement.tld",
+      "emailHint": "Utilisé comme identifiant de connexion. Doit être unique.",
+      "passwordSection": {
+        "title": "Mot de passe initial",
+        "description": "Partagez-le avec l'utilisateur par un autre canal. Il pourra demander une réinitialisation plus tard depuis /forgot-password."
+      },
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Au moins 8 caractères",
+      "passwordHint": "Minimum 8 caractères. Utilisez un mot de passe fort et unique — l'utilisateur pourra le changer plus tard.",
+      "roleSection": {
+        "title": "Rôle principal",
+        "description": "Détermine où l'utilisateur arrive après connexion et les privilèges API dont il dispose par défaut."
+      },
+      "roleTip": "Astuce : vous pouvez accorder des rôles supplémentaires (par ex. donner les privilèges Gestionnaire à un Enseignant) depuis la ligne de l'utilisateur après sa création."
+    },
+    "rolesModal": {
+      "title": "Gérer les rôles",
+      "titleWithName": "Gérer les rôles — {name}",
+      "description": "Définissez le rôle principal (contrôle la page d'arrivée) et ajoutez des privilèges API supplémentaires.",
+      "save": "Enregistrer les rôles",
+      "primaryRole": {
+        "title": "Rôle principal",
+        "description": "Détermine où l'utilisateur arrive après connexion et la portée de l'interface qu'il voit."
+      },
+      "additionalRoles": {
+        "title": "Rôles supplémentaires accordés",
+        "description": "Ajoutez des rôles pour accorder des privilèges supplémentaires sans changer la page d'arrivée (par ex. un Enseignant avec les droits Gestionnaire)."
+      }
+    },
+    "regenModal": {
+      "title": "Mot de passe régénéré",
+      "message": "Un nouveau mot de passe a été généré pour <strong>{name}</strong>. Partagez-le de façon sécurisée — il ne sera plus affiché par la suite."
+    }
+  }
+}

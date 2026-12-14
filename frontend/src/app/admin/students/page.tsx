@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Search, Filter, GraduationCap } from 'lucide-react';
 import { Topbar, PrimaryButton } from '@/components/Topbar';
 import { DataTable, Avatar, Badge } from '@/components/DataTable';
@@ -27,6 +28,7 @@ const STATUS_TONES: Record<string, 'default' | 'success' | 'warn' | 'danger' | '
 };
 
 export default function StudentsPage() {
+  const t = useTranslations('admin');
   const [rows, setRows] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState('');
@@ -81,9 +83,9 @@ export default function StudentsPage() {
   return (
     <>
       <Topbar
-        title="Students"
+        title={t('students.title')}
         action={
-          <PrimaryButton onClick={() => { setGeneratedPassword(null); setOpen(true); }}>New student</PrimaryButton>
+          <PrimaryButton onClick={() => { setGeneratedPassword(null); setOpen(true); }}>{t('students.newStudent')}</PrimaryButton>
         }
       />
       <main className="p-4 lg:p-6 max-w-7xl w-full mx-auto space-y-4">
@@ -101,7 +103,7 @@ export default function StudentsPage() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search name, email, or student #…"
+              placeholder={t('students.searchPlaceholder')}
               className="bg-transparent outline-none text-sm flex-1 placeholder:text-ink-400"
             />
           </form>
@@ -110,7 +112,7 @@ export default function StudentsPage() {
             onChange={(e) => setYearFilter(e.target.value)}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
           >
-            <option value="all">All years</option>
+            <option value="all">{t('students.allYears')}</option>
             {years.map((y) => <option key={y} value={String(y)}>{y}</option>)}
           </select>
           <select
@@ -118,14 +120,14 @@ export default function StudentsPage() {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm capitalize"
           >
-            <option value="all">All statuses</option>
-            <option value="active">Active</option>
-            <option value="graduated">Graduated</option>
-            <option value="suspended">Suspended</option>
-            <option value="dropped">Dropped</option>
+            <option value="all">{t('students.allStatuses')}</option>
+            <option value="active">{t('students.statusOptions.active')}</option>
+            <option value="graduated">{t('students.statusOptions.graduated')}</option>
+            <option value="suspended">{t('students.statusOptions.suspended')}</option>
+            <option value="dropped">{t('students.statusOptions.dropped')}</option>
           </select>
           <div className="text-sm text-ink-500 dark:text-ink-400 ml-auto inline-flex items-center gap-1">
-            <Filter className="size-3.5" /> {visible.length} of {rows.length}
+            <Filter className="size-3.5" /> {t('students.countOf', { visible: visible.length, total: rows.length })}
           </div>
         </div>
 
@@ -136,11 +138,11 @@ export default function StudentsPage() {
         ) : (
           <DataTable
             rows={visible}
-            empty="No students match these filters."
+            empty={t('students.noMatch')}
             columns={[
               {
                 key: 'student',
-                header: 'Student',
+                header: t('students.columns.student'),
                 render: (r) => (
                   <Link href={`/admin/students/${r.id}`} className="flex items-center gap-3 group">
                     <Avatar name={r.user.name} src={r.user.avatarUrl} />
@@ -151,15 +153,15 @@ export default function StudentsPage() {
                   </Link>
                 ),
               },
-              { key: 'number', header: 'Student #', render: (r) => <code className="text-xs">{r.studentNumber}</code> },
-              { key: 'program', header: 'Program', render: (r) => r.program?.name ?? <span className="text-ink-400">—</span> },
-              { key: 'year', header: 'Year', render: (r) => r.enrollmentYear ?? <span className="text-ink-400">—</span> },
+              { key: 'number', header: t('students.columns.studentNumber'), render: (r) => <code className="text-xs">{r.studentNumber}</code> },
+              { key: 'program', header: t('students.columns.program'), render: (r) => r.program?.name ?? <span className="text-ink-400">—</span> },
+              { key: 'year', header: t('students.columns.year'), render: (r) => r.enrollmentYear ?? <span className="text-ink-400">—</span> },
               {
                 key: 'status',
-                header: 'Status',
+                header: t('students.columns.status'),
                 render: (r) => {
                   const s = (r.status ?? 'active').toLowerCase();
-                  return <Badge tone={STATUS_TONES[s] ?? 'default'}>{s}</Badge>;
+                  return <Badge tone={STATUS_TONES[s] ?? 'default'}>{t(`students.statusOptions.${s}`)}</Badge>;
                 },
               },
               {
@@ -167,7 +169,7 @@ export default function StudentsPage() {
                 header: '',
                 render: (r) => (
                   <Link href={`/admin/students/${r.id}`} className="text-sm text-brand-700 dark:text-brand-300 hover:underline">
-                    Open →
+                    {t('students.open')}
                   </Link>
                 ),
               },
@@ -179,22 +181,22 @@ export default function StudentsPage() {
       <Modal
         open={open}
         onClose={() => { if (!generatedPassword) setOpen(false); }}
-        title={generatedPassword ? 'Student created' : 'Enrol a new student'}
+        title={generatedPassword ? t('students.modal.createdTitle') : t('students.modal.enrolTitle')}
         description={generatedPassword
-          ? 'A password has been generated. Share it securely — it will not be shown again.'
-          : 'Create the user account and the student profile in one step. A password will be generated automatically.'}
+          ? t('students.modal.createdDescription')
+          : t('students.modal.enrolDescription')}
         icon={<GraduationCap className="size-5" />}
         intent={generatedPassword ? 'info' : 'primary'}
         size={generatedPassword ? 'md' : 'xl'}
         dismissOnBackdrop={!generatedPassword}
         footer={
           generatedPassword ? (
-            <Button onClick={() => { setOpen(false); setGeneratedPassword(null); setForm({ email: '', name: '', studentNumber: '', enrollmentYear: '' }); }}>Done</Button>
+            <Button onClick={() => { setOpen(false); setGeneratedPassword(null); setForm({ email: '', name: '', studentNumber: '', enrollmentYear: '' }); }}>{t('students.done')}</Button>
           ) : (
             <>
-              <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="ghost" onClick={() => setOpen(false)}>{t('students.cancel')}</Button>
               <Button onClick={() => (document.getElementById('student-form') as HTMLFormElement)?.requestSubmit()}>
-                <GraduationCap className="size-4" /> Create student
+                <GraduationCap className="size-4" /> {t('students.createStudent')}
               </Button>
             </>
           )
@@ -205,42 +207,42 @@ export default function StudentsPage() {
         ) : (
           <form id="student-form" onSubmit={create} className="space-y-6">
             <FormSection
-              title="Identity"
-              description="How the student will be addressed and signed in."
+              title={t('students.form.identitySection.title')}
+              description={t('students.form.identitySection.description')}
               required
             >
               <FormGrid cols={2}>
-                <TextInput label="Full name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required placeholder="e.g. Alex Johnson" maxLength={120} />
-                <TextInput label="Email" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} required placeholder="alex@school.tld" hint="Used to sign in. Must be unique." />
+                <TextInput label={t('students.form.fullName')} value={form.name} onChange={(v) => setForm({ ...form, name: v })} required placeholder={t('students.form.fullNamePlaceholder')} maxLength={120} />
+                <TextInput label={t('students.form.email')} type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} required placeholder={t('students.form.emailPlaceholder')} hint={t('students.form.emailHint')} />
               </FormGrid>
             </FormSection>
 
             <FormSection
-              title="Academic record"
-              description="Used to identify the student inside the institution."
+              title={t('students.form.academicSection.title')}
+              description={t('students.form.academicSection.description')}
             >
               <FormGrid cols={2}>
                 <TextInput
-                  label="Student number"
+                  label={t('students.form.studentNumber')}
                   value={form.studentNumber}
                   onChange={(v) => setForm({ ...form, studentNumber: v })}
                   required
                   placeholder="STU-001"
-                  hint="Internal identifier shown on transcripts and badges."
+                  hint={t('students.form.studentNumberHint')}
                 />
                 <TextInput
-                  label="Enrollment year"
+                  label={t('students.form.enrollmentYear')}
                   type="number"
                   value={form.enrollmentYear}
                   onChange={(v) => setForm({ ...form, enrollmentYear: v })}
                   placeholder="2025"
-                  hint="Academic year the student joined. Optional."
+                  hint={t('students.form.enrollmentYearHint')}
                 />
               </FormGrid>
             </FormSection>
 
             <div className="text-xs text-ink-500 dark:text-ink-400 bg-ink-50 dark:bg-ink-800/60 rounded-lg px-3 py-2 border border-ink-200 dark:border-ink-700">
-              A strong password will be generated automatically and revealed once after creation.
+              {t('students.form.passwordNote')}
             </div>
           </form>
         )}

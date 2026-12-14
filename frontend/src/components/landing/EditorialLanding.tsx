@@ -1,6 +1,7 @@
 import {
     MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -21,7 +22,8 @@ function icon(type: string) {
  * Editorial: magazine-style — serif headlines, masthead, drop cap, two-column body,
  * thin rules, dateline-style category strip. Print-feel, but responsive.
  */
-export default function EditorialLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function EditorialLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     const intro = inst?.description?.split('\n')[0] ?? '';
     const restParas = inst?.description?.split('\n').slice(1).filter(Boolean) ?? [];
 
@@ -31,7 +33,10 @@ export default function EditorialLanding({ inst, name, category, primaryAddress,
             <header className="sticky top-0 z-30 bg-[#fbfaf7]/95 dark:bg-ink-950/95 backdrop-blur border-b-2 border-ink-900 dark:border-ink-100">
                 <div className="px-4 sm:px-6 md:px-10 lg:px-14 py-3 flex items-center justify-between gap-3">
                     <div className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-ink-600 dark:text-ink-300 font-sans">
-                        Vol. {inst?.foundedYear ? new Date().getFullYear() - inst.foundedYear + 1 : 'I'} · {new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long' })}
+                        {t('editorial.masthead.volume', {
+                            volume: inst?.foundedYear ? String(new Date().getFullYear() - inst.foundedYear + 1) : 'I',
+                            date: new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long' }),
+                        })}
                     </div>
                     <div className="flex items-center gap-2 sm:gap-3 shrink-0 font-sans">
                         <LandingNav hasGallery={gallery.length > 0} />
@@ -58,14 +63,14 @@ export default function EditorialLanding({ inst, name, category, primaryAddress,
                             {intro}
                         </p>
                     ) : (
-                        <p className="text-lg sm:text-xl text-ink-500 italic">A short story is yet to be written.</p>
+                        <p className="text-lg sm:text-xl text-ink-500 italic">{t('editorial.lede.placeholder')}</p>
                     )}
                 </div>
                 <div className="mt-6 flex flex-wrap items-center gap-3 font-sans">
                     <AccessCTA variant="hero" />
                     {restParas.length > 0 && (
                         <a href="#about" className="inline-flex items-center gap-2 px-4 py-2 text-sm border-b-2 border-ink-900 dark:border-ink-100 hover:opacity-60 transition">
-                            Continue reading →
+                            {t('editorial.lede.continueReading')} →
                         </a>
                     )}
                 </div>
@@ -75,13 +80,13 @@ export default function EditorialLanding({ inst, name, category, primaryAddress,
             {restParas.length > 0 && (
                 <section id="about" className="px-4 sm:px-6 md:px-10 lg:px-14 pb-12 sm:pb-16 max-w-5xl mx-auto">
                     <div className="text-[10px] uppercase tracking-[0.25em] text-ink-500 dark:text-ink-400 font-sans mb-4 border-b border-ink-300 dark:border-ink-700 pb-2">
-                        About {name}
+                        {t('editorial.about.heading', { name })}
                     </div>
                     <div className="columns-1 md:columns-2 gap-8 text-base sm:text-lg leading-relaxed text-ink-800 dark:text-ink-200 [&>p]:mb-4 [&>p]:break-inside-avoid">
                         {restParas.map((p, i) => <p key={i}>{p}</p>)}
                     </div>
                     {inst?.legalName && inst.legalName !== inst.name && (
-                        <p className="mt-6 text-xs text-ink-500 italic font-sans">Legal name: {inst.legalName}</p>
+                        <p className="mt-6 text-xs text-ink-500 italic font-sans">{t('editorial.about.legalName', { legalName: inst.legalName })}</p>
                     )}
                 </section>
             )}
@@ -89,10 +94,10 @@ export default function EditorialLanding({ inst, name, category, primaryAddress,
             {/* Sidebar-style fact strip */}
             <section className="px-4 sm:px-6 md:px-10 lg:px-14 py-8 sm:py-10 max-w-5xl mx-auto border-y border-ink-300 dark:border-ink-700">
                 <dl className="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-6 font-sans">
-                    <Fact label="Established" value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
-                    <Fact label="Discipline"  value={category} />
-                    <Fact label="City"        value={primaryAddress?.city ?? '—'} />
-                    <Fact label="Country"     value={primaryAddress?.country ?? '—'} />
+                    <Fact label={t('editorial.facts.established')} value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
+                    <Fact label={t('editorial.facts.discipline')}  value={category} />
+                    <Fact label={t('editorial.facts.city')}        value={primaryAddress?.city ?? '—'} />
+                    <Fact label={t('editorial.facts.country')}     value={primaryAddress?.country ?? '—'} />
                 </dl>
             </section>
 
@@ -100,7 +105,7 @@ export default function EditorialLanding({ inst, name, category, primaryAddress,
             {gallery.length > 0 && (
                 <section id="gallery" className="px-4 sm:px-6 md:px-10 lg:px-14 py-12 sm:py-16 max-w-6xl mx-auto">
                     <div className="text-[10px] uppercase tracking-[0.25em] text-ink-500 dark:text-ink-400 font-sans mb-6 border-b border-ink-300 dark:border-ink-700 pb-2">
-                        Plates
+                        {t('editorial.gallery.eyebrow')}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                         {gallery.map((m) => (
@@ -116,10 +121,10 @@ export default function EditorialLanding({ inst, name, category, primaryAddress,
 
             {/* Colophon / contact */}
             <section id="contact" className="px-4 sm:px-6 md:px-10 lg:px-14 py-12 sm:py-16 max-w-5xl mx-auto border-t-2 border-ink-900 dark:border-ink-100 font-sans">
-                <div className="text-[10px] uppercase tracking-[0.25em] text-ink-500 dark:text-ink-400 mb-6">Colophon</div>
+                <div className="text-[10px] uppercase tracking-[0.25em] text-ink-500 dark:text-ink-400 mb-6">{t('editorial.contact.eyebrow')}</div>
                 <div className="grid md:grid-cols-2 gap-10">
                     <div>
-                        <div className="text-xs uppercase tracking-wider text-ink-500 mb-3">Address</div>
+                        <div className="text-xs uppercase tracking-wider text-ink-500 mb-3">{t('editorial.contact.address')}</div>
                         {(inst?.addresses ?? []).length > 0 ? (
                             <ul className="space-y-4">
                                 {inst!.addresses.map((a) => (
@@ -133,7 +138,7 @@ export default function EditorialLanding({ inst, name, category, primaryAddress,
                         ) : <p className="text-sm text-ink-500">—</p>}
                     </div>
                     <div>
-                        <div className="text-xs uppercase tracking-wider text-ink-500 mb-3">Correspondence</div>
+                        <div className="text-xs uppercase tracking-wider text-ink-500 mb-3">{t('editorial.contact.correspondence')}</div>
                         {(inst?.contacts ?? []).length > 0 ? (
                             <ul className="space-y-2">
                                 {inst!.contacts.map((c) => {
@@ -155,7 +160,7 @@ export default function EditorialLanding({ inst, name, category, primaryAddress,
 
             <footer className="px-4 sm:px-6 md:px-10 lg:px-14 py-5 sm:py-6 text-xs text-ink-500 font-sans border-t border-ink-300 dark:border-ink-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('editorial.footer.poweredBy')}</span>
             </footer>
         </main>
     );

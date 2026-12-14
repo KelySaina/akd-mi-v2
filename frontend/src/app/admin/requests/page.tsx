@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { KeyRound, Check, X as XIcon, RefreshCw, UserPlus, GraduationCap, Mail, Phone, UserCog } from 'lucide-react';
 import { Topbar } from '@/components/Topbar';
 import { Modal, Button } from '@/components/ui';
@@ -20,10 +21,10 @@ type ResetRow = {
     user: { id: string; name: string; email: string; role: string; avatarUrl: string | null };
 };
 
-const SOURCE_LABEL: Record<string, string> = {
-    self: 'In-app request',
-    forgot: 'Forgot password (login)',
-    admin: 'Admin-initiated',
+const SOURCE_KEY: Record<string, string> = {
+    self: 'self',
+    forgot: 'forgot',
+    admin: 'admin',
 };
 
 const STATUS_TONE: Record<string, 'warn' | 'success' | 'danger' | 'default'> = {
@@ -31,17 +32,18 @@ const STATUS_TONE: Record<string, 'warn' | 'success' | 'danger' | 'default'> = {
 };
 
 export default function RequestsPage() {
+    const t = useTranslations('admin');
     const [section, setSection] = useState<'applications' | 'passwords'>('applications');
     return (
         <>
-            <Topbar title="Requests" />
+            <Topbar title={t('requests.title')} />
             <main className="p-6 space-y-4">
                 <div className="flex items-center gap-2 border-b border-ink-200 dark:border-ink-800 -mt-2 pb-3">
                     <SectionTab active={section === 'applications'} onClick={() => setSection('applications')} icon={<UserPlus className="size-4" />}>
-                        Student applications
+                        {t('requests.studentApplications')}
                     </SectionTab>
                     <SectionTab active={section === 'passwords'} onClick={() => setSection('passwords')} icon={<KeyRound className="size-4" />}>
-                        Password resets
+                        {t('requests.passwordResets')}
                     </SectionTab>
                 </div>
                 {section === 'applications' ? <ApplicationsPanel /> : <PasswordsPanel />}
@@ -65,6 +67,7 @@ function SectionTab({ active, onClick, icon, children }: { active: boolean; onCl
 }
 
 function PasswordsPanel() {
+    const t = useTranslations('admin');
     const dialog = useDialog();
     const [rows, setRows] = useState<ResetRow[]>([]);
     const [loading, setLoading] = useState(true);
@@ -78,7 +81,7 @@ function PasswordsPanel() {
             const res = await api.get<{ items: ResetRow[] }>(`/password-resets${qs}`);
             setRows(res.items ?? []);
         } catch (e: any) {
-            dialog.alert({ title: 'Failed to load requests', message: e.message });
+            dialog.alert({ title: t('requests.passwords.loadFailed'), message: e.message });
         } finally { setLoading(false); }
     }, [filter, dialog]);
 
@@ -86,9 +89,9 @@ function PasswordsPanel() {
 
     async function fulfill(r: ResetRow) {
         const ok = await dialog.confirm({
-            title: 'Regenerate password?',
-            message: `A new password will be generated for ${r.user.name} (${r.user.email}). All their active sessions will be revoked. Continue?`,
-            confirmLabel: 'Regenerate',
+            title: t('requests.passwords.regenerateConfirm.title'),
+            message: t('requests.passwords.regenerateConfirm.message', { name: r.user.name, email: r.user.email }),
+            confirmLabel: t('requests.passwords.regenerateConfirm.confirmLabel'),
         });
         if (!ok) return;
         try {
@@ -96,15 +99,15 @@ function PasswordsPanel() {
             setGeneratedPassword({ user: r.user.name, password: res.generatedPassword });
             await refresh();
         } catch (e: any) {
-            dialog.alert({ title: 'Failed', message: e.message });
+            dialog.alert({ title: t('requests.failed'), message: e.message });
         }
     }
 
     async function reject(r: ResetRow) {
         const ok = await dialog.confirm({
-            title: 'Reject request?',
-            message: `Reject ${r.user.name}'s password reset request? They can submit a new request later.`,
-            confirmLabel: 'Reject',
+            title: t('requests.passwords.rejectConfirm.title'),
+            message: t('requests.passwords.rejectConfirm.message', { name: r.user.name }),
+            confirmLabel: t('requests.passwords.rejectConfirm.confirmLabel'),
             tone: 'danger',
         });
         if (!ok) return;
@@ -112,7 +115,7 @@ function PasswordsPanel() {
             await api.post(`/password-resets/${r.id}/reject`);
             await refresh();
         } catch (e: any) {
-            dialog.alert({ title: 'Failed', message: e.message });
+            dialog.alert({ title: t('requests.failed'), message: e.message });
         }
     }
 
@@ -120,24 +123,24 @@ function PasswordsPanel() {
         <>
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <Tab active={filter === 'pending'} onClick={() => setFilter('pending')}>Pending</Tab>
-                    <Tab active={filter === 'all'} onClick={() => setFilter('all')}>All</Tab>
+                    <Tab active={filter === 'pending'} onClick={() => setFilter('pending')}>{t('requests.passwords.pending')}</Tab>
+                    <Tab active={filter === 'all'} onClick={() => setFilter('all')}>{t('requests.passwords.all')}</Tab>
                 </div>
                 <button onClick={refresh} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm border border-ink-200 dark:border-ink-700 hover:bg-ink-50 dark:hover:bg-ink-800">
-                    <RefreshCw className="size-4" /> Refresh
+                    <RefreshCw className="size-4" /> {t('requests.refresh')}
                 </button>
             </div>
 
             <div className="rounded-xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 overflow-hidden mt-4">
                     {loading ? (
-                        <div className="p-12 text-center text-sm text-ink-500">Loading…</div>
+                        <div className="p-12 text-center text-sm text-ink-500">{t('requests.loading')}</div>
                     ) : rows.length === 0 ? (
                         <div className="p-12 text-center">
                             <div className="size-12 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 grid place-items-center mx-auto mb-3">
                                 <Check className="size-6" />
                             </div>
-                            <div className="font-medium">No {filter === 'pending' ? 'pending ' : ''}requests</div>
-                            <div className="text-sm text-ink-500 dark:text-ink-400 mt-1">You're all caught up.</div>
+                            <div className="font-medium">{filter === 'pending' ? t('requests.passwords.noPendingRequests') : t('requests.passwords.noRequests')}</div>
+                            <div className="text-sm text-ink-500 dark:text-ink-400 mt-1">{t('requests.caughtUp')}</div>
                         </div>
                     ) : (
                         <ul className="divide-y divide-ink-200 dark:divide-ink-800">
@@ -149,26 +152,26 @@ function PasswordsPanel() {
                                             <div className="font-medium truncate">{r.user.name}</div>
                                             <Badge tone={STATUS_TONE[r.status] ?? 'default'}>{r.status}</Badge>
                                             <span className="text-xs text-ink-500">·</span>
-                                            <span className="text-xs text-ink-500">{SOURCE_LABEL[r.source] ?? r.source}</span>
+                                            <span className="text-xs text-ink-500">{t(`requests.passwords.source.${SOURCE_KEY[r.source] ?? 'admin'}`)}</span>
                                         </div>
                                         <div className="text-sm text-ink-500 dark:text-ink-400 truncate">{r.user.email} · {r.user.role}</div>
                                         {r.reason && (
                                             <div className="mt-1.5 text-sm text-ink-700 dark:text-ink-200 bg-ink-50 dark:bg-ink-800/60 rounded-lg px-3 py-2 border border-ink-200 dark:border-ink-700">
-                                                <span className="text-ink-500 dark:text-ink-400">Reason: </span>{r.reason}
+                                                <span className="text-ink-500 dark:text-ink-400">{t('requests.passwords.reasonPrefix')} </span>{r.reason}
                                             </div>
                                         )}
                                         <div className="text-[11px] text-ink-400 mt-1">
                                             {new Date(r.createdAt).toLocaleString()}
-                                            {r.fulfilledAt && <> · resolved {new Date(r.fulfilledAt).toLocaleString()}</>}
+                                            {r.fulfilledAt && <> · {t('requests.passwords.resolvedAt', { date: new Date(r.fulfilledAt).toLocaleString() })}</>}
                                         </div>
                                     </div>
                                     {r.status === 'pending' && (
                                         <div className="flex items-center gap-2 shrink-0">
                                             <Button onClick={() => fulfill(r)} variant="primary">
-                                                <KeyRound className="size-4" /> Regenerate
+                                                <KeyRound className="size-4" /> {t('requests.passwords.regenerate')}
                                             </Button>
                                             <Button onClick={() => reject(r)} variant="ghost">
-                                                <XIcon className="size-4" /> Reject
+                                                <XIcon className="size-4" /> {t('requests.reject')}
                                             </Button>
                                         </div>
                                     )}
@@ -181,14 +184,14 @@ function PasswordsPanel() {
             <Modal
                 open={!!generatedPassword}
                 onClose={() => setGeneratedPassword(null)}
-                title="Password regenerated"
+                title={t('requests.passwords.regeneratedTitle')}
                 size="md"
-                footer={<Button onClick={() => setGeneratedPassword(null)}>Done</Button>}
+                footer={<Button onClick={() => setGeneratedPassword(null)}>{t('requests.done')}</Button>}
             >
                 {generatedPassword && (
                     <div className="space-y-3">
                         <p className="text-sm text-ink-600 dark:text-ink-300">
-                            A new password has been generated for <strong>{generatedPassword.user}</strong>. Share it securely — it will not be shown again.
+                            {t.rich('requests.passwords.regeneratedMessage', { name: generatedPassword.user, strong: (chunks) => <strong>{chunks}</strong> })}
                         </p>
                         <PasswordReveal password={generatedPassword.password} />
                     </div>
@@ -221,6 +224,7 @@ type PendingApp = {
 };
 
 function ApplicationsPanel() {
+    const t = useTranslations('admin');
     const dialog = useDialog();
     const router = useRouter();
     const [rows, setRows] = useState<PendingApp[]>([]);
@@ -234,7 +238,7 @@ function ApplicationsPanel() {
             const res = await api.get<{ items: PendingApp[] }>(`/students/pending`);
             setRows(res.items ?? []);
         } catch (e: any) {
-            dialog.alert({ title: 'Failed to load applications', message: e.message });
+            dialog.alert({ title: t('requests.applications.loadFailed'), message: e.message });
         } finally { setLoading(false); }
     }, [dialog]);
 
@@ -247,15 +251,15 @@ function ApplicationsPanel() {
             setApproved({ user: r.user.name, password: res.generatedPassword, studentId: res.student.id });
             await refresh();
         } catch (e: any) {
-            dialog.alert({ title: 'Approval failed', message: e.message });
+            dialog.alert({ title: t('requests.applications.approvalFailed'), message: e.message });
         } finally { setApprovingId(null); }
     }
 
     async function reject(r: PendingApp) {
         const ok = await dialog.confirm({
-            title: 'Reject application?',
-            message: `This will permanently delete ${r.user.name}'s account request. Continue?`,
-            confirmLabel: 'Reject',
+            title: t('requests.applications.rejectConfirm.title'),
+            message: t('requests.applications.rejectConfirm.message', { name: r.user.name }),
+            confirmLabel: t('requests.reject'),
             tone: 'danger',
         });
         if (!ok) return;
@@ -263,7 +267,7 @@ function ApplicationsPanel() {
             await api.post(`/students/${r.id}/reject`, {});
             await refresh();
         } catch (e: any) {
-            dialog.alert({ title: 'Reject failed', message: e.message });
+            dialog.alert({ title: t('requests.applications.rejectFailed'), message: e.message });
         }
     }
 
@@ -271,23 +275,23 @@ function ApplicationsPanel() {
         <>
             <div className="flex items-center justify-between">
                 <div className="text-sm text-ink-500 dark:text-ink-400">
-                    {loading ? 'Loading…' : `${rows.length} pending application${rows.length === 1 ? '' : 's'}`}
+                    {loading ? t('requests.loading') : t('requests.applications.pendingCount', { n: rows.length })}
                 </div>
                 <button onClick={refresh} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm border border-ink-200 dark:border-ink-700 hover:bg-ink-50 dark:hover:bg-ink-800">
-                    <RefreshCw className="size-4" /> Refresh
+                    <RefreshCw className="size-4" /> {t('requests.refresh')}
                 </button>
             </div>
 
             <div className="rounded-xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 overflow-hidden mt-4">
                 {loading ? (
-                    <div className="p-12 text-center text-sm text-ink-500">Loading…</div>
+                    <div className="p-12 text-center text-sm text-ink-500">{t('requests.loading')}</div>
                 ) : rows.length === 0 ? (
                     <div className="p-12 text-center">
                         <div className="size-12 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 grid place-items-center mx-auto mb-3">
                             <Check className="size-6" />
                         </div>
-                        <div className="font-medium">No pending applications</div>
-                        <div className="text-sm text-ink-500 dark:text-ink-400 mt-1">New self-registered students will appear here.</div>
+                        <div className="font-medium">{t('requests.applications.noPending')}</div>
+                        <div className="text-sm text-ink-500 dark:text-ink-400 mt-1">{t('requests.applications.noPendingHint')}</div>
                     </div>
                 ) : (
                     <ul className="divide-y divide-ink-200 dark:divide-ink-800">
@@ -297,7 +301,7 @@ function ApplicationsPanel() {
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-2 flex-wrap">
                                         <div className="font-medium truncate">{r.user.name}</div>
-                                        <Badge tone="warn">pending</Badge>
+                                        <Badge tone="warn">{t('requests.applications.pendingBadge')}</Badge>
                                         <span className="text-xs text-ink-500">·</span>
                                         <span className="text-xs text-ink-500 font-mono">{r.studentNumber}</span>
                                     </div>
@@ -306,15 +310,15 @@ function ApplicationsPanel() {
                                         {r.user.phone && <span className="inline-flex items-center gap-1.5"><Phone className="size-3.5" />{r.user.phone}</span>}
                                     </div>
                                     <div className="text-[11px] text-ink-400 mt-1">
-                                        Applied {new Date(r.createdAt).toLocaleString()}
+                                        {t('requests.applications.appliedAt', { date: new Date(r.createdAt).toLocaleString() })}
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
                                     <Button onClick={() => approve(r)} variant="primary" disabled={approvingId === r.id}>
-                                        <GraduationCap className="size-4" /> {approvingId === r.id ? 'Approving…' : 'Approve'}
+                                        <GraduationCap className="size-4" /> {approvingId === r.id ? t('requests.applications.approving') : t('requests.applications.approve')}
                                     </Button>
                                     <Button onClick={() => reject(r)} variant="ghost" disabled={approvingId === r.id}>
-                                        <XIcon className="size-4" /> Reject
+                                        <XIcon className="size-4" /> {t('requests.reject')}
                                     </Button>
                                 </div>
                             </li>
@@ -326,13 +330,13 @@ function ApplicationsPanel() {
             <Modal
                 open={!!approved}
                 onClose={() => setApproved(null)}
-                title="Student approved"
+                title={t('requests.applications.approvedTitle')}
                 size="md"
                 footer={
                     <>
-                        <Button variant="ghost" onClick={() => setApproved(null)}>Stay here</Button>
+                        <Button variant="ghost" onClick={() => setApproved(null)}>{t('requests.applications.stayHere')}</Button>
                         <Button onClick={() => { if (approved) router.push(`/admin/students/${approved.studentId}`); }}>
-                            <UserCog className="size-4" /> Open profile to complete details
+                            <UserCog className="size-4" /> {t('requests.applications.openProfile')}
                         </Button>
                     </>
                 }
@@ -340,11 +344,11 @@ function ApplicationsPanel() {
                 {approved && (
                     <div className="space-y-3">
                         <p className="text-sm text-ink-600 dark:text-ink-300">
-                            <strong>{approved.user}</strong> can now sign in. Share this one-time password securely — it will not be shown again.
+                            {t.rich('requests.applications.approvedMessage', { name: approved.user, strong: (chunks) => <strong>{chunks}</strong> })}
                         </p>
                         <PasswordReveal password={approved.password} />
                         <p className="text-xs text-ink-500 dark:text-ink-400">
-                            Tip: open the profile to set birth date, program, enrollment year, guardian contact and avatar.
+                            {t('requests.applications.approvedTip')}
                         </p>
                     </div>
                 )}

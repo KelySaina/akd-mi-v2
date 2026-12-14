@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Topbar } from '@/components/Topbar';
 import { api, uploadFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -56,18 +57,22 @@ function initials(name: string): string {
     return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase() || '·';
 }
 
-export function conversationDisplay(c: Conversation, viewerId: string | undefined): { title: string; subtitle?: string; avatarUrl?: string | null } {
+export function conversationDisplay(
+    c: Conversation,
+    viewerId: string | undefined,
+    t: (key: string, values?: Record<string, string | number | Date>) => string,
+): { title: string; subtitle?: string; avatarUrl?: string | null } {
     if (c.kind === 'GROUP') {
         const names = c.participants.filter((p) => p.userId !== viewerId).map((p) => p.user.name).slice(0, 3);
         return {
-            title: c.title || names.join(', ') || 'Group',
-            subtitle: `${c.participants.length} members`,
+            title: c.title || names.join(', ') || t('messagesView.group'),
+            subtitle: t('messagesView.members', { count: c.participants.length }),
             avatarUrl: c.avatarUrl,
         };
     }
     const other = c.otherUsers[0];
     return {
-        title: other?.name ?? 'Direct',
+        title: other?.name ?? t('messagesView.direct'),
         subtitle: other?.email,
         avatarUrl: other?.avatarUrl,
     };
@@ -99,7 +104,9 @@ export function parseAttachments(raw: unknown): Attachment[] {
 /* Main view                                                        */
 /* ────────────────────────────────────────────────────────────── */
 
-export function MessagesView({ title = 'Messages' }: { title?: string }) {
+export function MessagesView({ title }: { title?: string }) {
+    const t = useTranslations('shared');
+    const resolvedTitle = title ?? t('messagesView.defaultTitle');
     const { user } = useAuth();
     const [convos, setConvos] = useState<Conversation[]>([]);
     const [loadingList, setLoadingList] = useState(true);
@@ -134,10 +141,10 @@ export function MessagesView({ title = 'Messages' }: { title?: string }) {
         if (!query.trim()) return convos;
         const q = query.trim().toLowerCase();
         return convos.filter((c) => {
-            const d = conversationDisplay(c, user?.id);
+            const d = conversationDisplay(c, user?.id, t);
             return d.title.toLowerCase().includes(q) || (d.subtitle ?? '').toLowerCase().includes(q);
         });
-    }, [convos, query, user?.id]);
+    }, [convos, query, user?.id, t]);
 
     const selected = convos.find((c) => c.id === selectedId) ?? null;
 
@@ -160,7 +167,7 @@ export function MessagesView({ title = 'Messages' }: { title?: string }) {
 
     return (
         <>
-            <Topbar title={title} />
+            <Topbar title={resolvedTitle} />
             <main className="flex-1 min-h-0 flex">
                 {/* List pane */}
                 <aside
@@ -175,15 +182,15 @@ export function MessagesView({ title = 'Messages' }: { title?: string }) {
                             <input
                                 value={query}
                                 onChange={(e) => setQuery(e.target.value)}
-                                placeholder="Search conversations"
+                                placeholder={t('messagesView.searchPlaceholder')}
                                 className="bg-transparent outline-none flex-1 placeholder:text-ink-400 text-ink-700 dark:text-ink-200"
                             />
                         </div>
                         <button
                             onClick={() => setShowNew(true)}
                             className="size-9 grid place-items-center rounded-lg bg-grad-brand text-white shadow-md shadow-brand-500/25 hover:shadow-brand-500/40 active:scale-95 transition"
-                            title="New conversation"
-                            aria-label="New conversation"
+                            title={t('messagesView.newConversation')}
+                            aria-label={t('messagesView.newConversation')}
                         >
                             <Plus className="size-4" />
                         </button>
@@ -191,14 +198,14 @@ export function MessagesView({ title = 'Messages' }: { title?: string }) {
 
                     <div className="flex-1 overflow-y-auto">
                         {loadingList ? (
-                            <div className="p-6 text-center text-sm text-ink-500"><Loader2 className="size-4 animate-spin inline" /> Loading…</div>
+                            <div className="p-6 text-center text-sm text-ink-500"><Loader2 className="size-4 animate-spin inline" /> {t('messagesView.loading')}</div>
                         ) : filtered.length === 0 ? (
                             <div className="p-10 text-center text-sm text-ink-500 dark:text-ink-400">
                                 <MessageSquare className="size-8 mx-auto mb-2 opacity-40" />
-                                {query ? 'No matches.' : 'No conversations yet. Start one with the + button.'}
+                                {query ? t('messagesView.noMatches') : t('messagesView.noConversationsYet')}
                             </div>
                         ) : filtered.map((c) => {
-                            const d = conversationDisplay(c, user?.id);
+                            const d = conversationDisplay(c, user?.id, t);
                             const active = c.id === selectedId;
                             return (
                                 <button
@@ -221,8 +228,8 @@ export function MessagesView({ title = 'Messages' }: { title?: string }) {
                                             <div className="text-xs text-ink-500 dark:text-ink-400 truncate flex-1">
                                                 {c.lastMessage
                                                     ? (c.lastMessage.body
-                                                        || (parseAttachments(c.lastMessage.attachments).length ? '📎 Attachment' : '—'))
-                                                    : <span className="italic">No messages yet</span>}
+                                                        || (parseAttachments(c.lastMessage.attachments).length ? `📎 ${t('messagesView.attachment')}` : '—'))
+                                                    : <span className="italic">{t('messagesView.noMessagesYetPreview')}</span>}
                                             </div>
                                             {c.unread > 0 && (
                                                 <span className="min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-brand-500 text-white text-[10px] font-semibold grid place-items-center">
@@ -252,7 +259,7 @@ export function MessagesView({ title = 'Messages' }: { title?: string }) {
                         <div className="flex-1 grid place-items-center text-ink-400">
                             <div className="text-center">
                                 <MessageSquare className="size-10 mx-auto mb-3 opacity-30" />
-                                <div className="text-sm">Select a conversation</div>
+                                <div className="text-sm">{t('messagesView.selectConversation')}</div>
                             </div>
                         </div>
                     )}
@@ -284,7 +291,8 @@ export function ConversationThread({
     /** When true, always show the back button (used inside the floating widget). */
     hideHeaderBack?: boolean;
 }) {
-    const d = conversationDisplay(convo, viewerId);
+    const t = useTranslations('shared');
+    const d = conversationDisplay(convo, viewerId, t);
     const [messages, setMessages] = useState<Message[]>([]);
     const [loading, setLoading] = useState(true);
     const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -415,7 +423,7 @@ export function ConversationThread({
             });
         } catch (e: any) {
             // Surface the failure so the user knows the message did not send.
-            const msg = e?.message || 'Failed to send. Please try again.';
+            const msg = e?.message || t('messagesView.sendErrorDefault');
             setSendError(msg);
             console.warn(msg);
         }
@@ -423,7 +431,7 @@ export function ConversationThread({
     }
 
     async function deleteMessage(id: string) {
-        if (!confirm('Delete this message?')) return;
+        if (!confirm(t('messagesView.deleteMessageConfirm'))) return;
         try {
             await api.delete(`/messaging/messages/${id}`);
             setMessages((prev) => prev.filter((m) => m.id !== id));
@@ -433,7 +441,7 @@ export function ConversationThread({
     return (
         <>
             <header className="px-4 py-3 border-b border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 flex items-center gap-3">
-                <button onClick={onBack} className={[hideHeaderBack ? 'flex' : 'md:hidden', 'p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800'].join(' ')} aria-label="Back">
+                <button onClick={onBack} className={[hideHeaderBack ? 'flex' : 'md:hidden', 'p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800'].join(' ')} aria-label={t('messagesView.back')}>
                     <ArrowLeft className="size-4" />
                 </button>
                 <Avatar name={d.title} url={d.avatarUrl} kind={convo.kind} />
@@ -441,7 +449,7 @@ export function ConversationThread({
                     <div className="font-semibold truncate">{d.title}</div>
                     <div className="text-xs text-ink-500 dark:text-ink-400 truncate">{d.subtitle}</div>
                 </div>
-                <button onClick={() => setShowInfo((s) => !s)} className="p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500" title="Info" aria-label="Info">
+                <button onClick={() => setShowInfo((s) => !s)} className="p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500" title={t('messagesView.info')} aria-label={t('messagesView.info')}>
                     <UsersIcon className="size-4" />
                 </button>
             </header>
@@ -450,14 +458,14 @@ export function ConversationThread({
                 {nextCursor && (
                     <div className="text-center">
                         <button onClick={loadOlder} disabled={loadingMore} className="text-xs text-brand-600 hover:underline">
-                            {loadingMore ? 'Loading…' : 'Load older messages'}
+                            {loadingMore ? t('messagesView.loading') : t('messagesView.loadOlder')}
                         </button>
                     </div>
                 )}
                 {loading && messages.length === 0 ? (
-                    <div className="text-center text-sm text-ink-500"><Loader2 className="size-4 animate-spin inline" /> Loading…</div>
+                    <div className="text-center text-sm text-ink-500"><Loader2 className="size-4 animate-spin inline" /> {t('messagesView.loading')}</div>
                 ) : messages.length === 0 ? (
-                    <div className="text-center text-sm text-ink-400 mt-12">No messages yet — say hi.</div>
+                    <div className="text-center text-sm text-ink-400 mt-12">{t('messagesView.noMessagesYet')}</div>
                 ) : (
                     messages.map((m, i) => {
                         const mine = m.sender.id === viewerId;
@@ -506,23 +514,23 @@ export function ConversationThread({
                             if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
                         }}
                         rows={1}
-                        placeholder="Write a message…"
+                        placeholder={t('messagesView.writeMessage')}
                         className="flex-1 resize-none max-h-32 px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800 text-sm outline-none focus:ring-2 focus:ring-brand-500/30"
                     />
                     <button
                         onClick={send}
                         disabled={sending || (!draft.trim() && attachments.length === 0)}
                         className="size-9 grid place-items-center rounded-lg bg-grad-brand text-white disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-brand-500/25 hover:shadow-brand-500/40 active:scale-95 transition shrink-0"
-                        title="Send"
-                        aria-label="Send"
+                        title={t('messagesView.send')}
+                        aria-label={t('messagesView.send')}
                     >
                         {sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
                     </button>
                 </div>
                 {sendError && (
                     <div className="mt-2 flex items-start justify-between gap-2 text-xs text-rose-600 dark:text-rose-400">
-                        <span className="truncate">Couldn’t send: {sendError}</span>
-                        <button onClick={() => setSendError(null)} className="text-rose-500/70 hover:text-rose-600 shrink-0" aria-label="Dismiss">
+                        <span className="truncate">{t('messagesView.sendErrorPrefix', { error: sendError })}</span>
+                        <button onClick={() => setSendError(null)} className="text-rose-500/70 hover:text-rose-600 shrink-0" aria-label={t('messagesView.dismiss')}>
                             <X className="size-3.5" />
                         </button>
                     </div>
@@ -548,6 +556,7 @@ export function ConversationThread({
 function MessageBubble({
     msg, mine, showAvatar, isGroup, onDelete,
 }: { msg: Message; mine: boolean; showAvatar: boolean; isGroup: boolean; onDelete: () => void }) {
+    const t = useTranslations('shared');
     return (
         <div className={['flex gap-2', mine ? 'justify-end' : 'justify-start'].join(' ')}>
             {!mine && (
@@ -593,9 +602,9 @@ function MessageBubble({
                     )}
                 </div>
                 <div className={['mt-0.5 flex items-center gap-1.5 px-1 text-[10px]', mine ? 'text-ink-400 flex-row-reverse' : 'text-ink-400'].join(' ')}>
-                    <span>{formatTime(msg.createdAt)}{msg.editedAt && ' · edited'}</span>
+                    <span>{formatTime(msg.createdAt)}{msg.editedAt && ` · ${t('messagesView.edited')}`}</span>
                     {mine && (
-                        <button onClick={onDelete} className="opacity-0 group-hover:opacity-100 hover:text-rose-500 transition" title="Delete">
+                        <button onClick={onDelete} className="opacity-0 group-hover:opacity-100 hover:text-rose-500 transition" title={t('messagesView.deleteMessage')}>
                             <Trash2 className="size-3" />
                         </button>
                     )}
@@ -612,6 +621,7 @@ function MessageBubble({
 function NewConversationModal({
     onClose, onCreated,
 }: { onClose: () => void; onCreated: (c: Conversation) => void }) {
+    const t = useTranslations('shared');
     const [kind, setKind] = useState<'DIRECT' | 'GROUP'>('DIRECT');
     const [query, setQuery] = useState('');
     const [contacts, setContacts] = useState<ConvoUser[]>([]);
@@ -624,14 +634,14 @@ function NewConversationModal({
     useEffect(() => {
         let cancelled = false;
         setLoading(true);
-        const t = setTimeout(async () => {
+        const timer = setTimeout(async () => {
             try {
                 const r = await api.get<{ items: ConvoUser[] }>(`/messaging/contacts${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`);
                 if (!cancelled) setContacts(r.items ?? []);
             } catch { /* ignore */ }
             finally { if (!cancelled) setLoading(false); }
         }, 200);
-        return () => { cancelled = true; clearTimeout(t); };
+        return () => { cancelled = true; clearTimeout(timer); };
     }, [query]);
 
     function toggle(u: ConvoUser) {
@@ -659,7 +669,7 @@ function NewConversationModal({
                 title: kind === 'GROUP' && title.trim() ? title.trim() : undefined,
             });
             onCreated(c);
-        } catch (e: any) { setError(e?.message ?? 'Failed to create'); }
+        } catch (e: any) { setError(e?.message ?? t('messagesView.newConversationModal.createErrorDefault')); }
         finally { setCreating(false); }
     }
 
@@ -667,25 +677,25 @@ function NewConversationModal({
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm grid place-items-center p-4" onClick={onClose}>
             <div onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-2xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 shadow-2xl flex flex-col max-h-[85vh]">
                 <div className="px-5 py-4 border-b border-ink-200 dark:border-ink-800 flex items-center gap-3">
-                    <div className="font-semibold flex-1">New conversation</div>
+                    <div className="font-semibold flex-1">{t('messagesView.newConversationModal.title')}</div>
                     <button onClick={onClose} className="p-1 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500"><X className="size-4" /></button>
                 </div>
                 <div className="px-5 py-3 border-b border-ink-200 dark:border-ink-800 flex gap-2">
                     <button
                         onClick={() => { setKind('DIRECT'); setSelected({}); }}
                         className={['px-3 py-1.5 rounded-lg text-sm', kind === 'DIRECT' ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300 font-medium' : 'text-ink-500 hover:bg-ink-50 dark:hover:bg-ink-800'].join(' ')}
-                    >Direct</button>
+                    >{t('messagesView.newConversationModal.directTab')}</button>
                     <button
                         onClick={() => setKind('GROUP')}
                         className={['px-3 py-1.5 rounded-lg text-sm', kind === 'GROUP' ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300 font-medium' : 'text-ink-500 hover:bg-ink-50 dark:hover:bg-ink-800'].join(' ')}
-                    >Group</button>
+                    >{t('messagesView.newConversationModal.groupTab')}</button>
                 </div>
                 {kind === 'GROUP' && (
                     <div className="px-5 pt-3">
                         <input
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Group name (optional)"
+                            placeholder={t('messagesView.newConversationModal.groupNamePlaceholder')}
                             className="w-full px-3 py-2 text-sm rounded-lg border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800 outline-none"
                         />
                     </div>
@@ -696,7 +706,7 @@ function NewConversationModal({
                         <input
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Search people…"
+                            placeholder={t('messagesView.newConversationModal.searchPeoplePlaceholder')}
                             className="bg-transparent outline-none flex-1"
                         />
                     </div>
@@ -715,7 +725,7 @@ function NewConversationModal({
                     {loading && contacts.length === 0 ? (
                         <div className="p-6 text-center text-sm text-ink-500"><Loader2 className="size-4 animate-spin inline" /></div>
                     ) : contacts.length === 0 ? (
-                        <div className="p-6 text-center text-sm text-ink-500">No people found.</div>
+                        <div className="p-6 text-center text-sm text-ink-500">{t('messagesView.newConversationModal.noPeopleFound')}</div>
                     ) : contacts.map((u) => {
                         const sel = !!selected[u.id];
                         return (
@@ -736,12 +746,12 @@ function NewConversationModal({
                 </div>
                 {error && <div className="px-5 py-2 text-xs text-rose-700 bg-rose-50 border-t border-rose-200">{error}</div>}
                 <div className="px-5 py-3 border-t border-ink-200 dark:border-ink-800 flex justify-end gap-2">
-                    <button onClick={onClose} className="px-3 py-1.5 rounded-lg text-sm text-ink-600 hover:bg-ink-100 dark:hover:bg-ink-800">Cancel</button>
+                    <button onClick={onClose} className="px-3 py-1.5 rounded-lg text-sm text-ink-600 hover:bg-ink-100 dark:hover:bg-ink-800">{t('messagesView.newConversationModal.cancel')}</button>
                     <button
                         onClick={create}
                         disabled={creating || Object.keys(selected).length === 0 || (kind === 'DIRECT' && Object.keys(selected).length !== 1)}
                         className="px-4 py-1.5 rounded-lg text-sm bg-grad-brand text-white disabled:opacity-40 disabled:cursor-not-allowed"
-                    >{creating ? 'Creating…' : 'Start conversation'}</button>
+                    >{creating ? t('messagesView.newConversationModal.creating') : t('messagesView.newConversationModal.startConversation')}</button>
                 </div>
             </div>
         </div>
@@ -755,6 +765,7 @@ function NewConversationModal({
 function ConvoInfoDrawer({
     convo, viewerId, onClose, onConvoUpdated,
 }: { convo: Conversation; viewerId: string | undefined; onClose: () => void; onConvoUpdated: (c: Conversation) => void }) {
+    const t = useTranslations('shared');
     const [title, setTitle] = useState(convo.title ?? '');
     const [saving, setSaving] = useState(false);
 
@@ -769,7 +780,7 @@ function ConvoInfoDrawer({
     }
 
     async function leave() {
-        if (!confirm('Leave this conversation?')) return;
+        if (!confirm(t('messagesView.infoDrawer.leaveConfirm'))) return;
         try {
             await api.post(`/messaging/conversations/${convo.id}/leave`);
             window.location.reload();
@@ -780,31 +791,31 @@ function ConvoInfoDrawer({
         <div className="fixed inset-0 z-40 bg-black/40 grid place-items-end" onClick={onClose}>
             <aside onClick={(e) => e.stopPropagation()} className="w-full sm:max-w-sm h-full bg-white dark:bg-ink-900 border-l border-ink-200 dark:border-ink-800 shadow-2xl flex flex-col">
                 <div className="px-5 py-4 border-b border-ink-200 dark:border-ink-800 flex items-center gap-3">
-                    <div className="font-semibold flex-1">Conversation info</div>
+                    <div className="font-semibold flex-1">{t('messagesView.infoDrawer.title')}</div>
                     <button onClick={onClose} className="p-1 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500"><X className="size-4" /></button>
                 </div>
                 <div className="flex-1 overflow-y-auto p-5 space-y-5">
                     {convo.kind === 'GROUP' && (
                         <div>
-                            <label className="text-xs text-ink-500 uppercase tracking-wider mb-1 block">Group name</label>
+                            <label className="text-xs text-ink-500 uppercase tracking-wider mb-1 block">{t('messagesView.infoDrawer.groupNameLabel')}</label>
                             <div className="flex gap-2">
                                 <input
                                     value={title}
                                     onChange={(e) => setTitle(e.target.value)}
                                     className="flex-1 px-3 py-2 text-sm rounded-lg border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800 outline-none"
                                 />
-                                <button onClick={rename} disabled={saving} className="px-3 py-1.5 text-sm rounded-lg bg-grad-brand text-white disabled:opacity-40">Save</button>
+                                <button onClick={rename} disabled={saving} className="px-3 py-1.5 text-sm rounded-lg bg-grad-brand text-white disabled:opacity-40">{t('messagesView.infoDrawer.save')}</button>
                             </div>
                         </div>
                     )}
                     <div>
-                        <div className="text-xs text-ink-500 uppercase tracking-wider mb-2">Members ({convo.participants.length})</div>
+                        <div className="text-xs text-ink-500 uppercase tracking-wider mb-2">{t('messagesView.infoDrawer.membersCount', { count: convo.participants.length })}</div>
                         <div className="space-y-1">
                             {convo.participants.map((p) => (
                                 <div key={p.userId} className="flex items-center gap-3 px-2 py-1.5 rounded-lg">
                                     <Avatar name={p.user.name} url={p.user.avatarUrl} small />
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-sm truncate">{p.user.name}{p.userId === viewerId && ' (you)'}</div>
+                                        <div className="text-sm truncate">{p.user.name}{p.userId === viewerId && ` (${t('messagesView.you')})`}</div>
                                         <div className="text-xs text-ink-500 truncate">{p.user.email}</div>
                                     </div>
                                     {p.role !== 'member' && (
@@ -817,7 +828,7 @@ function ConvoInfoDrawer({
                 </div>
                 <div className="px-5 py-4 border-t border-ink-200 dark:border-ink-800">
                     <button onClick={leave} className="w-full px-3 py-2 rounded-lg text-sm text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30">
-                        Leave conversation
+                        {t('messagesView.infoDrawer.leave')}
                     </button>
                 </div>
             </aside>

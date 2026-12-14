@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import {
   LayoutDashboard, Users, GraduationCap, BookOpen,
   Calendar, FileBarChart, Settings, ChevronRight, ChevronDown,
@@ -16,59 +17,63 @@ import { categoryTheme } from '@/lib/category';
 type NavItem = { href: string; label: string; icon: typeof LayoutDashboard; moduleKey?: string };
 type NavGroup = { id: string; label: string; items: NavItem[] };
 
-const groups: NavGroup[] = [
-  {
-    id: 'overview',
-    label: 'Overview',
-    items: [
-      { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
-    ],
-  },
-  {
-    id: 'people',
-    label: 'People',
-    items: [
-      { href: '/admin/users',    label: 'Users',    icon: Users },
-      { href: '/admin/students', label: 'Students', icon: GraduationCap, moduleKey: 'students' },
-      { href: '/admin/teachers', label: 'Teachers', icon: Users,         moduleKey: 'teachers' },
-    ],
-  },
-  {
-    id: 'academics',
-    label: 'Academics',
-    items: [
-      { href: '/admin/courses',     label: 'Courses',     icon: BookOpen,        moduleKey: 'courses' },
-      { href: '/admin/enrollments', label: 'Enrollments', icon: ClipboardList,   moduleKey: 'courses' },
-      { href: '/admin/schedule',    label: 'Schedule',    icon: Calendar,        moduleKey: 'schedule' },
-    ],
-  },
-  {
-    id: 'resources',
-    label: 'Resources',
-    items: [
-      { href: '/admin/media', label: 'Media', icon: ImageIcon },
-    ],
-  },
-  {
-    id: 'operations',
-    label: 'Operations',
-    items: [
-      { href: '/admin/activity', label: 'Activity', icon: Activity },
-      { href: '/admin/requests', label: 'Requests', icon: KeyRound },
-      { href: '/admin/messages', label: 'Messages', icon: MessageSquare, moduleKey: 'messaging' },
-      { href: '/admin/reports',  label: 'Reports',  icon: FileBarChart, moduleKey: 'reports' },
-    ],
-  },
-  {
-    id: 'configuration',
-    label: 'Configuration',
-    items: [
-      { href: '/admin/modules', label: 'Modules', icon: ToggleRight },
-    ],
-  },
-];
+function buildGroups(t: ReturnType<typeof useTranslations>): NavGroup[] {
+  return [
+    {
+      id: 'overview',
+      label: t('sidebar.groups.overview'),
+      items: [
+        { href: '/admin', label: t('sidebar.nav.dashboard'), icon: LayoutDashboard },
+      ],
+    },
+    {
+      id: 'people',
+      label: t('sidebar.groups.people'),
+      items: [
+        { href: '/admin/users',    label: t('sidebar.nav.users'),    icon: Users },
+        { href: '/admin/students', label: t('sidebar.nav.students'), icon: GraduationCap, moduleKey: 'students' },
+        { href: '/admin/teachers', label: t('sidebar.nav.teachers'), icon: Users,         moduleKey: 'teachers' },
+      ],
+    },
+    {
+      id: 'academics',
+      label: t('sidebar.groups.academics'),
+      items: [
+        { href: '/admin/courses',     label: t('sidebar.nav.courses'),     icon: BookOpen,        moduleKey: 'courses' },
+        { href: '/admin/enrollments', label: t('sidebar.nav.enrollments'), icon: ClipboardList,   moduleKey: 'courses' },
+        { href: '/admin/schedule',    label: t('sidebar.nav.schedule'),    icon: Calendar,        moduleKey: 'schedule' },
+      ],
+    },
+    {
+      id: 'resources',
+      label: t('sidebar.groups.resources'),
+      items: [
+        { href: '/admin/media', label: t('sidebar.nav.media'), icon: ImageIcon },
+      ],
+    },
+    {
+      id: 'operations',
+      label: t('sidebar.groups.operations'),
+      items: [
+        { href: '/admin/activity', label: t('sidebar.nav.activity'), icon: Activity },
+        { href: '/admin/requests', label: t('sidebar.nav.requests'), icon: KeyRound },
+        { href: '/admin/messages', label: t('sidebar.nav.messages'), icon: MessageSquare, moduleKey: 'messaging' },
+        { href: '/admin/reports',  label: t('sidebar.nav.reports'),  icon: FileBarChart, moduleKey: 'reports' },
+      ],
+    },
+    {
+      id: 'configuration',
+      label: t('sidebar.groups.configuration'),
+      items: [
+        { href: '/admin/modules', label: t('sidebar.nav.modules'), icon: ToggleRight },
+      ],
+    },
+  ];
+}
 
-const settingsItem: NavItem = { href: '/admin/settings', label: 'Settings', icon: Settings };
+function buildSettingsItem(t: ReturnType<typeof useTranslations>): NavItem {
+  return { href: '/admin/settings', label: t('sidebar.nav.settings'), icon: Settings };
+}
 
 const STORAGE_KEY = 'akdmi:sidebar:openGroups';
 
@@ -78,8 +83,10 @@ function loadOpenState(): Record<string, boolean> {
 }
 
 export function Sidebar() {
+  const t = useTranslations('shared');
   const instance = process.env.NEXT_PUBLIC_INSTANCE_NAME ?? 'AKD-MI';
   const BrandIcon = categoryTheme().icon;
+  const adminConsole = t('sidebar.adminConsole');
   return (
     <>
       {/* desktop */}
@@ -90,7 +97,7 @@ export function Sidebar() {
           </div>
           <div className="min-w-0">
             <div className="font-semibold truncate">{instance}</div>
-            <div className="text-xs text-ink-500 dark:text-ink-400">Admin console</div>
+            <div className="text-xs text-ink-500 dark:text-ink-400">{adminConsole}</div>
           </div>
         </div>
         <SidebarBody />
@@ -98,7 +105,7 @@ export function Sidebar() {
       </aside>
 
       {/* mobile */}
-      <MobileSidebarShell title={instance} subtitle="Admin console">
+      <MobileSidebarShell title={instance} subtitle={adminConsole}>
         <SidebarBody />
         <SidebarFooter />
       </MobileSidebarShell>
@@ -111,11 +118,12 @@ function isItemActive(pathname: string, href: string) {
 }
 
 function SidebarBody() {
+  const t = useTranslations('shared');
   const pathname = usePathname();
   const { isEnabled } = useEnabledModules();
 
   // Filter items per group by enabled modules, drop empty groups entirely.
-  const visibleGroups = groups
+  const visibleGroups = buildGroups(t)
     .map((g) => ({ ...g, items: g.items.filter((it) => isEnabled(it.moduleKey)) }))
     .filter((g) => g.items.length > 0);
 
@@ -189,11 +197,12 @@ function NavLink({ item, pathname }: { item: NavItem; pathname: string }) {
 }
 
 function SidebarFooter() {
+  const t = useTranslations('shared');
   const pathname = usePathname();
   const { user, logout } = useAuth();
   return (
     <div className="p-3 border-t border-ink-200 dark:border-ink-800 space-y-1">
-      <NavLink item={settingsItem} pathname={pathname} />
+      <NavLink item={buildSettingsItem(t)} pathname={pathname} />
       {user && (
         <div className="mt-2 flex items-center gap-3 px-3 py-2">
           <div className="size-8 rounded-full bg-grad-brand text-white grid place-items-center text-xs font-semibold overflow-hidden">
@@ -209,8 +218,8 @@ function SidebarFooter() {
           <button
             onClick={logout}
             className="p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500 dark:text-ink-400"
-            title="Sign out"
-            aria-label="Sign out"
+            title={t('sidebar.signOut')}
+            aria-label={t('sidebar.signOut')}
           >
             <LogOut className="size-4" />
           </button>

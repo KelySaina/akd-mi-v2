@@ -1,14 +1,16 @@
 'use client';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 import { LayoutDashboard, Server, Globe2, LogOut, Plus, ListChecks } from 'lucide-react';
 
-const NAV = [
-    { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
-    { href: '/admin/instances', label: 'Instances', icon: Server },
-    { href: '/admin/instances/new', label: 'New instance', icon: Plus },
-    { href: '/admin/jobs', label: 'Jobs', icon: ListChecks },
-    { href: '/', label: 'Public directory', icon: Globe2, exact: true },
+const NAV: { href: string; labelKey: string; icon: typeof LayoutDashboard; exact?: boolean }[] = [
+    { href: '/admin', labelKey: 'dashboard', icon: LayoutDashboard, exact: true },
+    { href: '/admin/instances', labelKey: 'instances', icon: Server },
+    { href: '/admin/instances/new', labelKey: 'newInstance', icon: Plus },
+    { href: '/admin/jobs', labelKey: 'jobs', icon: ListChecks },
+    { href: '/', labelKey: 'publicDirectory', icon: Globe2, exact: true },
 ];
 
 /** Score a nav entry against the current pathname; -1 means "no match",
@@ -24,6 +26,7 @@ function navMatchScore(href: string, exact: boolean, pathname: string): number {
 export function AdminShell({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const router = useRouter();
+    const t = useTranslations('portal.adminShell');
     async function logout() {
         await fetch('/api/admin/auth', { method: 'DELETE' });
         router.replace('/admin/login');
@@ -35,12 +38,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     return (
         <div className="min-h-screen flex">
             <aside className="hidden md:flex flex-col w-60 shrink-0 border-r border-[var(--border)] bg-[var(--panel)]">
-                <div className="px-5 py-5 flex items-center gap-3">
-                    <div className="size-9 rounded-xl gradient-brand grid place-items-center text-white font-bold">A</div>
-                    <div>
-                        <div className="font-semibold leading-none">AKD-MI</div>
-                        <div className="text-[11px] muted">Portal admin</div>
+                <div className="px-5 py-5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                        <div className="size-9 rounded-xl gradient-brand grid place-items-center text-white font-bold">A</div>
+                        <div>
+                            <div className="font-semibold leading-none">AKD-MI</div>
+                            <div className="text-[11px] muted">{t('tagline')}</div>
+                        </div>
                     </div>
+                    <LocaleSwitcher />
                 </div>
                 <nav className="flex-1 px-3 py-2 space-y-1">
                     {NAV.map((n, i) => {
@@ -58,7 +64,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                                 ].join(' ')}
                             >
                                 <Icon className="size-4" />
-                                <span>{n.label}</span>
+                                <span>{t(`nav.${n.labelKey}`)}</span>
                             </Link>
                         );
                     })}
@@ -68,7 +74,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                         onClick={logout}
                         className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm muted hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:text-rose-600"
                     >
-                        <LogOut className="size-4" /> Sign out
+                        <LogOut className="size-4" /> {t('signOut')}
                     </button>
                 </div>
             </aside>

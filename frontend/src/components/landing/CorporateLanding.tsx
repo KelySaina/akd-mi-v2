@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     CalendarDays, BadgeCheck, ArrowUpRight, Shield, Building2,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -22,7 +23,8 @@ function icon(type: string) {
  * Corporate: structured, trustworthy. Tight grid, brand accent stripe down the left,
  * disciplined typography, badge-style trust markers.
  */
-export default function CorporateLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function CorporateLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-ink-50 dark:bg-ink-950 text-ink-900 dark:text-ink-100">
             {/* Top utility strip */}
@@ -30,7 +32,7 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 py-2 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3 truncate">
                         <Shield className="size-3.5 text-accent-400 shrink-0" />
-                        <span className="truncate">Official site of {name}.</span>
+                        <span className="truncate">{t('corporate.utility.officialSite', { name })}</span>
                     </div>
                     {inst?.websiteUrl && (
                         <a href={inst.websiteUrl} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-1 hover:text-accent-400 transition shrink-0">
@@ -69,7 +71,7 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
                 <div className="grid lg:grid-cols-[1.3fr_1fr] gap-8 lg:gap-12 items-stretch">
                     <div className="relative pl-5 sm:pl-8 border-l-4 border-brand-600">
                         <div className="text-xs sm:text-sm uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400 font-bold mb-4">
-                            {category}{inst?.foundedYear ? ` · Established ${inst.foundedYear}` : ''}
+                            {category}{inst?.foundedYear ? ` · ${t('corporate.hero.established', { year: inst.foundedYear })}` : ''}
                         </div>
                         <h1 className="font-bold tracking-tight leading-[1.05] text-[clamp(2rem,5.5vw,4rem)] break-words">
                             {name}
@@ -83,15 +85,15 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
                             <AccessCTA variant="hero" />
                             {inst?.description && (
                                 <a href="#about" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-white dark:bg-ink-800 border border-ink-300 dark:border-ink-700 font-semibold hover:bg-ink-100 dark:hover:bg-ink-700 transition text-sm sm:text-base">
-                                    Read more <ArrowUpRight className="size-4" />
+                                    {t('corporate.hero.readMore')} <ArrowUpRight className="size-4" />
                                 </a>
                             )}
                         </div>
 
                         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-                            <Trust label="Accredited institution" />
-                            <Trust label="Recognized programs" />
-                            <Trust label="Verified contacts" />
+                            <Trust label={t('corporate.hero.trustAccredited')} />
+                            <Trust label={t('corporate.hero.trustRecognized')} />
+                            <Trust label={t('corporate.hero.trustVerified')} />
                         </div>
                     </div>
 
@@ -105,7 +107,7 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
                             </div>
                         )}
                         <div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-md p-3 sm:p-4 shadow-xl">
-                            <div className="text-[10px] uppercase tracking-wider text-ink-500">Founded</div>
+                            <div className="text-[10px] uppercase tracking-wider text-ink-500">{t('corporate.hero.foundedLabel')}</div>
                             <div className="text-2xl sm:text-3xl font-bold text-brand-700 dark:text-brand-400">
                                 {inst?.foundedYear ?? '—'}
                             </div>
@@ -117,10 +119,10 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
             {/* Key figures bar */}
             <section className="bg-white dark:bg-ink-900 border-y border-ink-200 dark:border-ink-800">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 py-6 sm:py-8 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-                    <Figure icon={CalendarDays} label="Founded" value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
-                    <Figure icon={GraduationCap} label="Type" value={category} />
-                    <Figure icon={MapPin} label="City" value={primaryAddress?.city ?? '—'} />
-                    <Figure icon={Globe} label="Country" value={primaryAddress?.country ?? '—'} />
+                    <Figure icon={CalendarDays} label={t('corporate.figures.founded')} value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
+                    <Figure icon={GraduationCap} label={t('corporate.figures.type')} value={category} />
+                    <Figure icon={MapPin} label={t('corporate.figures.city')} value={primaryAddress?.city ?? '—'} />
+                    <Figure icon={Globe} label={t('corporate.figures.country')} value={primaryAddress?.country ?? '—'} />
                 </div>
             </section>
 
@@ -129,10 +131,10 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
                 <section id="about" className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 py-12 sm:py-16 md:py-20">
                     <div className="grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-12">
                         <div>
-                            <div className="text-xs uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400 font-bold mb-3">About us</div>
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-4">Who we are</h2>
+                            <div className="text-xs uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400 font-bold mb-3">{t('corporate.about.eyebrow')}</div>
+                            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-4">{t('corporate.about.heading')}</h2>
                             {inst.legalName && inst.legalName !== inst.name && (
-                                <p className="text-sm text-ink-500">Legally registered as <span className="font-medium text-ink-700 dark:text-ink-300">{inst.legalName}</span>.</p>
+                                <p className="text-sm text-ink-500">{t('corporate.about.legalName')} <span className="font-medium text-ink-700 dark:text-ink-300">{inst.legalName}</span>.</p>
                             )}
                         </div>
                         <div className="bg-white dark:bg-ink-900 rounded-md border border-ink-200 dark:border-ink-800 p-6 sm:p-8 shadow-sm">
@@ -146,8 +148,8 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
             {gallery.length > 0 && (
                 <section id="gallery" className="bg-white dark:bg-ink-900 border-y border-ink-200 dark:border-ink-800">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 py-12 sm:py-16">
-                        <div className="text-xs uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400 font-bold mb-3">Facilities</div>
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-8">Our campus</h2>
+                        <div className="text-xs uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400 font-bold mb-3">{t('corporate.gallery.eyebrow')}</div>
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-8">{t('corporate.gallery.heading')}</h2>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                             {gallery.map((m) => (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -160,10 +162,10 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
 
             {/* Contact — directory style */}
             <section id="contact" className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 py-12 sm:py-16 md:py-20">
-                <div className="text-xs uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400 font-bold mb-3">Get in touch</div>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-8">Contact directory</h2>
+                <div className="text-xs uppercase tracking-[0.18em] text-brand-700 dark:text-brand-400 font-bold mb-3">{t('corporate.contact.eyebrow')}</div>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-8">{t('corporate.contact.heading')}</h2>
                 <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
-                    <Card title="Locations" icon={MapPin}>
+                    <Card title={t('corporate.contact.locations')} icon={MapPin}>
                         {(inst?.addresses ?? []).length > 0 ? (
                             <ul className="divide-y divide-ink-200 dark:divide-ink-800">
                                 {inst!.addresses.map((a) => (
@@ -174,9 +176,9 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
                                     </li>
                                 ))}
                             </ul>
-                        ) : <p className="text-sm text-ink-500">No address published yet.</p>}
+                        ) : <p className="text-sm text-ink-500">{t('corporate.contact.noAddress')}</p>}
                     </Card>
-                    <Card title="Channels" icon={Phone}>
+                    <Card title={t('corporate.contact.channels')} icon={Phone}>
                         {(inst?.contacts ?? []).length > 0 ? (
                             <ul className="divide-y divide-ink-200 dark:divide-ink-800">
                                 {inst!.contacts.map((c) => {
@@ -192,15 +194,15 @@ export default function CorporateLanding({ inst, name, category, primaryAddress,
                                     );
                                 })}
                             </ul>
-                        ) : <p className="text-sm text-ink-500">No contact channels yet.</p>}
+                        ) : <p className="text-sm text-ink-500">{t('corporate.contact.noContact')}</p>}
                     </Card>
                 </div>
             </section>
 
             <footer className="bg-ink-900 text-ink-300">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 py-6 sm:py-8 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 text-xs sm:text-sm">
-                    <span>© {new Date().getFullYear()} {name}. All rights reserved.</span>
-                    <span className="text-ink-500">Powered by AKD-MI</span>
+                    <span>© {new Date().getFullYear()} {name}. {t('corporate.footer.rights')}</span>
+                    <span className="text-ink-500">{t('corporate.footer.poweredBy')}</span>
                 </div>
             </footer>
         </main>

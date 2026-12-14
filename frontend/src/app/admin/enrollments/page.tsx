@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import {
   Search, Filter, Check, X as XIcon, ClipboardList, Trash2,
   Users as UsersIcon, BookOpen, Sparkles, CalendarRange, GraduationCap,
@@ -36,6 +37,7 @@ function defaultAcademicYear() {
 }
 
 export default function EnrollmentsPage() {
+  const t = useTranslations('admin');
   const dialog = useDialog();
   const [rows, setRows] = useState<Enrollment[]>([]);
   const [total, setTotal] = useState(0);
@@ -92,25 +94,25 @@ export default function EnrollmentsPage() {
 
   async function setStatus(id: string, status: string) {
     try { await api.patch(`/enrollments/${id}`, { status }); await load(); }
-    catch (e: any) { await dialog.alert({ title: 'Update failed', message: e.message, tone: 'danger' }); }
+    catch (e: any) { await dialog.alert({ title: t('enrollments.updateFailed'), message: e.message, tone: 'danger' }); }
   }
   async function removeEnrollment(e: Enrollment) {
     const ok = await dialog.confirm({
-      title: 'Delete enrollment?',
-      message: `Permanently delete ${e.student.user.name}’s enrollment in ${e.course.code}? This cannot be undone.`,
+      title: t('enrollments.deleteConfirm.title'),
+      message: t('enrollments.deleteConfirm.message', { name: e.student.user.name, code: e.course.code }),
       tone: 'danger',
-      confirmLabel: 'Delete',
+      confirmLabel: t('enrollments.delete'),
     });
     if (!ok) return;
     try { await api.delete(`/enrollments/${e.id}`); await load(); }
-    catch (err: any) { await dialog.alert({ title: 'Delete failed', message: err.message, tone: 'danger' }); }
+    catch (err: any) { await dialog.alert({ title: t('enrollments.deleteFailed'), message: err.message, tone: 'danger' }); }
   }
 
   return (
     <>
       <Topbar
-        title="Enrollments"
-        action={<PrimaryButton onClick={() => setBulkOpen(true)}>Bulk enroll</PrimaryButton>}
+        title={t('enrollments.title')}
+        action={<PrimaryButton onClick={() => setBulkOpen(true)}>{t('enrollments.bulkEnroll')}</PrimaryButton>}
       />
       <main className="p-4 lg:p-6 max-w-7xl w-full mx-auto space-y-4">
         {error && (
@@ -124,9 +126,9 @@ export default function EnrollmentsPage() {
           >
             <span className="inline-flex items-center gap-2 text-amber-800 dark:text-amber-200">
               <ClipboardList className="size-4" />
-              {pendingCount} enrollment request{pendingCount === 1 ? '' : 's'} awaiting review
+              {t('enrollments.pendingBanner', { n: pendingCount })}
             </span>
-            <span className="text-amber-700 dark:text-amber-300">Review →</span>
+            <span className="text-amber-700 dark:text-amber-300">{t('enrollments.review')}</span>
           </button>
         )}
 
@@ -137,7 +139,7 @@ export default function EnrollmentsPage() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search student, code, or title…"
+              placeholder={t('enrollments.searchPlaceholder')}
               className="bg-transparent outline-none text-sm flex-1 placeholder:text-ink-400"
             />
           </div>
@@ -146,19 +148,19 @@ export default function EnrollmentsPage() {
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm capitalize"
           >
-            <option value="all">All statuses</option>
-            {STATUS_VALUES.map((s) => <option key={s} value={s}>{s}</option>)}
+            <option value="all">{t('enrollments.allStatuses')}</option>
+            {STATUS_VALUES.map((s) => <option key={s} value={s}>{t(`enrollments.statuses.${s}`)}</option>)}
           </select>
           <select
             value={yearFilter}
             onChange={(e) => { setYearFilter(e.target.value); setPage(1); }}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
           >
-            <option value="all">All years</option>
+            <option value="all">{t('enrollments.allYears')}</option>
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
           <div className="text-sm text-ink-500 dark:text-ink-400 ml-auto inline-flex items-center gap-1">
-            <Filter className="size-3.5" /> {visible.length} of {total}
+            <Filter className="size-3.5" /> {t('enrollments.countOf', { visible: visible.length, total })}
           </div>
         </div>
 
@@ -169,11 +171,11 @@ export default function EnrollmentsPage() {
         ) : (
           <DataTable
             rows={visible}
-            empty="No enrollments match these filters."
+            empty={t('enrollments.noMatch')}
             columns={[
               {
                 key: 'student',
-                header: 'Student',
+                header: t('enrollments.columns.student'),
                 render: (r) => (
                   <Link href={`/admin/students/${r.student.id}`} className="flex items-center gap-3 group">
                     <Avatar name={r.student.user.name} src={r.student.user.avatarUrl} />
@@ -186,7 +188,7 @@ export default function EnrollmentsPage() {
               },
               {
                 key: 'course',
-                header: 'Course',
+                header: t('enrollments.columns.course'),
                 render: (r) => (
                   <div>
                     <div className="font-medium">{r.course.title}</div>
@@ -194,16 +196,16 @@ export default function EnrollmentsPage() {
                   </div>
                 ),
               },
-              { key: 'year', header: 'Year', render: (r) => <span className="text-sm">{r.academicYear}{r.semester ? ` · ${r.semester}` : ''}</span> },
+              { key: 'year', header: t('enrollments.columns.year'), render: (r) => <span className="text-sm">{r.academicYear}{r.semester ? ` · ${r.semester}` : ''}</span> },
               {
                 key: 'teacher',
-                header: 'Teacher',
+                header: t('enrollments.columns.teacher'),
                 render: (r) => r.teacher ? <span className="text-sm">{r.teacher.user.name}</span> : <span className="text-ink-400 text-sm">—</span>,
               },
               {
                 key: 'status',
-                header: 'Status',
-                render: (r) => <Badge tone={STATUS_TONES[r.status] ?? 'default'}>{r.status}</Badge>,
+                header: t('enrollments.columns.status'),
+                render: (r) => <Badge tone={STATUS_TONES[r.status] ?? 'default'}>{t(`enrollments.statuses.${r.status}`)}</Badge>,
               },
               {
                 key: 'actions',
@@ -214,12 +216,12 @@ export default function EnrollmentsPage() {
                       <>
                         <button
                           onClick={() => setStatus(r.id, 'enrolled')}
-                          title="Approve"
+                          title={t('enrollments.approve')}
                           className="p-1.5 rounded-md text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
                         ><Check className="size-4" /></button>
                         <button
                           onClick={() => setStatus(r.id, 'rejected')}
-                          title="Reject"
+                          title={t('enrollments.reject')}
                           className="p-1.5 rounded-md text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                         ><XIcon className="size-4" /></button>
                       </>
@@ -228,13 +230,13 @@ export default function EnrollmentsPage() {
                       value={r.status}
                       onChange={(e) => setStatus(r.id, e.target.value)}
                       className="px-2 py-1 rounded-md border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-xs capitalize"
-                      title="Change status"
+                      title={t('enrollments.changeStatus')}
                     >
-                      {STATUS_VALUES.map((s) => <option key={s} value={s}>{s}</option>)}
+                      {STATUS_VALUES.map((s) => <option key={s} value={s}>{t(`enrollments.statuses.${s}`)}</option>)}
                     </select>
                     <button
                       onClick={() => removeEnrollment(r)}
-                      title="Delete"
+                      title={t('enrollments.delete')}
                       className="p-1.5 rounded-md text-ink-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10"
                     ><Trash2 className="size-4" /></button>
                   </div>
@@ -248,11 +250,11 @@ export default function EnrollmentsPage() {
         {total > limit && (
           <div className="flex items-center justify-between text-sm">
             <div className="text-ink-500 dark:text-ink-400">
-              Page {page} of {Math.max(1, Math.ceil(total / limit))}
+              {t('enrollments.pageOf', { page, total: Math.max(1, Math.ceil(total / limit)) })}
             </div>
             <div className="flex gap-2">
-              <Button variant="ghost" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1}>Previous</Button>
-              <Button variant="ghost" onClick={() => setPage((p) => p + 1)} disabled={page * limit >= total}>Next</Button>
+              <Button variant="ghost" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1}>{t('enrollments.previous')}</Button>
+              <Button variant="ghost" onClick={() => setPage((p) => p + 1)} disabled={page * limit >= total}>{t('enrollments.next')}</Button>
             </div>
           </div>
         )}
@@ -273,6 +275,7 @@ export default function EnrollmentsPage() {
 function BulkEnrollModal({
   open, onClose, onDone, onError,
 }: { open: boolean; onClose: () => void; onDone: () => void; onError: (msg: string) => void }) {
+  const t = useTranslations('admin');
   const dialog = useDialog();
   const [students, setStudents] = useState<StudentLite[]>([]);
   const [courses, setCourses] = useState<CourseLite[]>([]);
@@ -352,13 +355,15 @@ function BulkEnrollModal({
         semester: semester || null,
       });
       await dialog.alert({
-        title: 'Bulk enrollment complete',
-        message: `${res.createdCount} enrollment${res.createdCount === 1 ? '' : 's'} created${res.skippedCount > 0 ? `, ${res.skippedCount} skipped (already enrolled).` : '.'}`,
+        title: t('enrollments.bulkModal.completeTitle'),
+        message: res.skippedCount > 0
+          ? t('enrollments.bulkModal.completeMessageWithSkipped', { created: res.createdCount, skipped: res.skippedCount })
+          : t('enrollments.bulkModal.completeMessage', { created: res.createdCount }),
         tone: res.createdCount > 0 ? 'success' : 'info',
       });
       onDone();
     } catch (e: any) {
-      await dialog.alert({ title: 'Bulk enroll failed', message: e.message, tone: 'danger' });
+      await dialog.alert({ title: t('enrollments.bulkModal.failedTitle'), message: e.message, tone: 'danger' });
     } finally { setSubmitting(false); }
   }
 
@@ -367,22 +372,22 @@ function BulkEnrollModal({
       open={open}
       onClose={onClose}
       size="3xl"
-      title="Bulk enroll students into courses"
+      title={t('enrollments.bulkModal.title')}
       footer={
         <div className="flex items-center justify-between w-full gap-3">
           <div className="text-sm text-ink-600 dark:text-ink-300 inline-flex items-center gap-2">
             <Sparkles className="size-4 text-brand-500" />
             {pairCount > 0 ? (
-              <span><b className="text-ink-900 dark:text-ink-100">{pairCount}</b> enrollment{pairCount === 1 ? '' : 's'} will be created
+              <span>{t.rich('enrollments.bulkModal.willCreate', { n: pairCount, b: (chunks) => <b className="text-ink-900 dark:text-ink-100">{chunks}</b> })}
                 <span className="text-ink-400"> · {selectedStudents.size} × {selectedCourses.size}</span></span>
             ) : (
-              <span className="text-ink-500">Pick at least one student and one course</span>
+              <span className="text-ink-500">{t('enrollments.bulkModal.pickHint')}</span>
             )}
           </div>
           <div className="flex gap-2">
-            <Button variant="ghost" onClick={onClose}>Cancel</Button>
+            <Button variant="ghost" onClick={onClose}>{t('enrollments.cancel')}</Button>
             <Button onClick={submit} disabled={!canSubmit}>
-              {submitting ? 'Enrolling…' : pairCount > 0 ? `Enroll ${pairCount}` : 'Enroll'}
+              {submitting ? t('enrollments.bulkModal.enrolling') : pairCount > 0 ? t('enrollments.bulkModal.enrollCount', { n: pairCount }) : t('enrollments.bulkModal.enroll')}
             </Button>
           </div>
         </div>
@@ -393,12 +398,12 @@ function BulkEnrollModal({
         <section className="rounded-xl border border-ink-200 dark:border-ink-700 bg-gradient-to-br from-brand-50/60 to-transparent dark:from-brand-500/5 px-4 py-3">
           <div className="flex items-center gap-2 mb-2 text-sm font-medium text-ink-700 dark:text-ink-200">
             <CalendarRange className="size-4 text-brand-600 dark:text-brand-400" />
-            Academic context
+            {t('enrollments.bulkModal.academicContext')}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <TextInput label="Academic year" value={academicYear} onChange={setAcademicYear} placeholder="2025-2026" required />
+            <TextInput label={t('enrollments.bulkModal.academicYear')} value={academicYear} onChange={setAcademicYear} placeholder="2025-2026" required />
             <SelectInput
-              label="Semester"
+              label={t('enrollments.bulkModal.semester')}
               value={semester}
               onChange={setSemester}
               placeholder="—"
@@ -413,7 +418,7 @@ function BulkEnrollModal({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <PickerColumn
-              title="Students"
+              title={t('enrollments.bulkModal.studentsColumn')}
               icon={<UsersIcon className="size-4" />}
               accent="emerald"
               selected={selectedStudents.size}
@@ -423,7 +428,7 @@ function BulkEnrollModal({
               onQuery={setStudentQ}
               onSelectAllVisible={() => selectAllVisible(filteredStudents, selectedStudents, setSelectedStudents)}
               onClear={() => clearSet(setSelectedStudents)}
-              empty={studentQ ? 'No students match your search.' : 'No students yet — create one in the Students page.'}
+              empty={studentQ ? t('enrollments.bulkModal.noStudentsMatch') : t('enrollments.bulkModal.noStudentsYet')}
             >
               {filteredStudents.map((s) => {
                 const checked = selectedStudents.has(s.id);
@@ -447,7 +452,7 @@ function BulkEnrollModal({
             </PickerColumn>
 
             <PickerColumn
-              title="Courses"
+              title={t('enrollments.bulkModal.coursesColumn')}
               icon={<BookOpen className="size-4" />}
               accent="brand"
               selected={selectedCourses.size}
@@ -457,7 +462,7 @@ function BulkEnrollModal({
               onQuery={setCourseQ}
               onSelectAllVisible={() => selectAllVisible(filteredCourses, selectedCourses, setSelectedCourses)}
               onClear={() => clearSet(setSelectedCourses)}
-              empty={courseQ ? 'No courses match your search.' : 'No courses yet — create one in the Courses page.'}
+              empty={courseQ ? t('enrollments.bulkModal.noCoursesMatch') : t('enrollments.bulkModal.noCoursesYet')}
             >
               {filteredCourses.map((c) => {
                 const checked = selectedCourses.has(c.id);
@@ -488,8 +493,7 @@ function BulkEnrollModal({
 
         <p className="text-[11px] text-ink-500 dark:text-ink-400 px-1 inline-flex items-center gap-1.5">
           <GraduationCap className="size-3.5" />
-          Existing enrollments for <b className="font-medium">{academicYear || 'this year'}</b> will be skipped automatically.
-          The course's default teacher is assigned unless you change it later.
+          {t.rich('enrollments.bulkModal.skipNote', { year: academicYear || t('enrollments.bulkModal.thisYear'), b: (chunks) => <b className="font-medium">{chunks}</b> })}
         </p>
       </div>
     </Modal>
@@ -515,6 +519,7 @@ function PickerColumn({
   empty: string;
   children: React.ReactNode;
 }) {
+  const t = useTranslations('admin');
   const accentBadge = accent === 'emerald'
     ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300'
     : 'bg-brand-100 text-brand-800 dark:bg-brand-500/15 dark:text-brand-300';
@@ -539,7 +544,7 @@ function PickerColumn({
         <div className="flex items-center gap-1 shrink-0">
           {selected > 0 && (
             <button onClick={onClear} className="text-[11px] text-ink-500 hover:text-rose-600 dark:hover:text-rose-400 px-1.5 py-0.5 rounded">
-              Clear
+              {t('enrollments.bulkModal.clear')}
             </button>
           )}
           <button
@@ -547,7 +552,7 @@ function PickerColumn({
             className="text-[11px] text-brand-700 dark:text-brand-300 hover:underline px-1.5 py-0.5 rounded"
             disabled={visibleCount === 0}
           >
-            Select all{query ? ' visible' : ''}
+            {query ? t('enrollments.bulkModal.selectAllVisible') : t('enrollments.bulkModal.selectAll')}
           </button>
         </div>
       </div>
@@ -559,7 +564,7 @@ function PickerColumn({
           <input
             value={query}
             onChange={(e) => onQuery(e.target.value)}
-            placeholder="Search…"
+            placeholder={t('enrollments.bulkModal.searchPlaceholder')}
             className="bg-transparent outline-none text-sm flex-1 placeholder:text-ink-400"
           />
           {query && (

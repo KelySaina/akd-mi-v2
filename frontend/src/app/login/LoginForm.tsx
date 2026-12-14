@@ -2,10 +2,12 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Mail, Lock, ArrowRight, Loader2 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { signIn, getToken, isSafeReturnTo, homeForRole, getStoredUser } from '@/lib/auth';
 import { templateBrand } from '@/lib/templateBrand';
+import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 
 export type LoginStats = {
   students: number;
@@ -27,6 +29,7 @@ function LoginInner({ name, template, stats }: { name: string; template: string;
   const params = useSearchParams();
   const rawReturn = params.get('returnTo');
   const returnTo = isSafeReturnTo(rawReturn) ? rawReturn : null;
+  const t = useTranslations('auth');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -53,7 +56,7 @@ function LoginInner({ name, template, stats }: { name: string; template: string;
       signIn(res.accessToken, res.user, remember);
       router.replace(returnTo ?? homeForRole(res.user?.role));
     } catch (err: any) {
-      setError(err?.message ?? 'Login failed');
+      setError(err?.message ?? t('login.loginFailed'));
     } finally {
       setLoading(false);
     }
@@ -63,19 +66,22 @@ function LoginInner({ name, template, stats }: { name: string; template: string;
     <main className="min-h-screen grid lg:grid-cols-2">
       {/* left: form */}
       <div className="flex flex-col justify-center px-5 sm:px-10 md:px-12 lg:px-20 py-8 sm:py-12 bg-white dark:bg-ink-900">
-        <Link href="/" className="inline-flex items-center gap-2 font-semibold mb-8 sm:mb-12">
-          <div className="size-9 rounded-xl bg-grad-brand grid place-items-center text-white shadow-lg shadow-brand-500/30">
-            <BrandIcon className="size-5" />
-          </div>
-          <span className="truncate">{name}</span>
-        </Link>
+        <div className="flex items-center justify-between gap-2 mb-8 sm:mb-12">
+          <Link href="/" className="inline-flex items-center gap-2 font-semibold">
+            <div className="size-9 rounded-xl bg-grad-brand grid place-items-center text-white shadow-lg shadow-brand-500/30">
+              <BrandIcon className="size-5" />
+            </div>
+            <span className="truncate">{name}</span>
+          </Link>
+          <LocaleSwitcher />
+        </div>
 
         <div className="max-w-sm w-full mx-auto lg:mx-0">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Welcome back</h1>
-          <p className="mt-2 text-sm sm:text-base text-ink-500">Sign in to continue to your dashboard.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('login.welcomeBack')}</h1>
+          <p className="mt-2 text-sm sm:text-base text-ink-500">{t('login.subtitle')}</p>
 
           <form onSubmit={onSubmit} className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
-            <Field label="Email" icon={<Mail className="size-4" />}>
+            <Field label={t('login.emailLabel')} icon={<Mail className="size-4" />}>
               <input
                 type="email"
                 required
@@ -87,7 +93,7 @@ function LoginInner({ name, template, stats }: { name: string; template: string;
               />
             </Field>
 
-            <Field label="Password" icon={<Lock className="size-4" />}>
+            <Field label={t('login.passwordLabel')} icon={<Lock className="size-4" />}>
               <input
                 type="password"
                 required
@@ -107,10 +113,10 @@ function LoginInner({ name, template, stats }: { name: string; template: string;
                   onChange={(e) => setRemember(e.target.checked)}
                   className="size-4 rounded border-ink-300 text-brand-600 focus:ring-brand-500"
                 />
-                <span className="text-ink-700 dark:text-ink-300">Remember me</span>
+                <span className="text-ink-700 dark:text-ink-300">{t('login.rememberMe')}</span>
               </label>
               <Link href="/forgot-password" className="text-brand-700 font-medium hover:underline">
-                Forgot password?
+                {t('login.forgotPassword')}
               </Link>
             </div>
 
@@ -127,11 +133,11 @@ function LoginInner({ name, template, stats }: { name: string; template: string;
             >
               {loading ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" /> Signing in…
+                  <Loader2 className="size-4 animate-spin" /> {t('login.signingIn')}
                 </>
               ) : (
                 <>
-                  Sign in <ArrowRight className="size-4" />
+                  {t('login.signIn')} <ArrowRight className="size-4" />
                 </>
               )}
             </button>
@@ -146,21 +152,21 @@ function LoginInner({ name, template, stats }: { name: string; template: string;
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs">
               <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Instance ready
+              {t('login.instanceReady')}
             </div>
             <h2 className="mt-6 text-3xl xl:text-4xl font-bold tracking-tight leading-tight max-w-md">
-              {brand.tagline}
+              {t(`brands.${brand.id}.tagline`)}
             </h2>
             <p className="mt-4 text-white/70 max-w-md">
-              {brand.subTagline}
+              {t(`brands.${brand.id}.subTagline`)}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {[
-              [brand.learnersLabel, stats?.students],
-              ['Active courses',    stats?.courses],
-              ['Teachers',          stats?.teachers],
-              ['Documents',         stats?.documents],
+              [t(`brands.${brand.id}.learnersLabel`), stats?.students],
+              [t('login.activeCourses'), stats?.courses],
+              [t('login.teachers'),      stats?.teachers],
+              [t('login.documents'),     stats?.documents],
             ].map(([k, v]) => (
               <div key={k as string} className="glass rounded-xl p-4">
                 <div className="text-xl xl:text-2xl font-bold">{formatCount(v as number | undefined)}</div>

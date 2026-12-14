@@ -2,13 +2,16 @@
 import { Search, Bell, Plus, ClipboardList, KeyRound, CheckCircle2, XCircle, UserPlus, MessageSquare } from 'lucide-react';
 import { ReactNode, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { ThemeToggle } from '@/lib/theme';
 import { useAuth } from '@/lib/auth';
 import { useEnabledModules } from '@/lib/modules';
 import { api } from '@/lib/api';
 import { useNotifications, type NotificationItem } from '@/lib/useNotifications';
+import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 
 export function Topbar({ title, action }: { title: string; action?: ReactNode }) {
+  const t = useTranslations('shared');
   return (
     <header className="sticky top-0 z-30 bg-white/80 dark:bg-ink-900/70 backdrop-blur border-b border-ink-200 dark:border-ink-800">
       <div className="px-6 py-3.5 flex items-center gap-4">
@@ -17,12 +20,13 @@ export function Topbar({ title, action }: { title: string; action?: ReactNode })
           <Search className="size-4" />
           <input
             type="search"
-            placeholder="Search…"
+            placeholder={t('topbar.searchPlaceholder')}
             className="bg-transparent outline-none flex-1 placeholder:text-ink-400 dark:placeholder:text-ink-500 text-ink-700 dark:text-ink-200"
           />
           <span className="text-[10px] text-ink-400 border border-ink-200 dark:border-ink-700 rounded px-1.5 py-0.5">⌘ K</span>
         </div>
         <div className="ml-auto flex items-center gap-2">
+          <LocaleSwitcher />
           <ThemeToggle />
           <MessagesBell />
           <NotificationBell />
@@ -47,6 +51,7 @@ export function PrimaryButton({ children, onClick, type = 'button' }: { children
 }
 
 function NotificationBell() {
+  const t = useTranslations('shared');
   const { user } = useAuth();
   const { total, items, refresh } = useNotifications(30000);
   const [open, setOpen] = useState(false);
@@ -73,7 +78,7 @@ function NotificationBell() {
       <button
         onClick={() => { setOpen((o) => !o); if (!open) refresh(); }}
         className="p-2 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-300 relative"
-        aria-label="Notifications"
+        aria-label={t('topbar.notifications')}
       >
         <Bell className="size-5" />
         {total > 0 && (
@@ -85,13 +90,13 @@ function NotificationBell() {
       {open && (
         <div className="absolute right-0 mt-2 w-[22rem] rounded-xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 shadow-xl shadow-black/10 overflow-hidden z-40">
           <div className="px-4 py-3 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
-            <div className="text-sm font-semibold">Notifications</div>
-            <button onClick={refresh} className="text-xs text-brand-600 hover:underline">Refresh</button>
+            <div className="text-sm font-semibold">{t('topbar.notifications')}</div>
+            <button onClick={refresh} className="text-xs text-brand-600 hover:underline">{t('topbar.refresh')}</button>
           </div>
           <div className="max-h-[24rem] overflow-y-auto">
             {items.length === 0 ? (
               <div className="px-4 py-8 text-center text-sm text-ink-500 dark:text-ink-400">
-                You're all caught up.
+                {t('topbar.allCaughtUp')}
               </div>
             ) : items.map((it) => <NotificationRow key={it.kind + it.id} it={it} onSelect={() => setOpen(false)} />)}
           </div>
@@ -138,6 +143,7 @@ function messagesPathFor(role: string | undefined): string {
 }
 
 function MessagesBell() {
+  const t = useTranslations('shared');
   const { user } = useAuth();
   const { isEnabled, ready } = useEnabledModules();
   const [unread, setUnread] = useState(0);
@@ -164,8 +170,8 @@ function MessagesBell() {
     <Link
       href={messagesPathFor(user.role)}
       className="p-2 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-600 dark:text-ink-300 relative"
-      aria-label="Messages"
-      title="Messages"
+      aria-label={t('topbar.messages')}
+      title={t('topbar.messages')}
     >
       <MessageSquare className="size-5" />
       {unread > 0 && (

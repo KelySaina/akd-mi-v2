@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { PageHeader, StatusBadge, Button } from '@/components/AdminShell';
 import { JobRunner, type JobSnapshot } from '@/components/JobRunner';
 import { useConfirm, useNotify } from '@/components/Dialogs';
@@ -33,6 +34,7 @@ type Instance = {
 
 export default function InstanceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
     const router = useRouter();
+    const t = useTranslations('portal.instanceDetail');
     const confirm = useConfirm();
     const notify = useNotify();
     const [slug, setSlug] = useState<string>('');
@@ -94,14 +96,14 @@ export default function InstanceDetailPage({ params }: { params: Promise<{ slug:
                 // Another job is already running — attach to it instead of erroring out.
                 setJob({ id: j.jobId, kind: label });
                 setJobRunning(true);
-                showToast({ kind: 'err', msg: `Already running — attached to existing job.` });
+                showToast({ kind: 'err', msg: t('toast.alreadyRunning') });
                 return;
             }
             if (!r.ok || !j.jobId) throw new Error(j.error ?? r.statusText);
             setJob({ id: j.jobId, kind: j.kind ?? label });
             setJobRunning(true);
         } catch (e: any) {
-            showToast({ kind: 'err', msg: `${label} failed to start: ${e.message}` });
+            showToast({ kind: 'err', msg: t('toast.failedToStart', { label, message: e.message }) });
         }
     }
 
@@ -110,23 +112,23 @@ export default function InstanceDetailPage({ params }: { params: Promise<{ slug:
         setJobRunning(false);
         const label = snap.kind;
         if (snap.status === 'succeeded') {
-            showToast({ kind: 'ok', msg: `${label} succeeded` });
+            showToast({ kind: 'ok', msg: t('toast.succeeded', { label }) });
             if (label === 'destroy') {
                 router.push('/admin/instances');
                 return;
             }
             await refresh();
         } else if (snap.status === 'failed') {
-            showToast({ kind: 'err', msg: `${label} failed${snap.exitCode != null ? ` (exit ${snap.exitCode})` : ''}` });
+            showToast({ kind: 'err', msg: snap.exitCode != null ? t('toast.failedWithExit', { label, code: snap.exitCode }) : t('toast.failed', { label }) });
             await refresh();
         } else if (snap.status === 'canceled') {
-            showToast({ kind: 'err', msg: `${label} canceled` });
+            showToast({ kind: 'err', msg: t('toast.canceled', { label }) });
             await refresh();
         }
-    }, [refresh, router]);
+    }, [refresh, router, t]);
 
     if (!slug) return null;
-    if (!instance && !error) return <div className="p-8 muted text-sm">Loading…</div>;
+    if (!instance && !error) return <div className="p-8 muted text-sm">{t('loading')}</div>;
 
     return (
         <>
@@ -159,61 +161,61 @@ export default function InstanceDetailPage({ params }: { params: Promise<{ slug:
                                         <div className="flex items-center gap-2 flex-wrap">
                                             <h2 className="text-lg font-semibold">{instance.name}</h2>
                                             <StatusBadge status={instance.status} />
-                                            {instance.isPublished && <span className="text-[10px] uppercase tracking-wider muted">public</span>}
+                                            {instance.isPublished && <span className="text-[10px] uppercase tracking-wider muted">{t('publicBadge')}</span>}
                                         </div>
                                         <div className="text-xs muted truncate">{instance.category}{instance.city || instance.country ? ` · ${[instance.city, instance.country].filter(Boolean).join(', ')}` : ''}</div>
                                     </div>
                                 </div>
-                                <Button variant="outline" onClick={() => setEditing(true)}><Pencil className="size-4" /> Edit</Button>
+                                <Button variant="outline" onClick={() => setEditing(true)}><Pencil className="size-4" /> {t('edit')}</Button>
                             </div>
                             {instance.description && <p className="text-sm muted mt-4 whitespace-pre-wrap">{instance.description}</p>}
 
                             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                                <UrlField label="Public URL" url={instance.publicUrl} />
-                                <UrlField label="API URL" url={instance.apiUrl} />
-                                <Meta label="Created"  value={new Date(instance.createdAt).toLocaleString()} />
-                                <Meta label="Updated"  value={new Date(instance.updatedAt).toLocaleString()} />
-                                <Meta label="Last health" value={instance.lastHealthAt ? new Date(instance.lastHealthAt).toLocaleString() : '—'} />
-                                <Meta label="Status"   value={instance.status} />
+                                <UrlField label={t('fields.publicUrl')} url={instance.publicUrl} />
+                                <UrlField label={t('fields.apiUrl')} url={instance.apiUrl} />
+                                <Meta label={t('fields.created')}  value={new Date(instance.createdAt).toLocaleString()} />
+                                <Meta label={t('fields.updated')}  value={new Date(instance.updatedAt).toLocaleString()} />
+                                <Meta label={t('fields.lastHealth')} value={instance.lastHealthAt ? new Date(instance.lastHealthAt).toLocaleString() : '—'} />
+                                <Meta label={t('fields.status')}   value={instance.status} />
                             </div>
                         </div>
 
                         <div className="card p-5">
                             <div className="flex items-center gap-2 mb-3">
                                 <FileTerminal className="size-4" />
-                                <h3 className="font-semibold">Operations</h3>
-                                {jobRunning && <span className="text-[11px] muted">a job is running — buttons disabled</span>}
+                                <h3 className="font-semibold">{t('operations')}</h3>
+                                {jobRunning && <span className="text-[11px] muted">{t('jobRunningNotice')}</span>}
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {instance.status === 'RUNNING' ? (
                                     <Button variant="outline" onClick={() => startJob('down', `/api/admin/instances/${slug}/down`)} disabled={jobRunning}>
-                                        <Square className="size-4" /> Stop
+                                        <Square className="size-4" /> {t('ops.stop')}
                                     </Button>
                                 ) : (
                                     <Button onClick={() => startJob('up', `/api/admin/instances/${slug}/up`)} disabled={jobRunning}>
-                                        <Play className="size-4" /> Start
+                                        <Play className="size-4" /> {t('ops.start')}
                                     </Button>
                                 )}
                                 <Button variant="outline" onClick={() => startJob('restart', `/api/admin/instances/${slug}/restart`)} disabled={jobRunning}>
-                                    <RefreshCw className="size-4" /> Restart
+                                    <RefreshCw className="size-4" /> {t('ops.restart')}
                                 </Button>
                                 <Button variant="outline" onClick={() => startJob('migrate', `/api/admin/instances/${slug}/migrate`)} disabled={jobRunning}>
-                                    <Database className="size-4" /> Migrate
+                                    <Database className="size-4" /> {t('ops.migrate')}
                                 </Button>
                                 <Button variant="outline" onClick={() => startJob('seed', `/api/admin/instances/${slug}/seed`)} disabled={jobRunning}>
-                                    <Sprout className="size-4" /> Seed
+                                    <Sprout className="size-4" /> {t('ops.seed')}
                                 </Button>
                                 <Button variant="outline" onClick={() => startJob('backup', `/api/admin/instances/${slug}/backup`)} disabled={jobRunning}>
-                                    <HardDriveDownload className="size-4" /> Backup
+                                    <HardDriveDownload className="size-4" /> {t('ops.backup')}
                                 </Button>
                                 <div className="flex-1" />
                                 <Button
                                     variant="danger"
                                     onClick={async () => {
                                         const ok = await confirm({
-                                            title: `Destroy ${slug}?`,
-                                            message: 'This wipes containers, volumes and the on-disk directory. The operation cannot be undone.',
-                                            confirmText: 'Destroy',
+                                            title: t('destroyConfirm.title', { slug }),
+                                            message: t('destroyConfirm.message'),
+                                            confirmText: t('destroyConfirm.confirmText'),
                                             variant: 'danger',
                                             typeToConfirm: slug,
                                         });
@@ -221,7 +223,7 @@ export default function InstanceDetailPage({ params }: { params: Promise<{ slug:
                                     }}
                                     disabled={jobRunning}
                                 >
-                                    <Trash2 className="size-4" /> Destroy
+                                    <Trash2 className="size-4" /> {t('ops.destroy')}
                                 </Button>
                             </div>
                         </div>
@@ -248,7 +250,7 @@ export default function InstanceDetailPage({ params }: { params: Promise<{ slug:
                 <EditModal
                     instance={instance}
                     onClose={() => setEditing(false)}
-                    onSaved={async () => { setEditing(false); await refresh(); showToast({ kind: 'ok', msg: 'Saved' }); }}
+                    onSaved={async () => { setEditing(false); await refresh(); showToast({ kind: 'ok', msg: t('toast.saved') }); }}
                 />
             )}
         </>
@@ -280,6 +282,7 @@ function UrlField({ label, url }: { label: string; url?: string | null }) {
 }
 
 function LogsPanel({ slug }: { slug: string }) {
+    const t = useTranslations('portal.instanceDetail');
     const [service, setService] = useState<string>('');
     const [tail, setTail] = useState(200);
     const [text, setText] = useState('');
@@ -318,10 +321,10 @@ function LogsPanel({ slug }: { slug: string }) {
         <div className="card p-0 overflow-hidden flex flex-col h-[640px]">
             <div className="px-4 py-3 border-b border-[var(--border)] flex items-center gap-2 flex-wrap">
                 <ScrollText className="size-4" />
-                <h3 className="font-semibold text-sm">Logs</h3>
+                <h3 className="font-semibold text-sm">{t('logs.title')}</h3>
                 <div className="flex-1" />
                 <input
-                    placeholder="service (api, web, db)"
+                    placeholder={t('logs.servicePlaceholder')}
                     value={service}
                     onChange={(e) => setService(e.target.value)}
                     className="px-2 py-1 rounded border border-[var(--border)] bg-transparent text-xs w-36"
@@ -333,10 +336,10 @@ function LogsPanel({ slug }: { slug: string }) {
                     <option value={1000}>1000</option>
                 </select>
                 <Button size="sm" variant="outline" onClick={() => setFollow((f) => !f)}>
-                    {follow ? <><Pause className="size-3" /> Stop</> : <><Play className="size-3" /> Follow</>}
+                    {follow ? <><Pause className="size-3" /> {t('logs.stop')}</> : <><Play className="size-3" /> {t('logs.follow')}</>}
                 </Button>
                 <Button size="sm" variant="outline" onClick={fetchLogs} disabled={loading}>
-                    <RefreshCw className="size-3" /> {loading ? '…' : 'Refresh'}
+                    <RefreshCw className="size-3" /> {loading ? '…' : t('logs.refresh')}
                 </Button>
             </div>
             <pre ref={scrollRef} className="flex-1 overflow-auto text-[11px] leading-5 p-3 bg-black/90 text-emerald-200 font-mono whitespace-pre-wrap break-all">{text}</pre>
@@ -345,6 +348,7 @@ function LogsPanel({ slug }: { slug: string }) {
 }
 
 function EditModal({ instance, onClose, onSaved }: { instance: Instance; onClose: () => void; onSaved: () => void }) {
+    const t = useTranslations('portal.instanceDetail');
     const [form, setForm] = useState({
         name: instance.name,
         category: instance.category,
@@ -390,13 +394,13 @@ function EditModal({ instance, onClose, onSaved }: { instance: Instance; onClose
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 backdrop-blur-sm p-4">
             <form onSubmit={save} className="card w-full max-w-xl p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                    <h2 className="font-semibold">Edit {instance.slug}</h2>
+                    <h2 className="font-semibold">{t('editModal.title', { slug: instance.slug })}</h2>
                     <button type="button" onClick={onClose} className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/5"><X className="size-4" /></button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <Inp label="Name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} />
+                    <Inp label={t('editModal.fields.name')} value={form.name} onChange={(v) => setForm({ ...form, name: v })} />
                     <label className="block">
-                        <span className="block text-xs muted mb-1">Category</span>
+                        <span className="block text-xs muted mb-1">{t('editModal.fields.category')}</span>
                         <select
                             value={form.category}
                             onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -411,22 +415,22 @@ function EditModal({ instance, onClose, onSaved }: { instance: Instance; onClose
                             ))}
                         </select>
                     </label>
-                    <Inp label="City" value={form.city} onChange={(v) => setForm({ ...form, city: v })} />
-                    <Inp label="Country" value={form.country} onChange={(v) => setForm({ ...form, country: v })} />
-                    <Inp label="Logo URL" value={form.logoUrl} onChange={(v) => setForm({ ...form, logoUrl: v })} colSpan={2} />
+                    <Inp label={t('editModal.fields.city')} value={form.city} onChange={(v) => setForm({ ...form, city: v })} />
+                    <Inp label={t('editModal.fields.country')} value={form.country} onChange={(v) => setForm({ ...form, country: v })} />
+                    <Inp label={t('editModal.fields.logoUrl')} value={form.logoUrl} onChange={(v) => setForm({ ...form, logoUrl: v })} colSpan={2} />
                 </div>
                 <label className="block text-sm">
-                    <span className="block text-xs muted mb-1">Description</span>
+                    <span className="block text-xs muted mb-1">{t('editModal.fields.description')}</span>
                     <textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-sm" />
                 </label>
                 <label className="flex items-center gap-2 text-sm">
                     <input type="checkbox" checked={form.isPublished} onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} />
-                    Published in public directory
+                    {t('editModal.publishedCheckbox')}
                 </label>
                 {err && <div className="text-sm text-rose-600">{err}</div>}
                 <div className="flex items-center justify-end gap-2 pt-2">
-                    <Button variant="ghost" type="button" onClick={onClose}>Cancel</Button>
-                    <Button type="submit" disabled={busy}><Save className="size-4" /> {busy ? 'Saving…' : 'Save'}</Button>
+                    <Button variant="ghost" type="button" onClick={onClose}>{t('editModal.cancel')}</Button>
+                    <Button type="submit" disabled={busy}><Save className="size-4" /> {busy ? t('editModal.saving') : t('editModal.save')}</Button>
                 </div>
             </form>
         </div>
@@ -453,6 +457,7 @@ type Creds = {
 };
 
 function CredentialsCard({ slug }: { slug: string }) {
+    const t = useTranslations('portal.instanceDetail');
     const [data, setData] = useState<Creds | null>(null);
     const [err, setErr] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
@@ -480,8 +485,8 @@ function CredentialsCard({ slug }: { slug: string }) {
                 className="w-full flex items-center gap-2"
             >
                 <KeyRound className="size-4" />
-                <h3 className="font-semibold">Credentials</h3>
-                <span className="text-xs muted ml-2">read from <code>instances/{slug}/.env</code></span>
+                <h3 className="font-semibold">{t('credentials.title')}</h3>
+                <span className="text-xs muted ml-2">{t.rich('credentials.readFrom', { slug, code: (chunks) => <code>{chunks}</code> })}</span>
                 <div className="flex-1" />
                 {open && (
                     <span
@@ -491,44 +496,44 @@ function CredentialsCard({ slug }: { slug: string }) {
                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setRevealAll((v) => !v); } }}
                         className="inline-flex items-center gap-1.5 rounded-lg font-medium transition px-2.5 py-1 text-xs border border-[var(--border)] hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer"
                     >
-                        {revealAll ? <><EyeOff className="size-3" /> Hide all</> : <><Eye className="size-3" /> Reveal all</>}
+                        {revealAll ? <><EyeOff className="size-3" /> {t('credentials.hideAll')}</> : <><Eye className="size-3" /> {t('credentials.revealAll')}</>}
                     </span>
                 )}
-                <span className="text-xs muted">{open ? 'hide' : 'show'}</span>
+                <span className="text-xs muted">{open ? t('credentials.hide') : t('credentials.show')}</span>
             </button>
 
             {open && (
                 <div className="mt-4 space-y-5">
-                    {loading && <div className="text-sm muted">Loading…</div>}
+                    {loading && <div className="text-sm muted">{t('loading')}</div>}
                     {err && <div className="text-sm text-rose-600">{err}</div>}
                     {data && (
                         <>
-                            <SecretGroup title="Admin login">
-                                <SecretRow label="Email" value={data.admin.email} secret={false} forceReveal={revealAll} />
-                                <SecretRow label="Password" value={data.admin.password} forceReveal={revealAll} />
+                            <SecretGroup title={t('credentials.groups.adminLogin')}>
+                                <SecretRow label={t('credentials.fields.email')} value={data.admin.email} secret={false} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.password')} value={data.admin.password} forceReveal={revealAll} />
                             </SecretGroup>
-                            <SecretGroup title="Database">
-                                <SecretRow label="Name" value={data.database.name} secret={false} forceReveal={revealAll} />
-                                <SecretRow label="User" value={data.database.user} secret={false} forceReveal={revealAll} />
-                                <SecretRow label="Password" value={data.database.password} forceReveal={revealAll} />
-                                <SecretRow label="URL" value={data.database.url} forceReveal={revealAll} />
+                            <SecretGroup title={t('credentials.groups.database')}>
+                                <SecretRow label={t('credentials.fields.name')} value={data.database.name} secret={false} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.user')} value={data.database.user} secret={false} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.password')} value={data.database.password} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.url')} value={data.database.url} forceReveal={revealAll} />
                             </SecretGroup>
-                            <SecretGroup title="MinIO / S3">
-                                <SecretRow label="Root user" value={data.minio.rootUser} secret={false} forceReveal={revealAll} />
-                                <SecretRow label="Root password" value={data.minio.rootPassword} forceReveal={revealAll} />
-                                <SecretRow label="Bucket" value={data.minio.bucket} secret={false} forceReveal={revealAll} />
-                                <SecretRow label="Public endpoint" value={data.urls.s3Public} secret={false} forceReveal={revealAll} />
+                            <SecretGroup title={t('credentials.groups.minioS3')}>
+                                <SecretRow label={t('credentials.fields.rootUser')} value={data.minio.rootUser} secret={false} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.rootPassword')} value={data.minio.rootPassword} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.bucket')} value={data.minio.bucket} secret={false} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.publicEndpoint')} value={data.urls.s3Public} secret={false} forceReveal={revealAll} />
                             </SecretGroup>
-                            <SecretGroup title="Redis">
-                                <SecretRow label="Password" value={data.redis.password} forceReveal={revealAll} />
-                                <SecretRow label="URL" value={data.redis.url} forceReveal={revealAll} />
+                            <SecretGroup title={t('credentials.groups.redis')}>
+                                <SecretRow label={t('credentials.fields.password')} value={data.redis.password} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.url')} value={data.redis.url} forceReveal={revealAll} />
                             </SecretGroup>
-                            <SecretGroup title="Secrets">
-                                <SecretRow label="JWT" value={data.secrets.jwt} forceReveal={revealAll} />
-                                <SecretRow label="JWT refresh" value={data.secrets.jwtRefresh} forceReveal={revealAll} />
-                                <SecretRow label="Session" value={data.secrets.session} forceReveal={revealAll} />
+                            <SecretGroup title={t('credentials.groups.secrets')}>
+                                <SecretRow label={t('credentials.fields.jwt')} value={data.secrets.jwt} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.jwtRefresh')} value={data.secrets.jwtRefresh} forceReveal={revealAll} />
+                                <SecretRow label={t('credentials.fields.session')} value={data.secrets.session} forceReveal={revealAll} />
                             </SecretGroup>
-                            <SecretGroup title="Ports">
+                            <SecretGroup title={t('credentials.groups.ports')}>
                                 {Object.entries(data.ports).map(([k, v]) => (
                                     <SecretRow key={k} label={k} value={v} secret={false} forceReveal={revealAll} />
                                 ))}
@@ -551,6 +556,7 @@ function SecretGroup({ title, children }: { title: string; children: React.React
 }
 
 function SecretRow({ label, value, secret = true, forceReveal = false }: { label: string; value: string | null; secret?: boolean; forceReveal?: boolean }) {
+    const t = useTranslations('portal.instanceDetail');
     const [shown, setShown] = useState(false);
     const [copied, setCopied] = useState(false);
     const reveal = !secret || shown || forceReveal;
@@ -576,7 +582,7 @@ function SecretRow({ label, value, secret = true, forceReveal = false }: { label
                         type="button"
                         onClick={() => setShown((s) => !s)}
                         className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/5 muted"
-                        aria-label={shown ? 'Hide' : 'Reveal'}
+                        aria-label={shown ? t('credentials.ariaHide') : t('credentials.ariaReveal')}
                     >
                         {shown ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
                     </button>
@@ -586,7 +592,7 @@ function SecretRow({ label, value, secret = true, forceReveal = false }: { label
                     onClick={copy}
                     disabled={!value}
                     className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/5 muted disabled:opacity-30"
-                    aria-label="Copy"
+                    aria-label={t('credentials.ariaCopy')}
                 >
                     {copied ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
                 </button>

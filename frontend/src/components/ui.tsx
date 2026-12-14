@@ -1,5 +1,6 @@
 'use client';
 import { ReactNode, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 import { X, AlertTriangle, Info, Sparkles } from 'lucide-react';
 
 type ModalIntent = 'default' | 'primary' | 'danger' | 'info';
@@ -22,6 +23,7 @@ export function Modal({
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
   dismissOnBackdrop?: boolean;
 }) {
+  const t = useTranslations('shared');
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
@@ -88,7 +90,7 @@ export function Modal({
           <button
             onClick={onClose}
             className="p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500 shrink-0"
-            aria-label="Close"
+            aria-label={t('ui.close')}
           >
             <X className="size-4" />
           </button>
@@ -110,6 +112,7 @@ export function Modal({
 export function FormSection({
   title, description, children, required,
 }: { title: string; description?: ReactNode; children: ReactNode; required?: boolean }) {
+  const t = useTranslations('shared');
   return (
     <section className="space-y-3">
       <header>
@@ -117,7 +120,7 @@ export function FormSection({
           {title}
           {required && (
             <span className="text-[10px] font-medium uppercase tracking-wider text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-1.5 py-0.5 rounded">
-              Required
+              {t('ui.required')}
             </span>
           )}
         </h4>

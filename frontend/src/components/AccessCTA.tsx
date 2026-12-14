@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { ArrowRight, LogIn, LayoutDashboard, LogOut, Sparkles } from 'lucide-react';
 import { type AuthUser, getStoredUser, getToken, homeForRole, signOut } from '@/lib/auth';
 
@@ -16,6 +17,7 @@ type Variant = 'hero' | 'nav';
  * markup match before localStorage is read.
  */
 export default function AccessCTA({ variant = 'hero' }: { variant?: Variant }) {
+    const t = useTranslations('shared');
     const [user, setUser]     = useState<AuthUser | null>(null);
     const [ready, setReady]   = useState(false);
 
@@ -46,14 +48,14 @@ export default function AccessCTA({ variant = 'hero' }: { variant?: Variant }) {
                         className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg bg-white text-ink-900 font-medium text-xs sm:text-sm hover:bg-white/90 transition shadow-lg"
                     >
                         <LayoutDashboard className="size-4" />
-                        <span className="hidden xs:inline sm:inline">My space</span>
+                        <span className="hidden xs:inline sm:inline">{t('accessCta.mySpace')}</span>
                     </Link>
                     <button
                         type="button"
                         onClick={signOut}
                         className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-lg text-sm text-white/70 hover:text-white hover:bg-white/10 transition"
-                        title="Sign out"
-                        aria-label="Sign out"
+                        title={t('accessCta.signOut')}
+                        aria-label={t('accessCta.signOut')}
                     >
                         <LogOut className="size-4" />
                     </button>
@@ -67,14 +69,14 @@ export default function AccessCTA({ variant = 'hero' }: { variant?: Variant }) {
                     className="hidden sm:inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg glass text-white text-xs sm:text-sm font-medium hover:bg-white/15 transition"
                 >
                     <Sparkles className="size-4 text-cyan-300" />
-                    Apply now
+                    {t('accessCta.applyNow')}
                 </Link>
                 <Link
                     href="/login"
                     className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 rounded-lg bg-white text-ink-900 font-medium text-xs sm:text-sm hover:bg-white/90 transition shadow-lg"
                 >
                     <LogIn className="size-4" />
-                    Sign in
+                    {t('accessCta.signIn')}
                 </Link>
             </div>
         );
@@ -91,7 +93,7 @@ export default function AccessCTA({ variant = 'hero' }: { variant?: Variant }) {
                 className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-xl bg-grad-brand font-semibold shadow-xl shadow-brand-500/30 hover:scale-[1.02] active:scale-[0.99] transition text-xs sm:text-base"
             >
                 <LayoutDashboard className="size-4" />
-                <span className="hidden sm:inline">Go to your space</span><span className="sm:hidden">My space</span>
+                <span className="hidden sm:inline">{t('accessCta.goToYourSpace')}</span><span className="sm:hidden">{t('accessCta.mySpace')}</span>
                 <ArrowRight className="size-4" />
             </Link>
         );
@@ -103,7 +105,7 @@ export default function AccessCTA({ variant = 'hero' }: { variant?: Variant }) {
                 className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-xl bg-grad-brand font-semibold shadow-xl shadow-brand-500/30 hover:scale-[1.02] active:scale-[0.99] transition text-xs sm:text-base"
             >
                 <Sparkles className="size-4" />
-                <span className="hidden sm:inline">Begin your journey</span><span className="sm:hidden">Apply now</span>
+                <span className="hidden sm:inline">{t('accessCta.beginYourJourney')}</span><span className="sm:hidden">{t('accessCta.applyNow')}</span>
                 <ArrowRight className="size-4" />
             </Link>
             <Link
@@ -111,7 +113,7 @@ export default function AccessCTA({ variant = 'hero' }: { variant?: Variant }) {
                 className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-xl glass font-medium hover:bg-white/15 transition text-xs sm:text-base"
             >
                 <LogIn className="size-4" />
-                Sign in
+                {t('accessCta.signIn')}
             </Link>
         </>
     );

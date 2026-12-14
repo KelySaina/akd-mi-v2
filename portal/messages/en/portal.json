@@ -1,0 +1,420 @@
+{
+  "publicDirectory": {
+    "nav": {
+      "search": "Search",
+      "platform": "Platform",
+      "howItWorks": "How it works",
+      "forInstitutions": "For institutions"
+    },
+    "footer": {
+      "tagline": "A modern, multi-tenant platform empowering schools, universities, and training centres.",
+      "exploreTitle": "Explore",
+      "exploreSearch": "Search",
+      "explorePlatform": "Platform features",
+      "exploreHow": "How it works",
+      "forInstitutionsTitle": "For institutions",
+      "requestDemo": "Request a demo",
+      "copyright": "© {year} AKD-MI Platform. All rights reserved.",
+      "builtFor": "Built for modern education."
+    },
+    "features": {
+      "badge": "Platform",
+      "title": "Everything an institution needs, in one place",
+      "subtitle": "AKD-MI brings academic, administrative and operational workflows together so your team can focus on what actually matters — teaching and learning.",
+      "modular": {
+        "title": "Modular by design",
+        "body": "Enable only what you need — courses, students, grades, schedules, finance — and grow as your institution does."
+      },
+      "secure": {
+        "title": "Secure & isolated",
+        "body": "Each institution runs in its own isolated environment with dedicated database, storage and credentials."
+      },
+      "cloud": {
+        "title": "Cloud or on-premise",
+        "body": "Deploy on our cloud or self-host on your own infrastructure with the same one-command provisioning."
+      },
+      "insights": {
+        "title": "Actionable insights",
+        "body": "Real-time dashboards on enrolment, performance and operational health, built in from day one."
+      },
+      "multiRole": {
+        "title": "Multi-role access",
+        "body": "Tailored experiences for admins, teachers, students, parents and partner organisations."
+      },
+      "integrate": {
+        "title": "Built to integrate",
+        "body": "Open APIs, webhooks and standards-based auth make AKD-MI play nicely with the tools you already use."
+      }
+    },
+    "howItWorks": {
+      "badge": "How it works",
+      "title": "From conversation to launch in days, not months",
+      "step1": {
+        "title": "Tell us about your institution",
+        "body": "A short conversation about your size, modules and timeline. No commitment."
+      },
+      "step2": {
+        "title": "We provision your space",
+        "body": "Your dedicated instance is created and configured in minutes — branded, isolated, ready to go."
+      },
+      "step3": {
+        "title": "Onboard your team",
+        "body": "Import your data, invite staff and students. Our team is by your side throughout."
+      },
+      "step4": {
+        "title": "Go live",
+        "body": "Your institution joins the directory. Iterate, scale and stay supported as you grow."
+      }
+    },
+    "useCases": {
+      "badge": "Built for every kind of institution",
+      "title": "One platform, many institutions",
+      "schools": {
+        "title": "Schools & K-12",
+        "points": ["Enrolment & attendance", "Grades & transcripts", "Parent portal"]
+      },
+      "universities": {
+        "title": "Universities",
+        "points": ["Course catalog", "Faculty workflows", "Research projects"]
+      },
+      "trainingCentres": {
+        "title": "Training centres",
+        "points": ["Cohort management", "Skills tracking", "Certifications"]
+      }
+    },
+    "cta": {
+      "title": "Ready to join the AKD-MI directory?",
+      "body": "Tell us about your institution and we'll set up a personalised demo. Most institutions are up and running within a week.",
+      "getInTouch": "Get in touch",
+      "seeIncluded": "See what's included",
+      "footnote": "No credit card required · Free to discuss · Cloud or on-premise"
+    }
+  },
+  "adminLogin": {
+    "loading": "Loading…",
+    "brand": "AKD-MI Portal",
+    "tagline": "Platform administration",
+    "tokenLabel": "Admin token",
+    "tokenPlaceholder": "paste PORTAL_ADMIN_TOKEN",
+    "invalidToken": "Invalid token",
+    "signingIn": "Signing in…",
+    "signIn": "Sign in",
+    "tokenHint": "The token is the value of <code>PORTAL_ADMIN_TOKEN</code> in the portal's <code>.env</code>."
+  },
+  "adminShell": {
+    "tagline": "Portal admin",
+    "nav": {
+      "dashboard": "Dashboard",
+      "instances": "Instances",
+      "newInstance": "New instance",
+      "jobs": "Jobs",
+      "publicDirectory": "Public directory"
+    },
+    "signOut": "Sign out"
+  },
+  "adminDashboard": {
+    "title": "Dashboard",
+    "subtitle": "Overview of all institution instances",
+    "newInstance": "New instance",
+    "stats": {
+      "total": "Total instances",
+      "running": "Running",
+      "stopped": "Stopped",
+      "published": "Published"
+    },
+    "recentActivity": {
+      "title": "Recent activity",
+      "subtitle": "Latest updated instances",
+      "viewAll": "View all →"
+    },
+    "empty": {
+      "message": "No instances yet.",
+      "createLink": "Create one →"
+    },
+    "publicBadge": "public",
+    "openLink": "Open",
+    "updatedAt": "updated {date}"
+  },
+  "instances": {
+    "title": "Instances",
+    "subtitleBase": "{count} total",
+    "subtitleJobs": " · {count, plural, one {# job running} other {# jobs running}}",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "importExisting": "Import existing",
+    "importing": "Importing…",
+    "importTooltip": "Scan instances/ on disk and register any missing rows in the portal DB",
+    "newButton": "New",
+    "searchPlaceholder": "Search by slug, name, city, country…",
+    "statusFilter": {
+      "all": "All statuses",
+      "running": "Running",
+      "stopped": "Stopped",
+      "provisioning": "Provisioning",
+      "error": "Error",
+      "archived": "Archived"
+    },
+    "loading": "Loading…",
+    "empty": {
+      "message": "No instances yet.",
+      "createLink": "Create one →",
+      "noMatch": "No instances match the current filter."
+    },
+    "table": {
+      "instance": "Instance",
+      "location": "Location",
+      "status": "Status",
+      "published": "Published",
+      "actions": "Actions"
+    },
+    "publishBadge": {
+      "public": "public",
+      "private": "private"
+    },
+    "openPublicUrl": "Open public URL",
+    "rowActions": {
+      "stop": "Stop",
+      "start": "Start"
+    },
+    "destroyConfirm": {
+      "title": "Destroy {slug}?",
+      "message": "Removes containers, volumes and on-disk directory. This cannot be undone.",
+      "confirmText": "Destroy"
+    },
+    "notify": {
+      "importTitle": "Import from disk",
+      "importResult": "Imported {created} new, refreshed {updated}",
+      "importErrorsSuffix": ", {errors, plural, one {# error} other {# errors}}",
+      "importFailedTitle": "Import failed",
+      "actionFailedTitle": "{verb} failed"
+    }
+  },
+  "newInstance": {
+    "noJobIdError": "server did not return a jobId",
+    "provisioningStatusError": "provisioning {status}",
+    "createdTitle": "Instance created",
+    "provisionedSuccess": "Provisioned successfully",
+    "credsIntro": "Save the initial administrator credentials below — they are only shown here. They are also stored in <code>instances/{slug}/.env</code> on the host.",
+    "fields": {
+      "adminEmail": "Admin email",
+      "adminPassword": "Admin password",
+      "slug": "Slug",
+      "slugPlaceholder": "paris-tech",
+      "slugHint": "Lowercase letters, digits, dashes. 3–32 chars.",
+      "name": "Name",
+      "namePlaceholder": "Paris Tech Institute",
+      "category": "Category",
+      "visibility": "Visibility",
+      "publishToggle": "Publish in public directory",
+      "city": "City",
+      "country": "Country",
+      "description": "Description"
+    },
+    "copied": "Copied",
+    "copyCredentials": "Copy credentials",
+    "openInstance": "Open instance",
+    "title": "New instance",
+    "back": "Back",
+    "configuration": "Configuration",
+    "fillIdentity": "Fill in identity & metadata",
+    "sectionIdentity": "Identity",
+    "sectionLocation": "Location & description",
+    "footerRuns": "Runs <code>akd-mi init → up → seed</code>",
+    "cancel": "Cancel",
+    "starting": "Starting…",
+    "createAndStart": "Create & start",
+    "tryAgain": "Try again",
+    "provisioningEllipsis": "Provisioning…",
+    "provisioningSlug": "Provisioning {slug}",
+    "whatWillHappen": "What will happen",
+    "openInJobsPage": "Open in Jobs page (keeps running if you navigate away)",
+    "steps": {
+      "init": "Creates the instance directory, allocates a port window, and generates a random admin password and JWT secrets.",
+      "up": "Builds (or reuses) Docker images and starts the database, Redis, MinIO, API and web containers.",
+      "seed": "Applies the schema and seeds the initial admin account. Credentials will be shown once on the next screen."
+    },
+    "liveProgressHint": "Live progress, logs and an option to cancel will appear here once you click <b>{action}</b>."
+  },
+  "instanceDetail": {
+    "loading": "Loading…",
+    "toast": {
+      "alreadyRunning": "Already running — attached to existing job.",
+      "failedToStart": "{label} failed to start: {message}",
+      "succeeded": "{label} succeeded",
+      "failed": "{label} failed",
+      "failedWithExit": "{label} failed (exit {code})",
+      "canceled": "{label} canceled",
+      "saved": "Saved"
+    },
+    "edit": "Edit",
+    "fields": {
+      "publicUrl": "Public URL",
+      "apiUrl": "API URL",
+      "created": "Created",
+      "updated": "Updated",
+      "lastHealth": "Last health",
+      "status": "Status"
+    },
+    "operations": "Operations",
+    "jobRunningNotice": "a job is running — buttons disabled",
+    "ops": {
+      "stop": "Stop",
+      "start": "Start",
+      "restart": "Restart",
+      "migrate": "Migrate",
+      "seed": "Seed",
+      "backup": "Backup",
+      "destroy": "Destroy"
+    },
+    "destroyConfirm": {
+      "title": "Destroy {slug}?",
+      "message": "This wipes containers, volumes and the on-disk directory. The operation cannot be undone.",
+      "confirmText": "Destroy"
+    },
+    "publicBadge": "public",
+    "logs": {
+      "title": "Logs",
+      "servicePlaceholder": "service (api, web, db)",
+      "follow": "Follow",
+      "stop": "Stop",
+      "refresh": "Refresh"
+    },
+    "editModal": {
+      "title": "Edit {slug}",
+      "fields": {
+        "name": "Name",
+        "category": "Category",
+        "city": "City",
+        "country": "Country",
+        "logoUrl": "Logo URL",
+        "description": "Description"
+      },
+      "publishedCheckbox": "Published in public directory",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…"
+    },
+    "credentials": {
+      "title": "Credentials",
+      "readFrom": "read from <code>instances/{slug}/.env</code>",
+      "hideAll": "Hide all",
+      "revealAll": "Reveal all",
+      "show": "show",
+      "hide": "hide",
+      "groups": {
+        "adminLogin": "Admin login",
+        "database": "Database",
+        "minioS3": "MinIO / S3",
+        "redis": "Redis",
+        "secrets": "Secrets",
+        "ports": "Ports"
+      },
+      "fields": {
+        "email": "Email",
+        "password": "Password",
+        "name": "Name",
+        "user": "User",
+        "url": "URL",
+        "rootUser": "Root user",
+        "rootPassword": "Root password",
+        "bucket": "Bucket",
+        "publicEndpoint": "Public endpoint",
+        "jwt": "JWT",
+        "jwtRefresh": "JWT refresh",
+        "session": "Session"
+      },
+      "ariaHide": "Hide",
+      "ariaReveal": "Reveal",
+      "ariaCopy": "Copy"
+    }
+  },
+  "jobs": {
+    "title": "Jobs",
+    "subtitleBase": "{count} total",
+    "subtitleActive": " · {count} active",
+    "filter": {
+      "all": "All jobs",
+      "active": "Active only"
+    },
+    "refresh": "Refresh",
+    "loading": "Loading…",
+    "empty": "No jobs yet. Background operations (provisioning, restart, backup…) will appear here.",
+    "table": {
+      "status": "Status",
+      "job": "Job",
+      "instance": "Instance",
+      "steps": "Steps",
+      "started": "Started",
+      "duration": "Duration",
+      "actions": "Actions"
+    },
+    "view": "View",
+    "status": {
+      "pending": "Pending",
+      "running": "Running",
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    }
+  },
+  "jobDetail": {
+    "title": "Job",
+    "back": "Back to jobs"
+  },
+  "dialogs": {
+    "confirmDefaultTitle": "Are you sure?",
+    "cancelText": "Cancel",
+    "confirmText": "Confirm",
+    "typeToConfirm": "Type <code>{value}</code> to confirm",
+    "alertDefaultTitle": "Notice",
+    "okText": "OK"
+  },
+  "directoryClient": {
+    "hero": {
+      "badge": "The AKD-MI institution directory",
+      "titlePrefix": "Find your next",
+      "titleHighlight": "institution",
+      "subtitle": "Browse and explore every school, training centre and university running on the AKD-MI platform."
+    },
+    "searchPlaceholder": "Search by name, city, country…",
+    "clearSearchAria": "Clear search",
+    "stats": {
+      "institutions": "institutions",
+      "countries": "countries",
+      "categories": "categories"
+    },
+    "filters": {
+      "allCategories": "All categories",
+      "allCountries": "All countries",
+      "reset": "Reset"
+    },
+    "results": {
+      "all": "{count, plural, one {# institution} other {# institutions}}",
+      "filtered": "{filtered} of {total, plural, one {# institution} other {# institutions}}"
+    },
+    "emptyState": {
+      "title": "No institutions match your filters",
+      "withFilters": "Try a broader search or reset the filters.",
+      "noFilters": "No published institutions yet. Check back soon.",
+      "resetFilters": "Reset filters"
+    },
+    "visit": "Visit"
+  },
+  "jobRunner": {
+    "status": {
+      "pending": "Pending",
+      "running": "Running",
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "startingJob": "Starting job…",
+    "step": "step {current}/{total}",
+    "exitCode": " · exit {code}",
+    "autoScroll": "auto-scroll",
+    "cancel": "Cancel",
+    "cancelTitle": "Cancel job",
+    "closeTitle": "Close",
+    "waitingForOutput": "waiting for output…"
+  }
+}

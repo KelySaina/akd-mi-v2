@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { MessageSquare, X, Search, ChevronLeft, ExternalLink } from 'lucide-react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -29,6 +30,7 @@ function messagesPathFor(role: string | undefined): string {
 }
 
 export function MessengerWidget() {
+    const t = useTranslations('shared');
     const { user, loaded } = useAuth();
     const { isEnabled, ready: modulesReady } = useEnabledModules();
     const pathname = usePathname() || '';
@@ -75,10 +77,10 @@ export function MessengerWidget() {
         if (!query.trim()) return convos;
         const q = query.trim().toLowerCase();
         return convos.filter((c) => {
-            const d = conversationDisplay(c, user?.id);
+            const d = conversationDisplay(c, user?.id, t);
             return d.title.toLowerCase().includes(q) || (d.subtitle ?? '').toLowerCase().includes(q);
         });
-    }, [convos, query, user?.id]);
+    }, [convos, query, user?.id, t]);
 
     const selected = convos.find((c) => c.id === selectedId) ?? null;
     const messagesHref = messagesPathFor(user?.role);
@@ -105,7 +107,7 @@ export function MessengerWidget() {
                 <button
                     onClick={() => setOpen(true)}
                     className="fixed bottom-5 right-5 z-40 size-14 rounded-full bg-grad-brand text-white shadow-xl shadow-brand-500/40 hover:shadow-brand-500/60 active:scale-95 transition grid place-items-center"
-                    aria-label="Open messages"
+                    aria-label={t('messengerWidget.openMessages')}
                 >
                     <MessageSquare className="size-6" />
                     {totalUnread > 0 && (
@@ -133,20 +135,20 @@ export function MessengerWidget() {
                         <>
                             <header className="px-4 py-3 border-b border-ink-200 dark:border-ink-800 flex items-center gap-2">
                                 <MessageSquare className="size-4 text-brand-500" />
-                                <div className="font-semibold flex-1">Messages</div>
+                                <div className="font-semibold flex-1">{t('messengerWidget.title')}</div>
                                 <Link
                                     href={messagesHref}
                                     onClick={() => setOpen(false)}
                                     className="p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500"
-                                    title="Open full view"
-                                    aria-label="Open full view"
+                                    title={t('messengerWidget.openFullView')}
+                                    aria-label={t('messengerWidget.openFullView')}
                                 >
                                     <ExternalLink className="size-4" />
                                 </Link>
                                 <button
                                     onClick={() => setOpen(false)}
                                     className="p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500"
-                                    aria-label="Close"
+                                    aria-label={t('messengerWidget.close')}
                                 >
                                     <X className="size-4" />
                                 </button>
@@ -157,34 +159,34 @@ export function MessengerWidget() {
                                     <input
                                         value={query}
                                         onChange={(e) => setQuery(e.target.value)}
-                                        placeholder="Search"
+                                        placeholder={t('messengerWidget.searchPlaceholder')}
                                         className="bg-transparent outline-none flex-1 placeholder:text-ink-400"
                                     />
                                 </div>
                             </div>
                             <div className="flex-1 min-h-0 overflow-y-auto">
                                 {loading && convos.length === 0 ? (
-                                    <div className="p-6 text-center text-sm text-ink-500">Loading…</div>
+                                    <div className="p-6 text-center text-sm text-ink-500">{t('messengerWidget.loading')}</div>
                                 ) : filtered.length === 0 ? (
                                     <div className="p-8 text-center text-sm text-ink-500 dark:text-ink-400">
                                         <MessageSquare className="size-7 mx-auto mb-2 opacity-30" />
-                                        {query ? 'No matches.' : 'No conversations yet.'}
+                                        {query ? t('messengerWidget.noMatches') : t('messengerWidget.noConversationsYet')}
                                         {!query && (
                                             <div className="mt-3">
                                                 <Link
                                                     href={messagesHref}
                                                     onClick={() => setOpen(false)}
                                                     className="text-brand-600 hover:underline text-xs"
-                                                >Start a conversation →</Link>
+                                                >{t('messengerWidget.startConversation')}</Link>
                                             </div>
                                         )}
                                     </div>
                                 ) : filtered.map((c) => {
-                                    const d = conversationDisplay(c, user.id);
+                                    const d = conversationDisplay(c, user.id, t);
                                     const preview = c.lastMessage
                                         ? (c.lastMessage.body
-                                            || (parseAttachments(c.lastMessage.attachments).length ? '📎 Attachment' : '—'))
-                                        : 'No messages yet';
+                                            || (parseAttachments(c.lastMessage.attachments).length ? `📎 ${t('messagesView.attachment')}` : '—'))
+                                        : t('messengerWidget.noMessagesYetPreview');
                                     return (
                                         <button
                                             key={c.id}

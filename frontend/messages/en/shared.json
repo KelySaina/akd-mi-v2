@@ -1,0 +1,195 @@
+{
+  "accessCta": {
+    "mySpace": "My space",
+    "signOut": "Sign out",
+    "applyNow": "Apply now",
+    "signIn": "Sign in",
+    "goToYourSpace": "Go to your space",
+    "beginYourJourney": "Begin your journey"
+  },
+  "courseMediaManager": {
+    "detachDialog": {
+      "title": "Detach file",
+      "message": "Detach \"{name}\" from this course?\n(The file stays in the media library.)",
+      "confirmLabel": "Detach"
+    },
+    "uploading": "Uploading…",
+    "uploadNew": "Upload new",
+    "pickFromLibrary": "Pick from library",
+    "storageHint": "Files are stored in the institution media library and can be attached to multiple courses.",
+    "empty": "No attachments yet.",
+    "detachAria": "Detach",
+    "detachTitle": "Detach (keeps in library)",
+    "pickerTitle": "Attach from library"
+  },
+  "dataTable": {
+    "empty": "Nothing here yet."
+  },
+  "dialogProvider": {
+    "close": "Close",
+    "confirmLabelDefault": "Confirm",
+    "deleteLabelDefault": "Delete",
+    "okLabelDefault": "OK",
+    "cancelLabelDefault": "Cancel",
+    "titleConfirmDanger": "Confirm deletion",
+    "titleConfirmDefault": "Are you sure?",
+    "titleNotice": "Notice"
+  },
+  "mediaPicker": {
+    "selectDefaultTitle": "Select media",
+    "cancel": "Cancel",
+    "useSelected": "Use selected",
+    "useCount": "Use ({count})",
+    "searchPlaceholder": "Search…",
+    "allKinds": "All kinds",
+    "upload": "Upload",
+    "emptyLibrary": "Your library is empty. Upload a file to get started.",
+    "urlOrPickPlaceholder": "https://… or pick from library",
+    "chooseFromLibrary": "Choose from library",
+    "clear": "Clear",
+    "selectFieldTitle": "Select {label}",
+    "copyUrl": "Copy URL",
+    "copied": "Copied"
+  },
+  "messagesView": {
+    "defaultTitle": "Messages",
+    "searchPlaceholder": "Search conversations",
+    "newConversation": "New conversation",
+    "loading": "Loading…",
+    "noMatches": "No matches.",
+    "noConversationsYet": "No conversations yet. Start one with the + button.",
+    "noMessagesYetPreview": "No messages yet",
+    "selectConversation": "Select a conversation",
+    "info": "Info",
+    "back": "Back",
+    "noMessagesYet": "No messages yet — say hi.",
+    "loadOlder": "Load older messages",
+    "writeMessage": "Write a message…",
+    "send": "Send",
+    "sendErrorDefault": "Failed to send. Please try again.",
+    "sendErrorPrefix": "Couldn’t send: {error}",
+    "dismiss": "Dismiss",
+    "deleteMessageConfirm": "Delete this message?",
+    "deleteMessage": "Delete",
+    "edited": "edited",
+    "attachment": "Attachment",
+    "group": "Group",
+    "members": "{count} members",
+    "direct": "Direct",
+    "you": "you",
+    "newConversationModal": {
+      "title": "New conversation",
+      "directTab": "Direct",
+      "groupTab": "Group",
+      "groupNamePlaceholder": "Group name (optional)",
+      "searchPeoplePlaceholder": "Search people…",
+      "noPeopleFound": "No people found.",
+      "createErrorDefault": "Failed to create",
+      "cancel": "Cancel",
+      "creating": "Creating…",
+      "startConversation": "Start conversation"
+    },
+    "infoDrawer": {
+      "title": "Conversation info",
+      "groupNameLabel": "Group name",
+      "save": "Save",
+      "membersCount": "Members ({count})",
+      "leaveConfirm": "Leave this conversation?",
+      "leave": "Leave conversation"
+    }
+  },
+  "messengerWidget": {
+    "openMessages": "Open messages",
+    "title": "Messages",
+    "openFullView": "Open full view",
+    "close": "Close",
+    "searchPlaceholder": "Search",
+    "loading": "Loading…",
+    "noMatches": "No matches.",
+    "noConversationsYet": "No conversations yet.",
+    "startConversation": "Start a conversation →",
+    "noMessagesYetPreview": "No messages yet"
+  },
+  "mobileSidebarShell": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "navigation": "Navigation"
+  },
+  "passwordReveal": {
+    "defaultLabel": "Shown only once. Copy and share it now — it cannot be recovered later.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "hint": "Click the password to select it, or use the Copy button."
+  },
+  "rememberMeBanner": {
+    "message": "You’re signed in for this session only. Want to stay signed in on this device?",
+    "rememberMe": "Remember me",
+    "dismiss": "Dismiss"
+  },
+  "roleSidebar": {
+    "signOut": "Sign out",
+    "guest": "Guest"
+  },
+  "selfProfile": {
+    "defaultTitle": "Profile",
+    "accountInfoTitle": "Account information",
+    "accountInfoHint": "These details appear on your dashboard and in shared rosters.",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "emailReadonly": "Email (read-only — ask an admin to change)",
+    "avatar": "Avatar",
+    "avatarHint": "Square images look best.",
+    "saving": "Saving",
+    "saveChanges": "Save changes",
+    "changePassword": "Change password",
+    "saved": "Saved.",
+    "update": "Update",
+    "cancel": "Cancel",
+    "passwordUpdated": "Password updated. ✓",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "newPasswordPlaceholder": "At least 8 characters",
+    "confirmNewPassword": "Confirm new password",
+    "errorMinLength": "Password must be at least 8 characters.",
+    "errorMismatch": "Confirmation does not match."
+  },
+  "sidebar": {
+    "adminConsole": "Admin console",
+    "groups": {
+      "overview": "Overview",
+      "people": "People",
+      "academics": "Academics",
+      "resources": "Resources",
+      "operations": "Operations",
+      "configuration": "Configuration"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "users": "Users",
+      "students": "Students",
+      "teachers": "Teachers",
+      "courses": "Courses",
+      "enrollments": "Enrollments",
+      "schedule": "Schedule",
+      "media": "Media",
+      "activity": "Activity",
+      "requests": "Requests",
+      "messages": "Messages",
+      "reports": "Reports",
+      "modules": "Modules",
+      "settings": "Settings"
+    },
+    "signOut": "Sign out"
+  },
+  "topbar": {
+    "searchPlaceholder": "Search…",
+    "notifications": "Notifications",
+    "refresh": "Refresh",
+    "allCaughtUp": "You're all caught up.",
+    "messages": "Messages"
+  },
+  "ui": {
+    "close": "Close",
+    "required": "Required"
+  }
+}

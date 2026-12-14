@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { FileText, FileImage, Film, Link as LinkIcon, Trash2, Upload, Loader2, FolderOpen } from 'lucide-react';
 import { api, uploadFile } from '@/lib/api';
 import { MediaPicker, type MediaItem, isImageMedia, mediaLabel, formatBytes } from '@/components/MediaPicker';
@@ -29,6 +30,7 @@ function iconFor(m: MediaItem) {
 }
 
 export function CourseMediaManager({ courseId }: { courseId: string }) {
+    const t = useTranslations('shared');
     const [items, setItems] = useState<Attachment[]>([]);
     const [loading, setLoading] = useState(true);
     const [uploading, setUploading] = useState(false);
@@ -82,10 +84,10 @@ export function CourseMediaManager({ courseId }: { courseId: string }) {
 
     async function detach(att: Attachment) {
         const ok = await dialog.confirm({
-            title: 'Detach file',
-            message: `Detach "${mediaLabel(att.media)}" from this course?\n(The file stays in the media library.)`,
+            title: t('courseMediaManager.detachDialog.title'),
+            message: t('courseMediaManager.detachDialog.message', { name: mediaLabel(att.media) }),
             tone: 'warning',
-            confirmLabel: 'Detach',
+            confirmLabel: t('courseMediaManager.detachDialog.confirmLabel'),
         });
         if (!ok) return;
         try {
@@ -108,7 +110,7 @@ export function CourseMediaManager({ courseId }: { courseId: string }) {
                     className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-600 text-white text-sm hover:bg-brand-700 disabled:opacity-60 transition"
                 >
                     {uploading ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
-                    {uploading ? 'Uploading…' : 'Upload new'}
+                    {uploading ? t('courseMediaManager.uploading') : t('courseMediaManager.uploadNew')}
                 </button>
                 <input ref={fileRef} type="file" multiple className="hidden" onChange={(e) => onPick(e.target.files)} />
                 <button
@@ -116,12 +118,12 @@ export function CourseMediaManager({ courseId }: { courseId: string }) {
                     onClick={() => setPickerOpen(true)}
                     className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 text-sm hover:bg-ink-50 dark:hover:bg-ink-800 transition"
                 >
-                    <FolderOpen className="size-4" /> Pick from library
+                    <FolderOpen className="size-4" /> {t('courseMediaManager.pickFromLibrary')}
                 </button>
             </div>
 
             <p className="text-xs text-ink-500 dark:text-ink-400">
-                Files are stored in the institution media library and can be attached to multiple courses.
+                {t('courseMediaManager.storageHint')}
             </p>
 
             {loading ? (
@@ -129,7 +131,7 @@ export function CourseMediaManager({ courseId }: { courseId: string }) {
                     {[...Array(3)].map((_, i) => <div key={i} className="h-12 rounded-lg shimmer" />)}
                 </div>
             ) : items.length === 0 ? (
-                <p className="text-sm text-ink-500 py-6 text-center">No attachments yet.</p>
+                <p className="text-sm text-ink-500 py-6 text-center">{t('courseMediaManager.empty')}</p>
             ) : (
                 <ul className="divide-y divide-ink-100 dark:divide-ink-800 rounded-lg border border-ink-200 dark:border-ink-800 overflow-hidden">
                     {items.map((att) => {
@@ -153,8 +155,8 @@ export function CourseMediaManager({ courseId }: { courseId: string }) {
                                     type="button"
                                     onClick={() => detach(att)}
                                     className="text-ink-400 hover:text-rose-600 transition p-1 rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10"
-                                    aria-label="Detach"
-                                    title="Detach (keeps in library)"
+                                    aria-label={t('courseMediaManager.detachAria')}
+                                    title={t('courseMediaManager.detachTitle')}
                                 >
                                     <Trash2 className="size-4" />
                                 </button>
@@ -170,7 +172,7 @@ export function CourseMediaManager({ courseId }: { courseId: string }) {
                 multiple
                 accept="*/*"
                 defaultKind="document"
-                title="Attach from library"
+                title={t('courseMediaManager.pickerTitle')}
                 onSelect={async (picked) => {
                     setError(null);
                     try { await attachIds(picked.map((m) => m.id)); }

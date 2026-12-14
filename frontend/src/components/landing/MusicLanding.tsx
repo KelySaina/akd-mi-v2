@@ -2,6 +2,7 @@ import {
     MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Music as MusicIcon, Disc3, Mic2, Headphones, Piano,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -18,7 +19,8 @@ function icon(type: string) {
     return Globe;
 }
 
-export default function MusicLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function MusicLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-[#0a0612] text-white overflow-x-hidden relative">
             {/* spotlight */}
@@ -56,14 +58,14 @@ export default function MusicLanding({ inst, name, category, primaryAddress, gal
             <section className="relative max-w-6xl mx-auto px-5 md:px-10 py-14 md:py-24 grid md:grid-cols-2 gap-10 items-center">
                 <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/15 text-xs">
-                        <span className="size-1.5 rounded-full bg-pink-400 animate-pulse" /> Now playing
+                        <span className="size-1.5 rounded-full bg-pink-400 animate-pulse" /> {t('music.hero.nowPlaying')}
                     </div>
                     <h1 className="mt-5 text-5xl md:text-7xl font-extrabold tracking-tight leading-[1]">
-                        Find your <br />
-                        <span className="bg-gradient-to-r from-pink-400 via-violet-400 to-cyan-300 bg-clip-text text-transparent">sound</span>.
+                        {t('music.hero.heading')} <br />
+                        <span className="bg-gradient-to-r from-pink-400 via-violet-400 to-cyan-300 bg-clip-text text-transparent">{t('music.hero.highlight')}</span>.
                     </h1>
                     <p className="mt-6 text-base md:text-lg text-white/70 max-w-lg">
-                        {inst?.description ?? `${name} — where instruments speak and voices carry. Compose, perform, record.`}
+                        {inst?.description ?? t('music.hero.descriptionFallback', { name })}
                     </p>
                     <div className="mt-8 flex flex-wrap items-center gap-3">
                         <AccessCTA variant="hero" />
@@ -88,13 +90,13 @@ export default function MusicLanding({ inst, name, category, primaryAddress, gal
 
             <section id="about" className="border-y border-white/10 bg-white/[0.03] py-14 md:py-20">
                 <div className="max-w-6xl mx-auto px-5 md:px-10">
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-center">Programs in tune with you</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-center">{t('music.about.heading')}</h2>
                     <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         {[
-                            { icon: Piano, title: 'Classical', desc: 'Piano · strings · theory' },
-                            { icon: Mic2, title: 'Voice', desc: 'Pop · jazz · opera' },
-                            { icon: Headphones, title: 'Production', desc: 'DAW · mixing · sound design' },
-                            { icon: Disc3, title: 'Performance', desc: 'Stage · live ensemble' },
+                            { icon: Piano, title: t('music.about.programs.classical.title'), desc: t('music.about.programs.classical.desc') },
+                            { icon: Mic2, title: t('music.about.programs.voice.title'), desc: t('music.about.programs.voice.desc') },
+                            { icon: Headphones, title: t('music.about.programs.production.title'), desc: t('music.about.programs.production.desc') },
+                            { icon: Disc3, title: t('music.about.programs.performance.title'), desc: t('music.about.programs.performance.desc') },
                         ].map((p, i) => (
                             <div key={i} className="rounded-2xl bg-white/5 border border-white/10 p-5 hover:border-pink-400/50 transition">
                                 <p.icon className="size-7 text-pink-300" />
@@ -109,7 +111,7 @@ export default function MusicLanding({ inst, name, category, primaryAddress, gal
             {gallery.length > 0 && (
                 <section id="gallery" className="py-14 md:py-20">
                     <div className="max-w-6xl mx-auto px-5 md:px-10">
-                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">On stage</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-6">{t('music.gallery.heading')}</h2>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                             {gallery.map((m) => (
                                 <div key={m.id} className="relative overflow-hidden rounded-2xl border border-white/10">
@@ -123,11 +125,11 @@ export default function MusicLanding({ inst, name, category, primaryAddress, gal
             )}
 
             <section id="contact" className="max-w-6xl mx-auto px-5 md:px-10 py-14 md:py-20">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8">Come hear us</h2>
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8">{t('music.contact.heading')}</h2>
                 <div className="grid md:grid-cols-2 gap-4">
                     {(inst?.addresses ?? []).length > 0 && (
                         <div className="rounded-2xl bg-white/5 border border-white/10 p-6">
-                            <div className="text-xs uppercase tracking-[0.25em] text-pink-300 mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> Concert hall</div>
+                            <div className="text-xs uppercase tracking-[0.25em] text-pink-300 mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> {t('music.contact.addressLabel')}</div>
                             <ul className="space-y-3 text-sm">
                                 {inst!.addresses.map((a) => (
                                     <li key={a.id}>
@@ -140,7 +142,7 @@ export default function MusicLanding({ inst, name, category, primaryAddress, gal
                     )}
                     {(inst?.contacts ?? []).length > 0 && (
                         <div className="rounded-2xl bg-white/5 border border-white/10 p-6">
-                            <div className="text-xs uppercase tracking-[0.25em] text-pink-300 mb-3 flex items-center gap-2"><Phone className="size-3.5" /> Front desk</div>
+                            <div className="text-xs uppercase tracking-[0.25em] text-pink-300 mb-3 flex items-center gap-2"><Phone className="size-3.5" /> {t('music.contact.contactLabel')}</div>
                             <ul className="space-y-1.5 text-sm">
                                 {inst!.contacts.map((c) => {
                                     const Icon = icon(c.type);
@@ -162,7 +164,7 @@ export default function MusicLanding({ inst, name, category, primaryAddress, gal
 
             <footer className="border-t border-white/10 px-5 md:px-10 py-5 text-xs text-white/50 max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between gap-2">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('music.footer.poweredBy')}</span>
             </footer>
         </main>
     );

@@ -1,0 +1,420 @@
+{
+  "publicDirectory": {
+    "nav": {
+      "search": "Rechercher",
+      "platform": "Plateforme",
+      "howItWorks": "Fonctionnement",
+      "forInstitutions": "Pour les établissements"
+    },
+    "footer": {
+      "tagline": "Une plateforme moderne multi-établissements au service des écoles, universités et centres de formation.",
+      "exploreTitle": "Explorer",
+      "exploreSearch": "Rechercher",
+      "explorePlatform": "Fonctionnalités de la plateforme",
+      "exploreHow": "Fonctionnement",
+      "forInstitutionsTitle": "Pour les établissements",
+      "requestDemo": "Demander une démo",
+      "copyright": "© {year} AKD-MI Platform. Tous droits réservés.",
+      "builtFor": "Conçu pour l'éducation moderne."
+    },
+    "features": {
+      "badge": "Plateforme",
+      "title": "Tout ce dont un établissement a besoin, en un seul endroit",
+      "subtitle": "AKD-MI réunit les flux de travail académiques, administratifs et opérationnels afin que votre équipe puisse se concentrer sur l'essentiel : enseigner et apprendre.",
+      "modular": {
+        "title": "Modulaire par conception",
+        "body": "Activez uniquement ce dont vous avez besoin — cours, étudiants, notes, emplois du temps, finances — et évoluez au rythme de votre établissement."
+      },
+      "secure": {
+        "title": "Sécurisé et isolé",
+        "body": "Chaque établissement s'exécute dans son propre environnement isolé, avec base de données, stockage et identifiants dédiés."
+      },
+      "cloud": {
+        "title": "Cloud ou sur site",
+        "body": "Déployez sur notre cloud ou hébergez sur votre propre infrastructure avec le même provisionnement en une commande."
+      },
+      "insights": {
+        "title": "Des données exploitables",
+        "body": "Des tableaux de bord en temps réel sur les inscriptions, la performance et la santé opérationnelle, intégrés dès le premier jour."
+      },
+      "multiRole": {
+        "title": "Accès multi-rôles",
+        "body": "Des expériences adaptées pour les administrateurs, enseignants, étudiants, parents et organisations partenaires."
+      },
+      "integrate": {
+        "title": "Conçu pour s'intégrer",
+        "body": "Des API ouvertes, des webhooks et une authentification basée sur des standards permettent à AKD-MI de s'intégrer facilement aux outils que vous utilisez déjà."
+      }
+    },
+    "howItWorks": {
+      "badge": "Fonctionnement",
+      "title": "De la première conversation au lancement, en quelques jours",
+      "step1": {
+        "title": "Parlez-nous de votre établissement",
+        "body": "Un bref échange sur votre taille, vos modules et votre calendrier. Sans engagement."
+      },
+      "step2": {
+        "title": "Nous provisionnons votre espace",
+        "body": "Votre instance dédiée est créée et configurée en quelques minutes — personnalisée, isolée, prête à l'emploi."
+      },
+      "step3": {
+        "title": "Intégrez votre équipe",
+        "body": "Importez vos données, invitez le personnel et les étudiants. Notre équipe vous accompagne à chaque étape."
+      },
+      "step4": {
+        "title": "Passez en production",
+        "body": "Votre établissement rejoint l'annuaire. Faites évoluer, grandissez et restez accompagné au fil de votre croissance."
+      }
+    },
+    "useCases": {
+      "badge": "Conçu pour tous les types d'établissements",
+      "title": "Une plateforme, de nombreux établissements",
+      "schools": {
+        "title": "Écoles & primaire/secondaire",
+        "points": ["Inscriptions et présences", "Notes et relevés", "Portail parents"]
+      },
+      "universities": {
+        "title": "Universités",
+        "points": ["Catalogue de cours", "Processus enseignants", "Projets de recherche"]
+      },
+      "trainingCentres": {
+        "title": "Centres de formation",
+        "points": ["Gestion des cohortes", "Suivi des compétences", "Certifications"]
+      }
+    },
+    "cta": {
+      "title": "Prêt à rejoindre l'annuaire AKD-MI ?",
+      "body": "Parlez-nous de votre établissement et nous organiserons une démo personnalisée. La plupart des établissements sont opérationnels en une semaine.",
+      "getInTouch": "Nous contacter",
+      "seeIncluded": "Voir ce qui est inclus",
+      "footnote": "Aucune carte bancaire requise · Échange gratuit · Cloud ou sur site"
+    }
+  },
+  "adminLogin": {
+    "loading": "Chargement…",
+    "brand": "AKD-MI Portal",
+    "tagline": "Administration de la plateforme",
+    "tokenLabel": "Jeton d'administration",
+    "tokenPlaceholder": "collez PORTAL_ADMIN_TOKEN",
+    "invalidToken": "Jeton invalide",
+    "signingIn": "Connexion…",
+    "signIn": "Se connecter",
+    "tokenHint": "Le jeton correspond à la valeur de <code>PORTAL_ADMIN_TOKEN</code> dans le fichier <code>.env</code> du portail."
+  },
+  "adminShell": {
+    "tagline": "Administration du portail",
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "instances": "Instances",
+      "newInstance": "Nouvelle instance",
+      "jobs": "Tâches",
+      "publicDirectory": "Annuaire public"
+    },
+    "signOut": "Se déconnecter"
+  },
+  "adminDashboard": {
+    "title": "Tableau de bord",
+    "subtitle": "Vue d'ensemble de toutes les instances d'établissements",
+    "newInstance": "Nouvelle instance",
+    "stats": {
+      "total": "Instances au total",
+      "running": "En cours d'exécution",
+      "stopped": "Arrêtées",
+      "published": "Publiées"
+    },
+    "recentActivity": {
+      "title": "Activité récente",
+      "subtitle": "Dernières instances mises à jour",
+      "viewAll": "Tout afficher →"
+    },
+    "empty": {
+      "message": "Aucune instance pour le moment.",
+      "createLink": "En créer une →"
+    },
+    "publicBadge": "public",
+    "openLink": "Ouvrir",
+    "updatedAt": "mise à jour {date}"
+  },
+  "instances": {
+    "title": "Instances",
+    "subtitleBase": "{count} au total",
+    "subtitleJobs": " · {count, plural, one {# tâche en cours} other {# tâches en cours}}",
+    "refresh": "Actualiser",
+    "refreshing": "Actualisation…",
+    "importExisting": "Importer l'existant",
+    "importing": "Importation…",
+    "importTooltip": "Analyse le dossier instances/ sur le disque et enregistre les entrées manquantes dans la base du portail",
+    "newButton": "Nouvelle",
+    "searchPlaceholder": "Rechercher par identifiant, nom, ville, pays…",
+    "statusFilter": {
+      "all": "Tous les statuts",
+      "running": "En cours",
+      "stopped": "Arrêtée",
+      "provisioning": "Provisionnement",
+      "error": "Erreur",
+      "archived": "Archivée"
+    },
+    "loading": "Chargement…",
+    "empty": {
+      "message": "Aucune instance pour le moment.",
+      "createLink": "En créer une →",
+      "noMatch": "Aucune instance ne correspond au filtre actuel."
+    },
+    "table": {
+      "instance": "Instance",
+      "location": "Lieu",
+      "status": "Statut",
+      "published": "Publiée",
+      "actions": "Actions"
+    },
+    "publishBadge": {
+      "public": "public",
+      "private": "privé"
+    },
+    "openPublicUrl": "Ouvrir l'URL publique",
+    "rowActions": {
+      "stop": "Arrêter",
+      "start": "Démarrer"
+    },
+    "destroyConfirm": {
+      "title": "Détruire {slug} ?",
+      "message": "Supprime les conteneurs, volumes et le répertoire sur disque. Cette action est irréversible.",
+      "confirmText": "Détruire"
+    },
+    "notify": {
+      "importTitle": "Import depuis le disque",
+      "importResult": "{created} nouvelles importées, {updated} actualisées",
+      "importErrorsSuffix": ", {errors, plural, one {# erreur} other {# erreurs}}",
+      "importFailedTitle": "Échec de l'import",
+      "actionFailedTitle": "Échec de {verb}"
+    }
+  },
+  "newInstance": {
+    "noJobIdError": "le serveur n'a pas renvoyé d'identifiant de tâche",
+    "provisioningStatusError": "provisionnement {status}",
+    "createdTitle": "Instance créée",
+    "provisionedSuccess": "Provisionnement réussi",
+    "credsIntro": "Enregistrez ci-dessous les identifiants administrateur initiaux — ils ne sont affichés qu'ici. Ils sont également stockés dans <code>instances/{slug}/.env</code> sur l'hôte.",
+    "fields": {
+      "adminEmail": "E-mail administrateur",
+      "adminPassword": "Mot de passe administrateur",
+      "slug": "Identifiant",
+      "slugPlaceholder": "paris-tech",
+      "slugHint": "Lettres minuscules, chiffres, tirets. 3 à 32 caractères.",
+      "name": "Nom",
+      "namePlaceholder": "Institut Paris Tech",
+      "category": "Catégorie",
+      "visibility": "Visibilité",
+      "publishToggle": "Publier dans l'annuaire public",
+      "city": "Ville",
+      "country": "Pays",
+      "description": "Description"
+    },
+    "copied": "Copié",
+    "copyCredentials": "Copier les identifiants",
+    "openInstance": "Ouvrir l'instance",
+    "title": "Nouvelle instance",
+    "back": "Retour",
+    "configuration": "Configuration",
+    "fillIdentity": "Renseignez l'identité et les métadonnées",
+    "sectionIdentity": "Identité",
+    "sectionLocation": "Localisation & description",
+    "footerRuns": "Exécute <code>akd-mi init → up → seed</code>",
+    "cancel": "Annuler",
+    "starting": "Démarrage…",
+    "createAndStart": "Créer et démarrer",
+    "tryAgain": "Réessayer",
+    "provisioningEllipsis": "Provisionnement…",
+    "provisioningSlug": "Provisionnement de {slug}",
+    "whatWillHappen": "Ce qui va se passer",
+    "openInJobsPage": "Ouvrir dans la page Tâches (continue en arrière-plan si vous quittez la page)",
+    "steps": {
+      "init": "Crée le répertoire de l'instance, alloue une plage de ports, et génère un mot de passe administrateur aléatoire ainsi que les secrets JWT.",
+      "up": "Construit (ou réutilise) les images Docker et démarre la base de données, Redis, MinIO, l'API et les conteneurs web.",
+      "seed": "Applique le schéma et initialise le compte administrateur. Les identifiants ne seront affichés qu'une seule fois, sur l'écran suivant."
+    },
+    "liveProgressHint": "La progression en direct, les journaux et une option d'annulation apparaîtront ici dès que vous cliquerez sur <b>{action}</b>."
+  },
+  "instanceDetail": {
+    "loading": "Chargement…",
+    "toast": {
+      "alreadyRunning": "Déjà en cours d'exécution — rattaché à la tâche existante.",
+      "failedToStart": "Échec du démarrage de {label} : {message}",
+      "succeeded": "{label} réussi",
+      "failed": "{label} échoué",
+      "failedWithExit": "{label} échoué (code de sortie {code})",
+      "canceled": "{label} annulé",
+      "saved": "Enregistré"
+    },
+    "edit": "Modifier",
+    "fields": {
+      "publicUrl": "URL publique",
+      "apiUrl": "URL API",
+      "created": "Créée",
+      "updated": "Mise à jour",
+      "lastHealth": "Dernier contrôle",
+      "status": "Statut"
+    },
+    "operations": "Opérations",
+    "jobRunningNotice": "une tâche est en cours — boutons désactivés",
+    "ops": {
+      "stop": "Arrêter",
+      "start": "Démarrer",
+      "restart": "Redémarrer",
+      "migrate": "Migrer",
+      "seed": "Initialiser",
+      "backup": "Sauvegarder",
+      "destroy": "Détruire"
+    },
+    "destroyConfirm": {
+      "title": "Détruire {slug} ?",
+      "message": "Supprime les conteneurs, volumes et le répertoire sur disque. Cette opération est irréversible.",
+      "confirmText": "Détruire"
+    },
+    "publicBadge": "public",
+    "logs": {
+      "title": "Journaux",
+      "servicePlaceholder": "service (api, web, db)",
+      "follow": "Suivre",
+      "stop": "Arrêter",
+      "refresh": "Actualiser"
+    },
+    "editModal": {
+      "title": "Modifier {slug}",
+      "fields": {
+        "name": "Nom",
+        "category": "Catégorie",
+        "city": "Ville",
+        "country": "Pays",
+        "logoUrl": "URL du logo",
+        "description": "Description"
+      },
+      "publishedCheckbox": "Publiée dans l'annuaire public",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "credentials": {
+      "title": "Identifiants",
+      "readFrom": "lus depuis <code>instances/{slug}/.env</code>",
+      "hideAll": "Tout masquer",
+      "revealAll": "Tout révéler",
+      "show": "afficher",
+      "hide": "masquer",
+      "groups": {
+        "adminLogin": "Connexion administrateur",
+        "database": "Base de données",
+        "minioS3": "MinIO / S3",
+        "redis": "Redis",
+        "secrets": "Secrets",
+        "ports": "Ports"
+      },
+      "fields": {
+        "email": "E-mail",
+        "password": "Mot de passe",
+        "name": "Nom",
+        "user": "Utilisateur",
+        "url": "URL",
+        "rootUser": "Utilisateur root",
+        "rootPassword": "Mot de passe root",
+        "bucket": "Bucket",
+        "publicEndpoint": "Point d'accès public",
+        "jwt": "JWT",
+        "jwtRefresh": "JWT de rafraîchissement",
+        "session": "Session"
+      },
+      "ariaHide": "Masquer",
+      "ariaReveal": "Révéler",
+      "ariaCopy": "Copier"
+    }
+  },
+  "jobs": {
+    "title": "Tâches",
+    "subtitleBase": "{count} au total",
+    "subtitleActive": " · {count} en cours",
+    "filter": {
+      "all": "Toutes les tâches",
+      "active": "En cours uniquement"
+    },
+    "refresh": "Actualiser",
+    "loading": "Chargement…",
+    "empty": "Aucune tâche pour le moment. Les opérations en arrière-plan (provisionnement, redémarrage, sauvegarde…) apparaîtront ici.",
+    "table": {
+      "status": "Statut",
+      "job": "Tâche",
+      "instance": "Instance",
+      "steps": "Étapes",
+      "started": "Démarrée",
+      "duration": "Durée",
+      "actions": "Actions"
+    },
+    "view": "Afficher",
+    "status": {
+      "pending": "En attente",
+      "running": "En cours",
+      "succeeded": "Réussie",
+      "failed": "Échouée",
+      "canceled": "Annulée"
+    }
+  },
+  "jobDetail": {
+    "title": "Tâche",
+    "back": "Retour aux tâches"
+  },
+  "dialogs": {
+    "confirmDefaultTitle": "Êtes-vous sûr ?",
+    "cancelText": "Annuler",
+    "confirmText": "Confirmer",
+    "typeToConfirm": "Tapez <code>{value}</code> pour confirmer",
+    "alertDefaultTitle": "Information",
+    "okText": "OK"
+  },
+  "directoryClient": {
+    "hero": {
+      "badge": "L'annuaire des établissements AKD-MI",
+      "titlePrefix": "Trouvez votre prochain",
+      "titleHighlight": "établissement",
+      "subtitle": "Parcourez et explorez toutes les écoles, centres de formation et universités fonctionnant sur la plateforme AKD-MI."
+    },
+    "searchPlaceholder": "Rechercher par nom, ville, pays…",
+    "clearSearchAria": "Effacer la recherche",
+    "stats": {
+      "institutions": "établissements",
+      "countries": "pays",
+      "categories": "catégories"
+    },
+    "filters": {
+      "allCategories": "Toutes les catégories",
+      "allCountries": "Tous les pays",
+      "reset": "Réinitialiser"
+    },
+    "results": {
+      "all": "{count, plural, one {# établissement} other {# établissements}}",
+      "filtered": "{filtered} sur {total, plural, one {# établissement} other {# établissements}}"
+    },
+    "emptyState": {
+      "title": "Aucun établissement ne correspond à vos filtres",
+      "withFilters": "Essayez une recherche plus large ou réinitialisez les filtres.",
+      "noFilters": "Aucun établissement publié pour le moment. Revenez bientôt.",
+      "resetFilters": "Réinitialiser les filtres"
+    },
+    "visit": "Visiter"
+  },
+  "jobRunner": {
+    "status": {
+      "pending": "En attente",
+      "running": "En cours",
+      "succeeded": "Réussie",
+      "failed": "Échouée",
+      "canceled": "Annulée"
+    },
+    "startingJob": "Démarrage de la tâche…",
+    "step": "étape {current}/{total}",
+    "exitCode": " · code de sortie {code}",
+    "autoScroll": "défilement auto",
+    "cancel": "Annuler",
+    "cancelTitle": "Annuler la tâche",
+    "closeTitle": "Fermer",
+    "waitingForOutput": "en attente de la sortie…"
+  }
+}

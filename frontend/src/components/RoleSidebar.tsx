@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { LucideIcon, LogOut, ChevronRight } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { useEnabledModules } from '@/lib/modules';
@@ -75,6 +76,7 @@ function RoleNavList({ items }: { items: RoleNavItem[] }) {
 }
 
 function RoleSidebarFooter({ ringCls }: { ringCls: string }) {
+  const t = useTranslations('shared');
   const { user, logout } = useAuth();
   return (
     <div className="p-3 border-t border-ink-200 dark:border-ink-800">
@@ -86,14 +88,14 @@ function RoleSidebarFooter({ ringCls }: { ringCls: string }) {
             : user?.name?.slice(0, 1)?.toUpperCase() ?? '·'}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-sm font-medium truncate">{user?.name ?? 'Guest'}</div>
+          <div className="text-sm font-medium truncate">{user?.name ?? t('roleSidebar.guest')}</div>
           <div className="text-xs text-ink-500 dark:text-ink-400 truncate">{user?.email ?? ''}</div>
         </div>
         <button
           onClick={logout}
           className="p-1.5 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500 dark:text-ink-400"
-          title="Sign out"
-          aria-label="Sign out"
+          title={t('roleSidebar.signOut')}
+          aria-label={t('roleSidebar.signOut')}
         >
           <LogOut className="size-4" />
         </button>

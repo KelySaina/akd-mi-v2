@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Scissors, Sparkles, Flower2, Clock, Star,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -20,16 +21,16 @@ function icon(type: string) {
 
 type Service = { title: string; duration: string; from: string };
 
-const DEFAULT_SERVICES: Service[] = [
-    { title: 'Hair styling masterclass',    duration: '4 weeks',  from: 'Beginner' },
-    { title: 'Color & balayage workshop',   duration: '6 weeks',  from: 'Intermediate' },
-    { title: 'Bridal & event styling',      duration: '8 weeks',  from: 'Advanced' },
-    { title: 'Skincare & makeup essentials',duration: '4 weeks',  from: 'Beginner' },
-    { title: 'Nail art & gel techniques',   duration: '3 weeks',  from: 'All levels' },
-    { title: 'Salon management',            duration: '10 weeks', from: 'Pro' },
-];
-
-export default function SalonLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function SalonLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
+    const DEFAULT_SERVICES: Service[] = [
+        { title: t('salon.services.items.hairStyling.title'),    duration: t('salon.services.items.hairStyling.duration'),    from: t('salon.services.items.hairStyling.level') },
+        { title: t('salon.services.items.colorBalayage.title'),  duration: t('salon.services.items.colorBalayage.duration'),  from: t('salon.services.items.colorBalayage.level') },
+        { title: t('salon.services.items.bridalStyling.title'),  duration: t('salon.services.items.bridalStyling.duration'),  from: t('salon.services.items.bridalStyling.level') },
+        { title: t('salon.services.items.skincareMakeup.title'), duration: t('salon.services.items.skincareMakeup.duration'), from: t('salon.services.items.skincareMakeup.level') },
+        { title: t('salon.services.items.nailArt.title'),        duration: t('salon.services.items.nailArt.duration'),        from: t('salon.services.items.nailArt.level') },
+        { title: t('salon.services.items.salonManagement.title'),duration: t('salon.services.items.salonManagement.duration'),from: t('salon.services.items.salonManagement.level') },
+    ];
     return (
         <main className="min-h-screen bg-[#fdf7f3] text-[#3c2a1f]">
             <header className="px-5 md:px-10 py-4 md:py-5 border-b border-[#e6d5c5]">
@@ -62,13 +63,13 @@ export default function SalonLanding({ inst, name, category, primaryAddress, gal
                 <div className="relative max-w-6xl mx-auto px-5 md:px-10 py-14 md:py-24 grid md:grid-cols-2 gap-10 items-center">
                     <div>
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 backdrop-blur text-rose-700 text-xs font-semibold border border-rose-200">
-                            <Flower2 className="size-3.5" /> Where craft meets care
+                            <Flower2 className="size-3.5" /> {t('salon.hero.badge')}
                         </div>
                         <h1 className="mt-5 text-4xl md:text-6xl leading-tight tracking-tight font-bold" style={{ fontFamily: 'serif' }}>
-                            Beauty is a <span className="italic text-rose-700">craft</span>.<br />Learn it gracefully.
+                            {t('salon.hero.heading1')} <span className="italic text-rose-700">{t('salon.hero.highlight')}</span>.<br />{t('salon.hero.heading2')}
                         </h1>
                         <p className="mt-5 text-base md:text-lg text-[#5a4636] max-w-lg">
-                            {inst?.description ?? `Step into ${name} and master the art of styling, color, skincare and presence.`}
+                            {inst?.description ?? t('salon.hero.descriptionFallback', { name })}
                         </p>
                         <div className="mt-8 flex flex-wrap items-center gap-3">
                             <AccessCTA variant="hero" />
@@ -87,7 +88,7 @@ export default function SalonLanding({ inst, name, category, primaryAddress, gal
                             <div className="flex items-center gap-0.5 text-amber-500">
                                 <Star className="size-3.5 fill-amber-400" /><Star className="size-3.5 fill-amber-400" /><Star className="size-3.5 fill-amber-400" /><Star className="size-3.5 fill-amber-400" /><Star className="size-3.5 fill-amber-400" />
                             </div>
-                            <div className="text-sm"><div className="font-semibold">Loved by alumni</div><div className="text-xs text-[#a08572]">Classes filling up</div></div>
+                            <div className="text-sm"><div className="font-semibold">{t('salon.hero.ratingTitle')}</div><div className="text-xs text-[#a08572]">{t('salon.hero.ratingSubtitle')}</div></div>
                         </div>
                     </div>
                 </div>
@@ -97,8 +98,8 @@ export default function SalonLanding({ inst, name, category, primaryAddress, gal
             <section id="about" className="bg-white border-y border-[#e6d5c5] py-14 md:py-20">
                 <div className="max-w-6xl mx-auto px-5 md:px-10">
                     <div className="text-center mb-10">
-                        <div className="text-xs uppercase tracking-[0.3em] text-rose-700">— Our offerings —</div>
-                        <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight" style={{ fontFamily: 'serif' }}>Courses & workshops</h2>
+                        <div className="text-xs uppercase tracking-[0.3em] text-rose-700">— {t('salon.about.eyebrow')} —</div>
+                        <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight" style={{ fontFamily: 'serif' }}>{t('salon.about.heading')}</h2>
                     </div>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         {DEFAULT_SERVICES.map((s, i) => (
@@ -120,7 +121,7 @@ export default function SalonLanding({ inst, name, category, primaryAddress, gal
             {gallery.length > 0 && (
                 <section id="gallery" className="py-14 md:py-20">
                     <div className="max-w-6xl mx-auto px-5 md:px-10">
-                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8" style={{ fontFamily: 'serif' }}>Looks & moments</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8" style={{ fontFamily: 'serif' }}>{t('salon.gallery.heading')}</h2>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                             {gallery.map((m) => (
                                 // eslint-disable-next-line @next/next/no-img-element
@@ -134,11 +135,11 @@ export default function SalonLanding({ inst, name, category, primaryAddress, gal
             {/* Contact */}
             <section id="contact" className="bg-white border-y border-[#e6d5c5] py-14 md:py-20">
                 <div className="max-w-5xl mx-auto px-5 md:px-10">
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-10" style={{ fontFamily: 'serif' }}>Visit us</h2>
+                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-10" style={{ fontFamily: 'serif' }}>{t('salon.contact.heading')}</h2>
                     <div className="grid md:grid-cols-2 gap-4">
                         {(inst?.addresses ?? []).length > 0 && (
                             <div className="rounded-2xl border border-[#e6d5c5] p-6">
-                                <div className="text-xs uppercase tracking-[0.25em] text-rose-700 mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> Salon</div>
+                                <div className="text-xs uppercase tracking-[0.25em] text-rose-700 mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> {t('salon.contact.addressLabel')}</div>
                                 <ul className="space-y-3 text-sm">
                                     {inst!.addresses.map((a) => (
                                         <li key={a.id}>
@@ -152,7 +153,7 @@ export default function SalonLanding({ inst, name, category, primaryAddress, gal
                         )}
                         {(inst?.contacts ?? []).length > 0 && (
                             <div className="rounded-2xl border border-[#e6d5c5] p-6">
-                                <div className="text-xs uppercase tracking-[0.25em] text-rose-700 mb-3 flex items-center gap-2"><Phone className="size-3.5" /> Book a call</div>
+                                <div className="text-xs uppercase tracking-[0.25em] text-rose-700 mb-3 flex items-center gap-2"><Phone className="size-3.5" /> {t('salon.contact.contactLabel')}</div>
                                 <ul className="space-y-1.5 text-sm">
                                     {inst!.contacts.map((c) => {
                                         const Icon = icon(c.type);
@@ -175,7 +176,7 @@ export default function SalonLanding({ inst, name, category, primaryAddress, gal
 
             <footer className="px-5 md:px-10 py-6 text-xs md:text-sm text-[#a08572] max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between gap-2">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span className="italic">Powered by AKD-MI</span>
+                <span className="italic">{t('salon.footer.poweredBy')}</span>
             </footer>
         </main>
     );

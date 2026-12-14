@@ -1,0 +1,57 @@
+{
+  "layout": {
+    "subtitle": "Student space",
+    "nav": {
+      "overview": "Overview",
+      "myCourses": "My courses",
+      "myGrades": "My grades",
+      "messages": "Messages",
+      "profile": "Profile"
+    }
+  },
+  "dashboard": {
+    "title": "Overview",
+    "noProfile": "No student profile linked to your account.",
+    "welcomeBack": "Welcome back,",
+    "classOf": "class of {year}",
+    "statActiveCourses": "Active courses",
+    "noEnrollmentsYet": "No enrollments yet",
+    "statEvaluations": "Evaluations",
+    "acrossAllYears": "across all years",
+    "statOverallAverage": "Overall average",
+    "allEvaluations": "all evaluations",
+    "currentCourses": "Current courses",
+    "academicYear": "Academic year {year}",
+    "noAcademicYearSet": "No academic year set",
+    "viewAll": "View all",
+    "noCoursesForYear": "No courses for the latest academic year.",
+    "latestEvaluations": "Latest evaluations",
+    "acrossAllYourCourses": "Across all your courses",
+    "noEvaluationsRecorded": "No evaluations recorded yet."
+  },
+  "enrollments": {
+    "title": "My courses",
+    "description": "Courses you're enrolled in, grouped by academic year.",
+    "allAcademicYears": "All academic years",
+    "noEnrollments": "You don't have any enrollments yet. Contact your administration to be enrolled in a course.",
+    "academicYear": "Academic year {year}",
+    "courseCount": "{n, plural, one {# course} other {# courses}}",
+    "gradeCount": "{n, plural, one {# grade} other {# grades}}",
+    "average": "average"
+  },
+  "grades": {
+    "title": "My grades",
+    "description": "Your evaluations across courses. Read-only view.",
+    "allAcademicYears": "All academic years",
+    "overallAverage": "Overall average",
+    "acrossEvaluations": "Across {n, plural, one {# evaluation} other {# evaluations}} in the selected scope.",
+    "noCoursesToShow": "No courses to show.",
+    "noEvaluationsYet": "No evaluations yet."
+  },
+  "messages": {
+    "title": "Messages"
+  },
+  "profile": {
+    "title": "My profile"
+  }
+}

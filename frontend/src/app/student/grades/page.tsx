@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { TrendingUp, ClipboardList } from 'lucide-react';
 import { Topbar } from '@/components/Topbar';
 import { useStudentMe, computeAvg } from '../useStudentMe';
@@ -7,6 +8,7 @@ import { useStudentMe, computeAvg } from '../useStudentMe';
 export default function StudentGradesPage() {
   const { me, loading, error } = useStudentMe();
   const [yearFilter, setYearFilter] = useState<string>('all');
+  const t = useTranslations('student');
 
   const years = useMemo(
     () => me ? Array.from(new Set(me.enrollments.map((e) => e.academicYear))).sort().reverse() : [],
@@ -16,7 +18,7 @@ export default function StudentGradesPage() {
   if (loading || !me) {
     return (
       <>
-        <Topbar title="My grades" />
+        <Topbar title={t('grades.title')} />
         <main className="p-6"><div className="max-w-5xl mx-auto h-64 rounded-2xl shimmer" /></main>
       </>
     );
@@ -28,16 +30,16 @@ export default function StudentGradesPage() {
 
   return (
     <>
-      <Topbar title="My grades" />
+      <Topbar title={t('grades.title')} />
       <main className="p-4 lg:p-6 max-w-5xl w-full mx-auto space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-ink-500 dark:text-ink-400">Your evaluations across courses. Read-only view.</p>
+          <p className="text-sm text-ink-500 dark:text-ink-400">{t('grades.description')}</p>
           <select
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
           >
-            <option value="all">All academic years</option>
+            <option value="all">{t('grades.allAcademicYears')}</option>
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
         </div>
@@ -52,15 +54,15 @@ export default function StudentGradesPage() {
             <TrendingUp className="size-5" />
           </div>
           <div className="flex-1">
-            <div className="text-sm font-semibold">Overall average</div>
-            <div className="text-xs text-ink-500 dark:text-ink-400">Across {allGrades.length} evaluation{allGrades.length !== 1 ? 's' : ''} in the selected scope.</div>
+            <div className="text-sm font-semibold">{t('grades.overallAverage')}</div>
+            <div className="text-xs text-ink-500 dark:text-ink-400">{t('grades.acrossEvaluations', { n: allGrades.length })}</div>
           </div>
           <div className="text-2xl font-bold tabular-nums">{overall === null ? '—' : `${overall.toFixed(1)}/100`}</div>
         </div>
 
         {visible.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 p-12 text-center text-sm text-ink-500 dark:text-ink-400">
-            No courses to show.
+            {t('grades.noCoursesToShow')}
           </div>
         ) : (
           <div className="space-y-3">
@@ -83,7 +85,7 @@ export default function StudentGradesPage() {
 
                   {e.grades.length === 0 ? (
                     <div className="rounded-lg border border-dashed border-ink-200 dark:border-ink-700 p-4 text-center text-xs text-ink-500 dark:text-ink-400">
-                      No evaluations yet.
+                      {t('grades.noEvaluationsYet')}
                     </div>
                   ) : (
                     <ul className="divide-y divide-ink-100 dark:divide-ink-800">

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import {
   ArrowLeft, Save, Loader2, Phone, Mail, Cake, UserCog, GraduationCap,
   BookOpen, ClipboardList, Plus, Trash2, Pencil, Award, TrendingUp, Users as UsersIcon,
@@ -59,6 +60,7 @@ type Tab = 'overview' | 'enrollments' | 'grades';
 /* ───────── Page ───────── */
 
 export default function StudentDetailPage() {
+  const t = useTranslations('admin');
   const params = useParams<{ id: string }>();
   const id = params.id;
   const [student, setStudent] = useState<Student | null>(null);
@@ -88,7 +90,7 @@ export default function StudentDetailPage() {
   if (loading) {
     return (
       <>
-        <Topbar title="Student" />
+        <Topbar title={t('studentDetail.title')} />
         <main className="p-6"><div className="max-w-5xl mx-auto h-64 rounded-2xl shimmer" /></main>
       </>
     );
@@ -96,10 +98,10 @@ export default function StudentDetailPage() {
   if (!student) {
     return (
       <>
-        <Topbar title="Student" />
+        <Topbar title={t('studentDetail.title')} />
         <main className="p-6 max-w-5xl mx-auto">
-          <div className="text-sm text-rose-700">{error ?? 'Not found.'}</div>
-          <Link href="/admin/students" className="mt-3 inline-flex items-center gap-1 text-brand-700 hover:underline"><ArrowLeft className="size-4" /> Back to students</Link>
+          <div className="text-sm text-rose-700">{error ?? t('studentDetail.notFound')}</div>
+          <Link href="/admin/students" className="mt-3 inline-flex items-center gap-1 text-brand-700 hover:underline"><ArrowLeft className="size-4" /> {t('studentDetail.backToStudents')}</Link>
         </main>
       </>
     );
@@ -111,10 +113,10 @@ export default function StudentDetailPage() {
 
   return (
     <>
-      <Topbar title="Student" />
+      <Topbar title={t('studentDetail.title')} />
       <main className="p-4 lg:p-6 max-w-6xl w-full mx-auto space-y-4">
         <Link href="/admin/students" className="inline-flex items-center gap-1 text-sm text-ink-500 dark:text-ink-400 hover:text-brand-700 dark:hover:text-brand-300">
-          <ArrowLeft className="size-4" /> All students
+          <ArrowLeft className="size-4" /> {t('studentDetail.allStudents')}
         </Link>
 
         <Hero student={student} />
@@ -122,9 +124,9 @@ export default function StudentDetailPage() {
         {/* Tabs + year filter */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-200 dark:border-ink-800">
           <div className="flex gap-1">
-            <TabBtn active={tab === 'overview'}    onClick={() => setTab('overview')}><UserCog className="size-4" /> Overview</TabBtn>
-            <TabBtn active={tab === 'enrollments'} onClick={() => setTab('enrollments')}><BookOpen className="size-4" /> Enrollments <Count n={student.enrollments.length} /></TabBtn>
-            <TabBtn active={tab === 'grades'}      onClick={() => setTab('grades')}><Award className="size-4" /> Grades <Count n={student.enrollments.reduce((acc, e) => acc + e.grades.length, 0)} /></TabBtn>
+            <TabBtn active={tab === 'overview'}    onClick={() => setTab('overview')}><UserCog className="size-4" /> {t('studentDetail.tabs.overview')}</TabBtn>
+            <TabBtn active={tab === 'enrollments'} onClick={() => setTab('enrollments')}><BookOpen className="size-4" /> {t('studentDetail.tabs.enrollments')} <Count n={student.enrollments.length} /></TabBtn>
+            <TabBtn active={tab === 'grades'}      onClick={() => setTab('grades')}><Award className="size-4" /> {t('studentDetail.tabs.grades')} <Count n={student.enrollments.reduce((acc, e) => acc + e.grades.length, 0)} /></TabBtn>
           </div>
           {(tab !== 'overview') && (
             <select
@@ -132,7 +134,7 @@ export default function StudentDetailPage() {
               onChange={(e) => setYearFilter(e.target.value)}
               className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
             >
-              <option value="all">All academic years</option>
+              <option value="all">{t('studentDetail.allAcademicYears')}</option>
               {years.map((y) => <option key={y} value={y}>{y}</option>)}
             </select>
           )}
@@ -163,6 +165,7 @@ function HeroAvatar({ name, src }: { name: string; src?: string | null }) {
 }
 
 function Hero({ student }: { student: Student }) {
+  const t = useTranslations('admin');
   const status = (student.status ?? 'active').toLowerCase();
   return (
     <div className="rounded-2xl bg-grad-brand text-white p-5 relative overflow-hidden">
@@ -172,13 +175,13 @@ function Hero({ student }: { student: Student }) {
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
             <h2 className="text-xl font-bold truncate">{student.user.name}</h2>
-            <Badge tone={STATUS_TONES[status] ?? 'default'}>{status}</Badge>
-            {!student.user.isActive && <Badge tone="danger">disabled</Badge>}
+            <Badge tone={STATUS_TONES[status] ?? 'default'}>{t(`studentDetail.statuses.${status}`)}</Badge>
+            {!student.user.isActive && <Badge tone="danger">{t('studentDetail.disabled')}</Badge>}
           </div>
           <div className="text-white/85 text-sm flex flex-wrap items-center gap-x-3 gap-y-0.5">
             <span className="inline-flex items-center gap-1"><GraduationCap className="size-3.5" /> {student.studentNumber}</span>
             {student.user.email && <span className="inline-flex items-center gap-1"><Mail className="size-3.5" /> {student.user.email}</span>}
-            {student.enrollmentYear && <span className="inline-flex items-center gap-1"><Cake className="size-3.5" /> class of {student.enrollmentYear}</span>}
+            {student.enrollmentYear && <span className="inline-flex items-center gap-1"><Cake className="size-3.5" /> {t('studentDetail.classOf', { year: student.enrollmentYear })}</span>}
             {student.program?.name && <span className="opacity-90">· {student.program.name}</span>}
           </div>
         </div>
@@ -216,6 +219,7 @@ function Card({ children, className = '' }: { children: React.ReactNode; classNa
 function OverviewTab({
   student, onSaved, onError,
 }: { student: Student; onSaved: () => Promise<void>; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const [form, setForm] = useState({
     name: student.user.name,
     email: student.user.email,
@@ -261,34 +265,34 @@ function OverviewTab({
       <form onSubmit={save} className="grid lg:grid-cols-2 gap-x-5 gap-y-3">
         <div className="space-y-3">
           <div className="grid sm:grid-cols-2 gap-3">
-            <TextInput label="Full name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required />
-            <TextInput label="Email" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} required />
+            <TextInput label={t('studentDetail.overview.fullName')} value={form.name} onChange={(v) => setForm({ ...form, name: v })} required />
+            <TextInput label={t('studentDetail.overview.email')} type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} required />
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
-            <TextInput label="Phone" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} />
-            <TextInput label="Birth date" type="date" value={form.birthDate} onChange={(v) => setForm({ ...form, birthDate: v })} />
+            <TextInput label={t('studentDetail.overview.phone')} value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} />
+            <TextInput label={t('studentDetail.overview.birthDate')} type="date" value={form.birthDate} onChange={(v) => setForm({ ...form, birthDate: v })} />
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
-            <TextInput label="Student #" value={form.studentNumber} onChange={(v) => setForm({ ...form, studentNumber: v })} required />
-            <TextInput label="Enrollment year" type="number" value={String(form.enrollmentYear ?? '')} onChange={(v) => setForm({ ...form, enrollmentYear: v ? Number(v) : null })} />
+            <TextInput label={t('studentDetail.overview.studentNumber')} value={form.studentNumber} onChange={(v) => setForm({ ...form, studentNumber: v })} required />
+            <TextInput label={t('studentDetail.overview.enrollmentYear')} type="number" value={String(form.enrollmentYear ?? '')} onChange={(v) => setForm({ ...form, enrollmentYear: v ? Number(v) : null })} />
           </div>
           <label className="block">
-            <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Status</span>
+            <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('studentDetail.overview.status')}</span>
             <select
               value={form.status}
               onChange={(e) => setForm({ ...form, status: e.target.value })}
               className="mt-1 w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/30 capitalize"
             >
-              {['pending','active','graduated','suspended','dropped'].map((s) => <option key={s} value={s}>{s}</option>)}
+              {['pending','active','graduated','suspended','dropped'].map((s) => <option key={s} value={s}>{t(`studentDetail.statuses.${s}`)}</option>)}
             </select>
           </label>
         </div>
 
         <div className="space-y-3">
-          <MediaField label="Avatar" value={form.avatarUrl} onChange={(v) => setForm({ ...form, avatarUrl: v })} kindHint="other" hint="Profile picture." />
+          <MediaField label={t('studentDetail.overview.avatar')} value={form.avatarUrl} onChange={(v) => setForm({ ...form, avatarUrl: v })} kindHint="other" hint={t('studentDetail.overview.avatarHint')} />
           <div className="grid sm:grid-cols-2 gap-3">
-            <TextInput label="Guardian name" value={form.guardianName} onChange={(v) => setForm({ ...form, guardianName: v })} />
-            <TextInput label="Guardian phone" value={form.guardianPhone} onChange={(v) => setForm({ ...form, guardianPhone: v })} />
+            <TextInput label={t('studentDetail.overview.guardianName')} value={form.guardianName} onChange={(v) => setForm({ ...form, guardianName: v })} />
+            <TextInput label={t('studentDetail.overview.guardianPhone')} value={form.guardianPhone} onChange={(v) => setForm({ ...form, guardianPhone: v })} />
           </div>
           <label className="flex items-center gap-3 px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800/50">
             <input
@@ -297,15 +301,15 @@ function OverviewTab({
               onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
               className="size-4 rounded accent-blue-600"
             />
-            <span className="text-sm">Account is active (can sign in)</span>
+            <span className="text-sm">{t('studentDetail.overview.accountActive')}</span>
           </label>
         </div>
 
         <div className="lg:col-span-2 flex items-center gap-3 pt-3 mt-1 border-t border-ink-200 dark:border-ink-800">
           <Button type="submit" disabled={saving}>
-            {saving ? <><Loader2 className="size-4 animate-spin" /> Saving</> : <><Save className="size-4" /> Save changes</>}
+            {saving ? <><Loader2 className="size-4 animate-spin" /> {t('studentDetail.overview.saving')}</> : <><Save className="size-4" /> {t('studentDetail.overview.saveChanges')}</>}
           </Button>
-          {saved && <span className="text-sm text-emerald-600 dark:text-emerald-400">Saved.</span>}
+          {saved && <span className="text-sm text-emerald-600 dark:text-emerald-400">{t('studentDetail.overview.saved')}</span>}
         </div>
       </form>
     </Card>
@@ -317,15 +321,16 @@ function OverviewTab({
 function EnrollmentsTab({
   student, enrollments, reload, onError,
 }: { student: Student; enrollments: Enrollment[]; reload: () => Promise<void>; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const [open, setOpen] = useState(false);
   const dialog = useDialog();
 
   async function remove(id: string) {
     const ok = await dialog.confirm({
-      title: 'Remove enrollment',
-      message: 'Remove this enrollment? Linked grades will be deleted as well.',
+      title: t('studentDetail.enrollments.removeTitle'),
+      message: t('studentDetail.enrollments.removeMessage'),
       tone: 'danger',
-      confirmLabel: 'Remove',
+      confirmLabel: t('studentDetail.enrollments.remove'),
     });
     if (!ok) return;
     onError(null);
@@ -344,21 +349,21 @@ function EnrollmentsTab({
     <Card className="p-4 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-semibold flex items-center gap-2"><BookOpen className="size-4 text-brand-600 dark:text-brand-400" /> Course enrollments</h3>
-          <p className="text-sm text-ink-500 dark:text-ink-400 mt-0.5">Courses this student is registered to, per academic year.</p>
+          <h3 className="font-semibold flex items-center gap-2"><BookOpen className="size-4 text-brand-600 dark:text-brand-400" /> {t('studentDetail.enrollments.title')}</h3>
+          <p className="text-sm text-ink-500 dark:text-ink-400 mt-0.5">{t('studentDetail.enrollments.subtitle')}</p>
         </div>
-        <Button onClick={() => setOpen(true)}><Plus className="size-4" /> Add enrollment</Button>
+        <Button onClick={() => setOpen(true)}><Plus className="size-4" /> {t('studentDetail.enrollments.add')}</Button>
       </div>
 
       {enrollments.length === 0 ? (
         <div className="rounded-xl border border-dashed border-ink-200 dark:border-ink-700 p-8 text-center text-ink-500 dark:text-ink-400 text-sm">
-          No enrollments {student.enrollments.length > 0 ? 'for the selected year.' : 'yet.'}
+          {student.enrollments.length > 0 ? t('studentDetail.enrollments.noneForYear') : t('studentDetail.enrollments.noneYet')}
         </div>
       ) : (
         <div className="space-y-4">
           {groupYears.map((year) => (
             <div key={year}>
-              <div className="text-xs uppercase tracking-wider text-ink-500 dark:text-ink-400 mb-2">Academic year {year}</div>
+              <div className="text-xs uppercase tracking-wider text-ink-500 dark:text-ink-400 mb-2">{t('studentDetail.enrollments.academicYear', { year })}</div>
               <ul className="divide-y divide-ink-100 dark:divide-ink-800 rounded-xl border border-ink-200 dark:border-ink-800 overflow-hidden">
                 {grouped[year].map((e) => {
                   const avg = computeAvg(e.grades);
@@ -371,13 +376,13 @@ function EnrollmentsTab({
                         <div className="font-medium truncate"><code className="text-xs text-ink-500 dark:text-ink-400 mr-2">{e.course.code}</code>{e.course.title}</div>
                         <div className="text-xs text-ink-500 dark:text-ink-400 flex items-center gap-2 flex-wrap">
                           {e.semester && <span>{e.semester}</span>}
-                          <Badge tone={e.status === 'enrolled' ? 'success' : 'default'}>{e.status}</Badge>
+                          <Badge tone={e.status === 'enrolled' ? 'success' : 'default'}>{t(`enrollments.statuses.${e.status}`)}</Badge>
                           {e.teacher?.user?.name && <span className="inline-flex items-center gap-1"><UsersIcon className="size-3" /> {e.teacher.user.name}</span>}
-                          <span>· {e.grades.length} grade{e.grades.length !== 1 ? 's' : ''}</span>
-                          {avg !== null && <span className="text-brand-700 dark:text-brand-300 font-medium">avg {avg.toFixed(1)}/100</span>}
+                          <span>· {t('studentDetail.enrollments.gradeCount', { n: e.grades.length })}</span>
+                          {avg !== null && <span className="text-brand-700 dark:text-brand-300 font-medium">{t('studentDetail.enrollments.avg', { value: avg.toFixed(1) })}</span>}
                         </div>
                       </div>
-                      <button onClick={() => remove(e.id)} className="size-8 grid place-items-center rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600" title="Remove enrollment">
+                      <button onClick={() => remove(e.id)} className="size-8 grid place-items-center rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600" title={t('studentDetail.enrollments.remove')}>
                         <Trash2 className="size-4" />
                       </button>
                     </li>
@@ -397,6 +402,7 @@ function EnrollmentsTab({
 function EnrollmentModal({
   open, onClose, studentId, onSaved, onError,
 }: { open: boolean; onClose: () => void; studentId: string; onSaved: () => void | Promise<void>; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const thisYear = new Date().getFullYear();
   const defaultYear = `${thisYear}-${thisYear + 1}`;
   const [form, setForm] = useState({ courseId: '', teacherId: '', academicYear: defaultYear, semester: 'S1' });
@@ -439,49 +445,49 @@ function EnrollmentModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Add enrollment"
+      title={t('studentDetail.enrollments.addTitle')}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose}>{t('studentDetail.cancel')}</Button>
           <Button onClick={() => (document.getElementById('enroll-form') as HTMLFormElement)?.requestSubmit()} disabled={busy}>
-            {busy ? <Loader2 className="size-4 animate-spin" /> : 'Add'}
+            {busy ? <Loader2 className="size-4 animate-spin" /> : t('studentDetail.enrollments.add')}
           </Button>
         </>
       }
     >
       <form id="enroll-form" onSubmit={submit} className="space-y-4">
         <label className="block">
-          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Course *</span>
+          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('studentDetail.enrollments.form.course')}</span>
           <select
             value={form.courseId} required
             onChange={(e) => setForm({ ...form, courseId: e.target.value })}
             className="mt-1 w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100"
           >
-            <option value="">Select a course…</option>
+            <option value="">{t('studentDetail.enrollments.form.selectCourse')}</option>
             {courses.map((c) => <option key={c.id} value={c.id}>{c.code} — {c.title}</option>)}
           </select>
         </label>
         <label className="block">
-          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Teacher</span>
+          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('studentDetail.enrollments.form.teacher')}</span>
           <select
             value={form.teacherId}
             onChange={(e) => setForm({ ...form, teacherId: e.target.value })}
             className="mt-1 w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100"
           >
-            <option value="">— Unassigned —</option>
-            {teachers.map((t) => <option key={t.id} value={t.id}>{t.user.name}{t.title ? ` (${t.title})` : ''}</option>)}
+            <option value="">{t('studentDetail.enrollments.form.unassigned')}</option>
+            {teachers.map((tc) => <option key={tc.id} value={tc.id}>{tc.user.name}{tc.title ? ` (${tc.title})` : ''}</option>)}
           </select>
         </label>
         <div className="grid grid-cols-2 gap-3">
-          <TextInput label="Academic year" value={form.academicYear} onChange={(v) => setForm({ ...form, academicYear: v })} placeholder="2025-2026" required />
+          <TextInput label={t('studentDetail.enrollments.form.academicYear')} value={form.academicYear} onChange={(v) => setForm({ ...form, academicYear: v })} placeholder="2025-2026" required />
           <label className="block">
-            <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Semester</span>
+            <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('studentDetail.enrollments.form.semester')}</span>
             <select
               value={form.semester}
               onChange={(e) => setForm({ ...form, semester: e.target.value })}
               className="mt-1 w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100"
             >
-              {['S1', 'S2', 'Full year', ''].map((s) => <option key={s} value={s}>{s || '—'}</option>)}
+              {['S1', 'S2', 'Full year', ''].map((s) => <option key={s} value={s}>{s === 'Full year' ? t('studentDetail.enrollments.form.fullYear') : (s || '—')}</option>)}
             </select>
           </label>
         </div>
@@ -495,12 +501,13 @@ function EnrollmentModal({
 function GradesTab({
   enrollments, reload, onError,
 }: { student: Student; enrollments: Enrollment[]; reload: () => Promise<void>; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const [adding, setAdding] = useState<Enrollment | null>(null);
   const [editing, setEditing] = useState<Grade | null>(null);
   const dialog = useDialog();
 
   async function remove(id: string) {
-    const ok = await dialog.confirm({ title: 'Delete grade', message: 'Delete this grade?', tone: 'danger', confirmLabel: 'Delete' });
+    const ok = await dialog.confirm({ title: t('studentDetail.grades.deleteTitle'), message: t('studentDetail.grades.deleteMessage'), tone: 'danger', confirmLabel: t('studentDetail.grades.delete') });
     if (!ok) return;
     onError(null);
     try { await api.delete(`/grades/${id}`); await reload(); }
@@ -517,7 +524,7 @@ function GradesTab({
   if (enrollments.length === 0) {
     return (
       <Card className="p-8 text-center text-sm text-ink-500 dark:text-ink-400">
-        No enrollments for the selected year — enroll the student in a course first.
+        {t('studentDetail.grades.noEnrollments')}
       </Card>
     );
   }
@@ -530,8 +537,8 @@ function GradesTab({
           <TrendingUp className="size-5" />
         </div>
         <div className="flex-1">
-          <div className="text-sm font-semibold">Overall average</div>
-          <div className="text-xs text-ink-500 dark:text-ink-400">Across all evaluations in the selected scope.</div>
+          <div className="text-sm font-semibold">{t('studentDetail.grades.overallAverage')}</div>
+          <div className="text-xs text-ink-500 dark:text-ink-400">{t('studentDetail.grades.overallAverageHint')}</div>
         </div>
         <div className="text-2xl font-bold tabular-nums">
           {totalAvg === null ? '—' : `${totalAvg.toFixed(1)}/100`}
@@ -552,15 +559,15 @@ function GradesTab({
                   <span>{e.academicYear}</span>
                   {e.semester && <span>· {e.semester}</span>}
                   {e.teacher?.user?.name && <span>· {e.teacher.user.name}</span>}
-                  {avg !== null && <span className="text-brand-700 dark:text-brand-300 font-medium">· avg {avg.toFixed(1)}/100</span>}
+                  {avg !== null && <span className="text-brand-700 dark:text-brand-300 font-medium">{t('studentDetail.grades.avgInline', { value: avg.toFixed(1) })}</span>}
                 </div>
               </div>
-              <Button onClick={() => setAdding(e)}><Plus className="size-4" /> Evaluation</Button>
+              <Button onClick={() => setAdding(e)}><Plus className="size-4" /> {t('studentDetail.grades.evaluation')}</Button>
             </div>
 
             {e.grades.length === 0 ? (
               <div className="rounded-lg border border-dashed border-ink-200 dark:border-ink-700 p-4 text-center text-xs text-ink-500 dark:text-ink-400">
-                No evaluations yet for this course.
+                {t('studentDetail.grades.noEvaluations')}
               </div>
             ) : (
               <ul className="divide-y divide-ink-100 dark:divide-ink-800">
@@ -582,10 +589,10 @@ function GradesTab({
                         <div className="text-[11px]">{pct.toFixed(0)}%</div>
                       </div>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => setEditing(g)} className="size-8 grid place-items-center rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500" title="Edit">
+                        <button onClick={() => setEditing(g)} className="size-8 grid place-items-center rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500" title={t('studentDetail.grades.edit')}>
                           <Pencil className="size-4" />
                         </button>
-                        <button onClick={() => remove(g.id)} className="size-8 grid place-items-center rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600" title="Delete">
+                        <button onClick={() => remove(g.id)} className="size-8 grid place-items-center rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600" title={t('studentDetail.grades.delete')}>
                           <Trash2 className="size-4" />
                         </button>
                       </div>
@@ -620,6 +627,7 @@ function GradeModal({
   onSaved: () => void | Promise<void>;
   onError: (m: string | null) => void;
 }) {
+  const t = useTranslations('admin');
   const isEdit = !!grade;
   const [form, setForm] = useState({ assessment: '', score: '', maxScore: '100', comment: '' });
   const [busy, setBusy] = useState(false);
@@ -648,8 +656,8 @@ function GradeModal({
   }
 
   const ctxLabel = grade
-    ? 'Edit evaluation'
-    : enrollment ? `New evaluation — ${enrollment.course.code}` : 'New evaluation';
+    ? t('studentDetail.grades.editEvaluation')
+    : enrollment ? t('studentDetail.grades.newEvaluationWithCode', { code: enrollment.course.code }) : t('studentDetail.grades.newEvaluation');
 
   return (
     <Modal
@@ -658,21 +666,21 @@ function GradeModal({
       title={ctxLabel}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose}>{t('studentDetail.cancel')}</Button>
           <Button onClick={() => (document.getElementById('grade-form') as HTMLFormElement)?.requestSubmit()} disabled={busy}>
-            {busy ? <Loader2 className="size-4 animate-spin" /> : isEdit ? 'Save' : 'Add'}
+            {busy ? <Loader2 className="size-4 animate-spin" /> : isEdit ? t('studentDetail.grades.save') : t('studentDetail.grades.add')}
           </Button>
         </>
       }
     >
       <form id="grade-form" onSubmit={submit} className="space-y-4">
-        <TextInput label="Assessment" value={form.assessment} onChange={(v) => setForm({ ...form, assessment: v })} required placeholder="midterm, quiz 1, final…" />
+        <TextInput label={t('studentDetail.grades.form.assessment')} value={form.assessment} onChange={(v) => setForm({ ...form, assessment: v })} required placeholder={t('studentDetail.grades.form.assessmentPlaceholder')} />
         <div className="grid grid-cols-2 gap-3">
-          <TextInput label="Score" type="number" value={form.score} onChange={(v) => setForm({ ...form, score: v })} required />
-          <TextInput label="Out of" type="number" value={form.maxScore} onChange={(v) => setForm({ ...form, maxScore: v })} required />
+          <TextInput label={t('studentDetail.grades.form.score')} type="number" value={form.score} onChange={(v) => setForm({ ...form, score: v })} required />
+          <TextInput label={t('studentDetail.grades.form.outOf')} type="number" value={form.maxScore} onChange={(v) => setForm({ ...form, maxScore: v })} required />
         </div>
         <label className="block">
-          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Comment</span>
+          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('studentDetail.grades.form.comment')}</span>
           <textarea
             rows={3}
             value={form.comment}

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Topbar } from '@/components/Topbar';
 import { Button } from '@/components/ui';
 import { Check, ExternalLink, Loader2, Palette, Save, Sparkles, Paintbrush } from 'lucide-react';
@@ -18,6 +19,7 @@ type InstSettings = {
 } & Record<string, any>;
 
 export default function SitePage() {
+    const t = useTranslations('admin');
     const [current, setCurrent] = useState<LandingTemplateId>('classic');
     const [selected, setSelected] = useState<LandingTemplateId>('classic');
     const [settings, setSettings] = useState<InstSettings>({});
@@ -52,7 +54,7 @@ export default function SitePage() {
                 setPrimary(theme.primary);
                 setAccent(theme.accent);
             } catch (e: any) {
-                setError(e?.message ?? 'Failed to load');
+                setError(e?.message ?? t('site.loadFailed'));
             } finally {
                 setLoading(false);
             }
@@ -88,7 +90,7 @@ export default function SitePage() {
     async function apply() {
         if (!dirty) return;
         if (preset === 'custom' && (!isHex(primary) || !isHex(accent))) {
-            setError('Custom colors must be valid HEX (e.g. #2563eb).');
+            setError(t('site.invalidHex'));
             return;
         }
         setSaving(true);
@@ -106,7 +108,7 @@ export default function SitePage() {
             setSaved(true);
             setTimeout(() => setSaved(false), 2200);
         } catch (e: any) {
-            setError(e?.message ?? 'Failed to save');
+            setError(e?.message ?? t('site.saveFailed'));
         } finally {
             setSaving(false);
         }
@@ -114,7 +116,7 @@ export default function SitePage() {
 
     return (
         <>
-            <Topbar title="Site builder" />
+            <Topbar title={t('site.title')} />
             <main className="p-4 lg:p-6 max-w-6xl w-full mx-auto">
                 <div className="rounded-2xl bg-grad-brand text-white px-5 py-4 mb-5 relative overflow-hidden">
                     <div className="absolute -top-16 -right-16 size-48 rounded-full bg-white/10 blur-3xl" />
@@ -123,8 +125,8 @@ export default function SitePage() {
                             <Palette className="size-5" />
                         </div>
                         <div className="min-w-0">
-                            <h2 className="text-lg sm:text-xl font-bold tracking-tight">Site appearance</h2>
-                            <p className="text-sm text-white/80">Pick a landing template and a color theme. Both apply instantly to your public homepage.</p>
+                            <h2 className="text-lg sm:text-xl font-bold tracking-tight">{t('site.heading')}</h2>
+                            <p className="text-sm text-white/80">{t('site.subheading')}</p>
                         </div>
                     </div>
                 </div>
@@ -140,42 +142,42 @@ export default function SitePage() {
                 ) : (
                     <>
                         {/* Templates */}
-                        <h3 className="text-sm font-semibold text-ink-700 dark:text-ink-200 mb-3 mt-2">Landing template</h3>
+                        <h3 className="text-sm font-semibold text-ink-700 dark:text-ink-200 mb-3 mt-2">{t('site.landingTemplate')}</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {LANDING_TEMPLATES.map((t) => {
-                                const isSelected = selected === t.id;
-                                const isCurrent = current === t.id;
+                            {LANDING_TEMPLATES.map((tpl) => {
+                                const isSelected = selected === tpl.id;
+                                const isCurrent = current === tpl.id;
                                 return (
                                     <button
-                                        key={t.id}
+                                        key={tpl.id}
                                         type="button"
-                                        onClick={() => setSelected(t.id)}
+                                        onClick={() => setSelected(tpl.id)}
                                         className={`text-left rounded-2xl border-2 transition overflow-hidden bg-white dark:bg-ink-900 ${isSelected ? 'border-brand-500 shadow-lg shadow-brand-500/20' : 'border-ink-200 dark:border-ink-800 hover:border-brand-300 dark:hover:border-brand-700'}`}
                                     >
-                                        <ThumbPreview tone={t.tone} primary={primary} accent={accent} />
+                                        <ThumbPreview tone={tpl.tone} primary={primary} accent={accent} />
                                         <div className="p-4">
                                             <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                                <h3 className="font-semibold">{t.name}</h3>
+                                                <h3 className="font-semibold">{t(`site.templates.${tpl.id}.name`)}</h3>
                                                 {isCurrent && (
                                                     <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">
-                                                        <Check className="size-3" /> Active
+                                                        <Check className="size-3" /> {t('site.active')}
                                                     </span>
                                                 )}
                                                 {isSelected && !isCurrent && (
                                                     <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-500/30">
-                                                        <Sparkles className="size-3" /> Selected
+                                                        <Sparkles className="size-3" /> {t('site.selected')}
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="text-xs text-ink-500 dark:text-ink-400">{t.description}</p>
+                                            <p className="text-xs text-ink-500 dark:text-ink-400">{t(`site.templates.${tpl.id}.description`)}</p>
                                             <a
-                                                href={`/?template=${t.id}${preset === 'custom' ? `&primary=${encodeURIComponent(primary)}&accent=${encodeURIComponent(accent)}` : `&theme=${preset}`}`}
+                                                href={`/?template=${tpl.id}${preset === 'custom' ? `&primary=${encodeURIComponent(primary)}&accent=${encodeURIComponent(accent)}` : `&theme=${preset}`}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 onClick={(e) => e.stopPropagation()}
                                                 className="inline-flex items-center gap-1 mt-3 text-xs font-medium text-brand-600 dark:text-brand-400 hover:underline"
                                             >
-                                                Live preview <ExternalLink className="size-3" />
+                                                {t('site.livePreview')} <ExternalLink className="size-3" />
                                             </a>
                                         </div>
                                     </button>
@@ -185,7 +187,7 @@ export default function SitePage() {
 
                         {/* Colors */}
                         <h3 className="text-sm font-semibold text-ink-700 dark:text-ink-200 mb-3 mt-8 flex items-center gap-2">
-                            <Paintbrush className="size-4" /> Color theme
+                            <Paintbrush className="size-4" /> {t('site.colorTheme')}
                         </h3>
                         <div className="rounded-2xl border border-ink-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-4 sm:p-5">
                             {LANDING_THEME_FAMILIES.map((fam) => {
@@ -194,8 +196,8 @@ export default function SitePage() {
                                 return (
                                     <div key={fam.id} className="mb-5 last:mb-0">
                                         <div className="flex items-baseline gap-2 mb-2">
-                                            <h4 className="text-xs font-bold uppercase tracking-wider text-ink-700 dark:text-ink-200">{fam.name}</h4>
-                                            <span className="text-[11px] text-ink-500 dark:text-ink-400">{fam.description}</span>
+                                            <h4 className="text-xs font-bold uppercase tracking-wider text-ink-700 dark:text-ink-200">{t(`site.themeFamilies.${fam.id}.name`)}</h4>
+                                            <span className="text-[11px] text-ink-500 dark:text-ink-400">{t(`site.themeFamilies.${fam.id}.description`)}</span>
                                         </div>
                                         <div className="flex flex-wrap gap-2 sm:gap-2.5">
                                             {items.map((p) => {
@@ -222,24 +224,24 @@ export default function SitePage() {
                             })}
 
                             <div className="mb-1">
-                                <h4 className="text-xs font-bold uppercase tracking-wider text-ink-700 dark:text-ink-200 mb-2">Your own</h4>
+                                <h4 className="text-xs font-bold uppercase tracking-wider text-ink-700 dark:text-ink-200 mb-2">{t('site.yourOwn')}</h4>
                                 <button
                                     type="button"
                                     onClick={() => selectPreset('custom')}
                                     className={`flex items-center gap-2 rounded-full pl-3 pr-3 py-1.5 border-2 transition ${preset === 'custom' ? 'border-ink-900 dark:border-ink-100 bg-ink-50 dark:bg-ink-800' : 'border-dashed border-ink-300 dark:border-ink-700 hover:border-ink-400 dark:hover:border-ink-600'}`}
-                                    title="Custom"
+                                    title={t('site.custom')}
                                 >
                                     <Paintbrush className="size-4" />
-                                    <span className="text-xs sm:text-sm font-medium">Custom</span>
+                                    <span className="text-xs sm:text-sm font-medium">{t('site.custom')}</span>
                                 </button>
                             </div>
 
                             {/* Custom HEX inputs */}
                             <div className={`grid sm:grid-cols-2 gap-4 ${preset === 'custom' ? '' : 'opacity-50 pointer-events-none'}`}>
-                                <ColorField label="Primary"
+                                <ColorField label={t('site.primary')}
                                     hex={primary}
                                     onChange={(v) => { setPrimary(v); if (preset !== 'custom') setPreset('custom'); }} />
-                                <ColorField label="Accent"
+                                <ColorField label={t('site.accent')}
                                     hex={accent}
                                     onChange={(v) => { setAccent(v); if (preset !== 'custom') setPreset('custom'); }} />
                             </div>
@@ -261,7 +263,7 @@ export default function SitePage() {
                         <div className="sticky bottom-4 mt-6 flex items-center justify-end gap-3 bg-white/95 dark:bg-ink-900/95 backdrop-blur border border-ink-200 dark:border-ink-800 rounded-2xl px-4 py-3 shadow-lg">
                             {saved && (
                                 <span className="text-sm text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1.5">
-                                    <Check className="size-4" /> Applied
+                                    <Check className="size-4" /> {t('site.applied')}
                                 </span>
                             )}
                             <a
@@ -270,11 +272,11 @@ export default function SitePage() {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1.5 text-sm text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white"
                             >
-                                <ExternalLink className="size-4" /> Preview
+                                <ExternalLink className="size-4" /> {t('site.preview')}
                             </a>
                             <Button onClick={apply} disabled={saving || !dirty}>
                                 {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
-                                {dirty ? 'Apply changes' : 'No changes'}
+                                {dirty ? t('site.applyChanges') : t('site.noChanges')}
                             </Button>
                         </div>
                     </>

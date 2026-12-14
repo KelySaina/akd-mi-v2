@@ -2,6 +2,7 @@ import {
     MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Stethoscope, Heart, Activity, Shield, Plus,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -18,7 +19,8 @@ function icon(type: string) {
     return Globe;
 }
 
-export default function MedicalLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function MedicalLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-white text-slate-900">
             <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
@@ -49,14 +51,14 @@ export default function MedicalLanding({ inst, name, category, primaryAddress, g
                 <div className="max-w-6xl mx-auto px-5 md:px-10 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
                     <div>
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-teal-200 text-teal-700 text-xs font-semibold shadow-sm">
-                            <Heart className="size-3.5" /> Care begins with knowledge
+                            <Heart className="size-3.5" /> {t('medical.hero.badge')}
                         </div>
                         <h1 className="mt-5 text-4xl md:text-6xl font-bold tracking-tight leading-tight text-slate-900">
-                            Train to <span className="text-teal-600">heal</span>.<br />
-                            Train to <span className="text-teal-600">serve</span>.
+                            {t('medical.hero.lead')} <span className="text-teal-600">{t('medical.hero.highlightHeal')}</span>.<br />
+                            {t('medical.hero.lead')} <span className="text-teal-600">{t('medical.hero.highlightServe')}</span>.
                         </h1>
                         <p className="mt-5 text-base md:text-lg text-slate-600 max-w-lg leading-relaxed">
-                            {inst?.description ?? `${name} prepares the next generation of nurses, medics and health professionals — with rigor and compassion.`}
+                            {inst?.description ?? t('medical.hero.description', { name })}
                         </p>
                         <div className="mt-8 flex flex-wrap items-center gap-3">
                             <AccessCTA variant="hero" />
@@ -82,13 +84,13 @@ export default function MedicalLanding({ inst, name, category, primaryAddress, g
             {/* Values */}
             <section id="about" className="border-y border-slate-200 py-14 md:py-20">
                 <div className="max-w-6xl mx-auto px-5 md:px-10">
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-center mb-10">A career, a calling</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-center mb-10">{t('medical.about.heading')}</h2>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {[
-                            { icon: Heart,        t: 'Compassion',  d: 'Patient-first mindset, every day.' },
-                            { icon: Shield,       t: 'Safety',      d: 'Evidence-based, audited practice.' },
-                            { icon: Activity,     t: 'Rigor',       d: 'Clinical labs · case studies.' },
-                            { icon: Stethoscope,  t: 'Practice',    d: 'Internships in partner hospitals.' },
+                            { icon: Heart,        t: t('medical.about.cards.compassion.title'),  d: t('medical.about.cards.compassion.description') },
+                            { icon: Shield,       t: t('medical.about.cards.safety.title'),      d: t('medical.about.cards.safety.description') },
+                            { icon: Activity,     t: t('medical.about.cards.rigor.title'),       d: t('medical.about.cards.rigor.description') },
+                            { icon: Stethoscope,  t: t('medical.about.cards.practice.title'),    d: t('medical.about.cards.practice.description') },
                         ].map((c, i) => (
                             <div key={i} className="rounded-2xl bg-teal-50 border border-teal-100 p-5">
                                 <c.icon className="size-7 text-teal-600" />
@@ -102,7 +104,7 @@ export default function MedicalLanding({ inst, name, category, primaryAddress, g
 
             {gallery.length > 0 && (
                 <section id="gallery" className="max-w-6xl mx-auto px-5 md:px-10 py-14 md:py-20">
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8">Inside our wards</h2>
+                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-8">{t('medical.gallery.heading')}</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                         {gallery.map((m) => (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -114,11 +116,11 @@ export default function MedicalLanding({ inst, name, category, primaryAddress, g
 
             <section id="contact" className="bg-teal-50 border-t border-teal-100 py-14 md:py-20">
                 <div className="max-w-5xl mx-auto px-5 md:px-10">
-                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-10 text-slate-900">Reach our admissions desk</h2>
+                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-center mb-10 text-slate-900">{t('medical.contact.heading')}</h2>
                     <div className="grid md:grid-cols-2 gap-4">
                         {(inst?.addresses ?? []).length > 0 && (
                             <div className="rounded-2xl bg-white border border-teal-100 p-6 shadow-sm">
-                                <div className="text-xs uppercase tracking-wider text-teal-700 font-semibold mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> Faculty</div>
+                                <div className="text-xs uppercase tracking-wider text-teal-700 font-semibold mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> {t('medical.contact.faculty')}</div>
                                 <ul className="space-y-3 text-sm">
                                     {inst!.addresses.map((a) => (
                                         <li key={a.id}>
@@ -131,7 +133,7 @@ export default function MedicalLanding({ inst, name, category, primaryAddress, g
                         )}
                         {(inst?.contacts ?? []).length > 0 && (
                             <div className="rounded-2xl bg-white border border-teal-100 p-6 shadow-sm">
-                                <div className="text-xs uppercase tracking-wider text-teal-700 font-semibold mb-3 flex items-center gap-2"><Phone className="size-3.5" /> Admissions</div>
+                                <div className="text-xs uppercase tracking-wider text-teal-700 font-semibold mb-3 flex items-center gap-2"><Phone className="size-3.5" /> {t('medical.contact.admissions')}</div>
                                 <ul className="space-y-1.5 text-sm">
                                     {inst!.contacts.map((c) => {
                                         const Icon = icon(c.type);
@@ -154,7 +156,7 @@ export default function MedicalLanding({ inst, name, category, primaryAddress, g
 
             <footer className="px-5 md:px-10 py-6 text-xs md:text-sm text-slate-500 max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between gap-2">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('medical.footer.poweredBy')}</span>
             </footer>
         </main>
     );

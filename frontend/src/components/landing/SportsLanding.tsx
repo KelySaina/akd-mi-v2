@@ -2,6 +2,7 @@ import {
     MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Trophy, Zap, Timer, Dumbbell, Flame, Target,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -18,7 +19,8 @@ function icon(type: string) {
     return Globe;
 }
 
-export default function SportsLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function SportsLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-ink-950 text-white overflow-x-hidden">
             {/* diagonal stripes */}
@@ -54,14 +56,14 @@ export default function SportsLanding({ inst, name, category, primaryAddress, ga
 
             {/* Hero */}
             <section className="relative max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-24">
-                <div className="text-amber-400 text-xs md:text-sm uppercase tracking-[0.35em] mb-4">No shortcuts · No excuses</div>
+                <div className="text-amber-400 text-xs md:text-sm uppercase tracking-[0.35em] mb-4">{t('sports.hero.eyebrow')}</div>
                 <h1 className="font-black uppercase tracking-tighter leading-[0.85] text-[clamp(3rem,13vw,11rem)]">
-                    Train.<br />
-                    Compete.<br />
-                    <span className="text-amber-400">Conquer.</span>
+                    {t('sports.hero.line1')}<br />
+                    {t('sports.hero.line2')}<br />
+                    <span className="text-amber-400">{t('sports.hero.line3')}</span>
                 </h1>
                 <p className="mt-8 max-w-2xl text-lg md:text-2xl text-white/70 leading-snug">
-                    {inst?.description ?? `${name} forges athletes. Discipline, strength, mindset — built daily.`}
+                    {inst?.description ?? t('sports.hero.descriptionFallback', { name })}
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-3">
                     <AccessCTA variant="hero" />
@@ -71,10 +73,10 @@ export default function SportsLanding({ inst, name, category, primaryAddress, ga
             {/* Numbers */}
             <section className="border-y border-white/10 bg-white/5">
                 <div className="max-w-7xl mx-auto px-5 md:px-10 py-12 grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <Stat icon={Trophy} value="100+" label="Champions trained" />
-                    <Stat icon={Flame} value="365" label="Days a year" />
-                    <Stat icon={Timer} value="6:00" label="Morning sessions" />
-                    <Stat icon={Target} value="98%" label="Placement rate" />
+                    <Stat icon={Trophy} value="100+" label={t('sports.stats.champions')} />
+                    <Stat icon={Flame} value="365" label={t('sports.stats.daysPerYear')} />
+                    <Stat icon={Timer} value="6:00" label={t('sports.stats.morningSessions')} />
+                    <Stat icon={Target} value="98%" label={t('sports.stats.placementRate')} />
                 </div>
             </section>
 
@@ -82,16 +84,16 @@ export default function SportsLanding({ inst, name, category, primaryAddress, ga
             <section id="about" className="max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-20">
                 <div className="flex items-end justify-between flex-wrap gap-3 mb-8">
                     <div>
-                        <div className="text-xs uppercase tracking-[0.3em] text-amber-400">— Disciplines —</div>
-                        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mt-1">Pick your fight</h2>
+                        <div className="text-xs uppercase tracking-[0.3em] text-amber-400">— {t('sports.about.eyebrow')} —</div>
+                        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter mt-1">{t('sports.about.heading')}</h2>
                     </div>
                 </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     {[
-                        { icon: Dumbbell, title: 'Strength', desc: 'Power-lifting & conditioning' },
-                        { icon: Zap, title: 'Speed', desc: 'Sprint & agility training' },
-                        { icon: Trophy, title: 'Team sports', desc: 'Football · Basketball · Rugby' },
-                        { icon: Target, title: 'Combat', desc: 'Boxing · MMA · Wrestling' },
+                        { icon: Dumbbell, title: t('sports.about.programs.strength.title'), desc: t('sports.about.programs.strength.desc') },
+                        { icon: Zap, title: t('sports.about.programs.speed.title'), desc: t('sports.about.programs.speed.desc') },
+                        { icon: Trophy, title: t('sports.about.programs.teamSports.title'), desc: t('sports.about.programs.teamSports.desc') },
+                        { icon: Target, title: t('sports.about.programs.combat.title'), desc: t('sports.about.programs.combat.desc') },
                     ].map((p, i) => (
                         <div key={i} className="group relative overflow-hidden rounded-xl bg-white/5 border border-white/10 hover:border-amber-400 transition p-5">
                             <p.icon className="size-7 text-amber-400" />
@@ -106,7 +108,7 @@ export default function SportsLanding({ inst, name, category, primaryAddress, ga
             {gallery.length > 0 && (
                 <section id="gallery" className="bg-white/5 border-y border-white/10 py-14 md:py-20">
                     <div className="max-w-7xl mx-auto px-5 md:px-10">
-                        <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-6">In action</h2>
+                        <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-6">{t('sports.gallery.heading')}</h2>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                             {gallery.map((m) => (
                                 <div key={m.id} className="relative overflow-hidden rounded-xl">
@@ -121,11 +123,11 @@ export default function SportsLanding({ inst, name, category, primaryAddress, ga
             )}
 
             <section id="contact" className="max-w-6xl mx-auto px-5 md:px-10 py-14 md:py-20">
-                <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-8">Get in</h2>
+                <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-8">{t('sports.contact.heading')}</h2>
                 <div className="grid md:grid-cols-2 gap-4">
                     {(inst?.addresses ?? []).length > 0 && (
                         <div className="border-l-4 border-amber-400 pl-5">
-                            <div className="text-xs uppercase tracking-[0.3em] text-amber-400 mb-2">Facility</div>
+                            <div className="text-xs uppercase tracking-[0.3em] text-amber-400 mb-2">{t('sports.contact.addressLabel')}</div>
                             <ul className="space-y-3 text-sm">
                                 {inst!.addresses.map((a) => (
                                     <li key={a.id}>
@@ -138,7 +140,7 @@ export default function SportsLanding({ inst, name, category, primaryAddress, ga
                     )}
                     {(inst?.contacts ?? []).length > 0 && (
                         <div className="border-l-4 border-amber-400 pl-5">
-                            <div className="text-xs uppercase tracking-[0.3em] text-amber-400 mb-2">Coach line</div>
+                            <div className="text-xs uppercase tracking-[0.3em] text-amber-400 mb-2">{t('sports.contact.contactLabel')}</div>
                             <ul className="space-y-1.5 text-sm">
                                 {inst!.contacts.map((c) => {
                                     const Icon = icon(c.type);
@@ -160,7 +162,7 @@ export default function SportsLanding({ inst, name, category, primaryAddress, ga
 
             <footer className="border-t-2 border-amber-400 px-5 md:px-10 py-5 text-xs uppercase tracking-[0.3em] text-white/60 max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between gap-2">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('sports.footer.poweredBy')}</span>
             </footer>
         </main>
     );

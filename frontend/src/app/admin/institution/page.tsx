@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Topbar } from '@/components/Topbar';
 import { TextInput, Button, Modal } from '@/components/ui';
 import {
@@ -35,6 +36,7 @@ const CONTACT_TYPES = ['phone', 'email', 'website', 'facebook', 'instagram', 'tw
 type Tab = 'profile' | 'addresses' | 'contacts';
 
 export default function InstitutionPage() {
+  const t = useTranslations('admin');
   const [inst, setInst] = useState<Institution | null>(null);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<Tab>('profile');
@@ -58,26 +60,26 @@ export default function InstitutionPage() {
   if (loading) {
     return (
       <>
-        <Topbar title="Institution" />
+        <Topbar title={t('institution.title')} />
         <main className="p-8"><div className="h-96 rounded-2xl shimmer max-w-4xl mx-auto" /></main>
       </>
     );
   }
-  if (!inst) return <main className="p-8 text-ink-500">No institution found.</main>;
+  if (!inst) return <main className="p-8 text-ink-500">{t('institution.notFound')}</main>;
 
   return (
     <>
-      <Topbar title="Institution" />
+      <Topbar title={t('institution.title')} />
       <main className="p-4 lg:p-6 max-w-6xl w-full mx-auto">
         <Hero inst={inst} />
 
         <div className="mt-4 flex gap-1 border-b border-ink-200 dark:border-ink-800 mb-4">
-          <TabBtn active={tab === 'profile'}   onClick={() => setTab('profile')}>Profile</TabBtn>
+          <TabBtn active={tab === 'profile'}   onClick={() => setTab('profile')}>{t('institution.tabs.profile')}</TabBtn>
           <TabBtn active={tab === 'addresses'} onClick={() => setTab('addresses')}>
-            Addresses <Count n={inst.addresses?.length ?? 0} />
+            {t('institution.tabs.addresses')} <Count n={inst.addresses?.length ?? 0} />
           </TabBtn>
           <TabBtn active={tab === 'contacts'}  onClick={() => setTab('contacts')}>
-            Contacts <Count n={inst.contacts?.length ?? 0} />
+            {t('institution.tabs.contacts')} <Count n={inst.contacts?.length ?? 0} />
           </TabBtn>
         </div>
 
@@ -94,6 +96,7 @@ export default function InstitutionPage() {
 }
 
 function Hero({ inst }: { inst: Institution }) {
+  const t = useTranslations('admin');
   return (
     <div className="rounded-2xl bg-grad-brand text-white px-5 py-4 relative overflow-hidden">
       {inst.coverUrl && (
@@ -111,7 +114,7 @@ function Hero({ inst }: { inst: Institution }) {
         <div className="min-w-0 flex-1">
           <h2 className="text-xl font-bold truncate">{inst.name}</h2>
           <div className="text-white/80 text-xs flex items-center gap-2 flex-wrap">
-            <span>{inst.category ?? 'Uncategorized'}</span>
+            <span>{inst.category ?? t('institution.uncategorized')}</span>
             {inst.websiteUrl && (
               <>
                 <span className="opacity-50">·</span>
@@ -160,6 +163,7 @@ function Card({ children, className = '' }: { children: React.ReactNode; classNa
 function ProfileForm({
   inst, onSaved, onError,
 }: { inst: Institution; onSaved: (u: Partial<Institution>) => void; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const [form, setForm] = useState({
     name: inst.name,
     legalName: inst.legalName ?? '',
@@ -203,12 +207,12 @@ function ProfileForm({
         {/* Left column — identity */}
         <div className="space-y-3">
           <div className="grid sm:grid-cols-2 gap-3">
-            <TextInput label="Name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required />
-            <TextInput label="Legal name" value={form.legalName} onChange={(v) => setForm({ ...form, legalName: v })} />
+            <TextInput label={t('institution.profile.name')} value={form.name} onChange={(v) => setForm({ ...form, name: v })} required />
+            <TextInput label={t('institution.profile.legalName')} value={form.legalName} onChange={(v) => setForm({ ...form, legalName: v })} />
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Category</span>
+              <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('institution.profile.category')}</span>
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
@@ -218,19 +222,19 @@ function ProfileForm({
               </select>
             </label>
             <TextInput
-              label="Founded year" type="number"
+              label={t('institution.profile.foundedYear')} type="number"
               value={String(form.foundedYear ?? '')}
               onChange={(v) => setForm({ ...form, foundedYear: v ? Number(v) : null })}
             />
           </div>
-          <TextInput label="Website" value={form.websiteUrl} onChange={(v) => setForm({ ...form, websiteUrl: v })} placeholder="https://…" />
+          <TextInput label={t('institution.profile.website')} value={form.websiteUrl} onChange={(v) => setForm({ ...form, websiteUrl: v })} placeholder="https://…" />
           <label className="block">
-            <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Description</span>
+            <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('institution.profile.description')}</span>
             <textarea
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               rows={3}
-              placeholder="Tell visitors about your institution…"
+              placeholder={t('institution.profile.descriptionPlaceholder')}
               className="mt-1 w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/30 resize-y"
             />
           </label>
@@ -238,8 +242,8 @@ function ProfileForm({
 
         {/* Right column — media + publish */}
         <div className="space-y-3">
-          <MediaField label="Logo"  value={form.logoUrl}  onChange={(v) => setForm({ ...form, logoUrl: v })}  kindHint="logo"  hint="Square works best." />
-          <MediaField label="Cover" value={form.coverUrl} onChange={(v) => setForm({ ...form, coverUrl: v })} kindHint="cover" hint="Wide image for hero." />
+          <MediaField label={t('institution.profile.logo')}  value={form.logoUrl}  onChange={(v) => setForm({ ...form, logoUrl: v })}  kindHint="logo"  hint={t('institution.profile.logoHint')} />
+          <MediaField label={t('institution.profile.cover')} value={form.coverUrl} onChange={(v) => setForm({ ...form, coverUrl: v })} kindHint="cover" hint={t('institution.profile.coverHint')} />
           <label className="flex items-center gap-3 px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-ink-50 dark:bg-ink-800/50">
             <input
               type="checkbox"
@@ -247,16 +251,16 @@ function ProfileForm({
               onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
               className="size-4 rounded accent-blue-600"
             />
-            <span className="text-sm">Publish institution profile publicly</span>
+            <span className="text-sm">{t('institution.profile.publishLabel')}</span>
           </label>
         </div>
       </div>
 
       <div className="flex items-center gap-3 pt-3 mt-3 border-t border-ink-200 dark:border-ink-800">
         <Button type="submit" disabled={saving}>
-          {saving ? <><Loader2 className="size-4 animate-spin" /> Saving</> : <><Save className="size-4" /> Save changes</>}
+          {saving ? <><Loader2 className="size-4 animate-spin" /> {t('institution.profile.saving')}</> : <><Save className="size-4" /> {t('institution.profile.saveChanges')}</>}
         </Button>
-        {saved && <span className="text-sm text-emerald-600 dark:text-emerald-400">Saved.</span>}
+        {saved && <span className="text-sm text-emerald-600 dark:text-emerald-400">{t('institution.profile.saved')}</span>}
       </div>
     </form>
   );
@@ -265,6 +269,7 @@ function ProfileForm({
 /* ───────── ADDRESSES TAB ───────── */
 
 function AddressesTab({ inst, reload, onError }: { inst: Institution; reload: () => Promise<void>; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Address | null>(null);
 
@@ -273,7 +278,7 @@ function AddressesTab({ inst, reload, onError }: { inst: Institution; reload: ()
 
   const dialog = useDialog();
   async function remove(id: string) {
-    const ok = await dialog.confirm({ title: 'Delete address', message: 'Delete this address?', tone: 'danger', confirmLabel: 'Delete' });
+    const ok = await dialog.confirm({ title: t('institution.addresses.deleteTitle'), message: t('institution.addresses.deleteMessage'), tone: 'danger', confirmLabel: t('institution.addresses.delete') });
     if (!ok) return;
     onError(null);
     try { await api.delete(`/institution/addresses/${id}`); await reload(); }
@@ -284,15 +289,15 @@ function AddressesTab({ inst, reload, onError }: { inst: Institution; reload: ()
     <Card className="p-6">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="font-semibold flex items-center gap-2"><MapPin className="size-4 text-brand-600 dark:text-brand-400" /> Addresses</h3>
-          <p className="text-sm text-ink-500 dark:text-ink-400 mt-0.5">Where your institution operates.</p>
+          <h3 className="font-semibold flex items-center gap-2"><MapPin className="size-4 text-brand-600 dark:text-brand-400" /> {t('institution.addresses.title')}</h3>
+          <p className="text-sm text-ink-500 dark:text-ink-400 mt-0.5">{t('institution.addresses.subtitle')}</p>
         </div>
-        <Button onClick={openNew}><Plus className="size-4" /> Add address</Button>
+        <Button onClick={openNew}><Plus className="size-4" /> {t('institution.addresses.add')}</Button>
       </div>
 
       {inst.addresses.length === 0 ? (
         <div className="rounded-xl border border-dashed border-ink-200 dark:border-ink-700 p-8 text-center text-ink-500 dark:text-ink-400 text-sm">
-          No addresses yet.
+          {t('institution.addresses.empty')}
         </div>
       ) : (
         <ul className="divide-y divide-ink-100 dark:divide-ink-800">
@@ -306,7 +311,7 @@ function AddressesTab({ inst, reload, onError }: { inst: Institution; reload: ()
                   {a.label && <span className="text-xs uppercase tracking-wider text-brand-700 dark:text-brand-300">{a.label}</span>}
                   {a.isPrimary && (
                     <span className="text-xs inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300">
-                      <Star className="size-3" /> Primary
+                      <Star className="size-3" /> {t('institution.addresses.primary')}
                     </span>
                   )}
                 </div>
@@ -316,7 +321,7 @@ function AddressesTab({ inst, reload, onError }: { inst: Institution; reload: ()
                 </div>
               </div>
               <div className="flex items-center gap-1">
-                <button onClick={() => openEdit(a)} className="text-sm px-2 py-1 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800">Edit</button>
+                <button onClick={() => openEdit(a)} className="text-sm px-2 py-1 rounded-md hover:bg-ink-100 dark:hover:bg-ink-800">{t('institution.addresses.edit')}</button>
                 <button onClick={() => remove(a.id)} className="size-8 grid place-items-center rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600">
                   <Trash2 className="size-4" />
                 </button>
@@ -343,6 +348,7 @@ function AddressModal({
   open: boolean; initial: Address | null; onClose: () => void;
   onSaved: () => void | Promise<void>; onError: (m: string | null) => void;
 }) {
+  const t = useTranslations('admin');
   const blank = { label: '', line1: '', line2: '', city: '', region: '', postalCode: '', country: '', isPrimary: false };
   const [form, setForm] = useState(blank);
   const [busy, setBusy] = useState(false);
@@ -382,31 +388,31 @@ function AddressModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={initial ? 'Edit address' : 'Add address'}
+      title={initial ? t('institution.addresses.editTitle') : t('institution.addresses.addTitle')}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose}>{t('institution.cancel')}</Button>
           <Button onClick={() => (document.getElementById('addr-form') as HTMLFormElement)?.requestSubmit()} disabled={busy}>
-            {busy ? <Loader2 className="size-4 animate-spin" /> : (initial ? 'Save' : 'Add')}
+            {busy ? <Loader2 className="size-4 animate-spin" /> : (initial ? t('institution.addresses.save') : t('institution.addresses.add'))}
           </Button>
         </>
       }
     >
       <form id="addr-form" onSubmit={submit} className="space-y-4">
-        <TextInput label="Label" value={form.label} onChange={(v) => setForm({ ...form, label: v })} placeholder="HQ, Annex, Campus North…" />
-        <TextInput label="Street address" value={form.line1} onChange={(v) => setForm({ ...form, line1: v })} required />
-        <TextInput label="Address line 2" value={form.line2} onChange={(v) => setForm({ ...form, line2: v })} placeholder="Suite, building…" />
+        <TextInput label={t('institution.addresses.form.label')} value={form.label} onChange={(v) => setForm({ ...form, label: v })} placeholder={t('institution.addresses.form.labelPlaceholder')} />
+        <TextInput label={t('institution.addresses.form.street')} value={form.line1} onChange={(v) => setForm({ ...form, line1: v })} required />
+        <TextInput label={t('institution.addresses.form.line2')} value={form.line2} onChange={(v) => setForm({ ...form, line2: v })} placeholder={t('institution.addresses.form.line2Placeholder')} />
         <div className="grid sm:grid-cols-2 gap-4">
-          <TextInput label="City" value={form.city} onChange={(v) => setForm({ ...form, city: v })} required />
-          <TextInput label="Region / State" value={form.region} onChange={(v) => setForm({ ...form, region: v })} />
+          <TextInput label={t('institution.addresses.form.city')} value={form.city} onChange={(v) => setForm({ ...form, city: v })} required />
+          <TextInput label={t('institution.addresses.form.region')} value={form.region} onChange={(v) => setForm({ ...form, region: v })} />
         </div>
         <div className="grid sm:grid-cols-2 gap-4">
-          <TextInput label="Postal code" value={form.postalCode} onChange={(v) => setForm({ ...form, postalCode: v })} />
-          <TextInput label="Country" value={form.country} onChange={(v) => setForm({ ...form, country: v })} required />
+          <TextInput label={t('institution.addresses.form.postalCode')} value={form.postalCode} onChange={(v) => setForm({ ...form, postalCode: v })} />
+          <TextInput label={t('institution.addresses.form.country')} value={form.country} onChange={(v) => setForm({ ...form, country: v })} required />
         </div>
         <label className="flex items-center gap-3 pt-1">
           <input type="checkbox" checked={form.isPrimary} onChange={(e) => setForm({ ...form, isPrimary: e.target.checked })} className="size-4 rounded accent-blue-600" />
-          <span className="text-sm">Mark as primary address</span>
+          <span className="text-sm">{t('institution.addresses.form.markPrimary')}</span>
         </label>
       </form>
     </Modal>
@@ -422,11 +428,12 @@ const TYPE_ICON: Record<string, any> = {
 };
 
 function ContactsTab({ inst, reload, onError }: { inst: Institution; reload: () => Promise<void>; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const [open, setOpen] = useState(false);
   const dialog = useDialog();
 
   async function remove(id: string) {
-    const ok = await dialog.confirm({ title: 'Delete contact', message: 'Delete this contact?', tone: 'danger', confirmLabel: 'Delete' });
+    const ok = await dialog.confirm({ title: t('institution.contacts.deleteTitle'), message: t('institution.contacts.deleteMessage'), tone: 'danger', confirmLabel: t('institution.contacts.delete') });
     if (!ok) return;
     onError(null);
     try { await api.delete(`/institution/contacts/${id}`); await reload(); }
@@ -437,15 +444,15 @@ function ContactsTab({ inst, reload, onError }: { inst: Institution; reload: () 
     <Card className="p-6">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="font-semibold flex items-center gap-2"><Phone className="size-4 text-brand-600 dark:text-brand-400" /> Contacts</h3>
-          <p className="text-sm text-ink-500 dark:text-ink-400 mt-0.5">Phone numbers, emails, social profiles…</p>
+          <h3 className="font-semibold flex items-center gap-2"><Phone className="size-4 text-brand-600 dark:text-brand-400" /> {t('institution.contacts.title')}</h3>
+          <p className="text-sm text-ink-500 dark:text-ink-400 mt-0.5">{t('institution.contacts.subtitle')}</p>
         </div>
-        <Button onClick={() => setOpen(true)}><Plus className="size-4" /> Add contact</Button>
+        <Button onClick={() => setOpen(true)}><Plus className="size-4" /> {t('institution.contacts.add')}</Button>
       </div>
 
       {inst.contacts.length === 0 ? (
         <div className="rounded-xl border border-dashed border-ink-200 dark:border-ink-700 p-8 text-center text-ink-500 dark:text-ink-400 text-sm">
-          No contact channels yet.
+          {t('institution.contacts.empty')}
         </div>
       ) : (
         <ul className="grid sm:grid-cols-2 gap-3">
@@ -461,7 +468,7 @@ function ContactsTab({ inst, reload, onError }: { inst: Institution; reload: () 
                   <div className="text-xs text-ink-500 dark:text-ink-400 flex items-center gap-2">
                     <span className="capitalize">{c.type}</span>
                     {c.label && <span>· {c.label}</span>}
-                    {c.isPrimary && <span className="text-amber-600 dark:text-amber-400 inline-flex items-center gap-1"><Star className="size-3" /> primary</span>}
+                    {c.isPrimary && <span className="text-amber-600 dark:text-amber-400 inline-flex items-center gap-1"><Star className="size-3" /> {t('institution.contacts.primary')}</span>}
                   </div>
                 </div>
                 <button onClick={() => remove(c.id)} className="size-8 grid place-items-center rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600">
@@ -486,6 +493,7 @@ function ContactsTab({ inst, reload, onError }: { inst: Institution; reload: () 
 function ContactModal({
   open, onClose, onSaved, onError,
 }: { open: boolean; onClose: () => void; onSaved: () => void | Promise<void>; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const [form, setForm] = useState({ type: 'phone', value: '', label: '', isPrimary: false });
   const [busy, setBusy] = useState(false);
 
@@ -510,29 +518,29 @@ function ContactModal({
     <Modal
       open={open}
       onClose={onClose}
-      title="Add contact"
+      title={t('institution.contacts.addTitle')}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose}>{t('institution.cancel')}</Button>
           <Button onClick={() => (document.getElementById('contact-form') as HTMLFormElement)?.requestSubmit()} disabled={busy}>
-            {busy ? <Loader2 className="size-4 animate-spin" /> : 'Add'}
+            {busy ? <Loader2 className="size-4 animate-spin" /> : t('institution.contacts.add')}
           </Button>
         </>
       }
     >
       <form id="contact-form" onSubmit={submit} className="space-y-4">
         <label className="block">
-          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Type</span>
+          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('institution.contacts.form.type')}</span>
           <select
             value={form.type}
             onChange={(e) => setForm({ ...form, type: e.target.value })}
             className="mt-1 w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/30 capitalize"
           >
-            {CONTACT_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+            {CONTACT_TYPES.map((ct) => <option key={ct} value={ct}>{ct}</option>)}
           </select>
         </label>
         <TextInput
-          label="Value"
+          label={t('institution.contacts.form.value')}
           value={form.value}
           onChange={(v) => setForm({ ...form, value: v })}
           required
@@ -542,10 +550,10 @@ function ContactModal({
             'https://…'
           }
         />
-        <TextInput label="Label" value={form.label} onChange={(v) => setForm({ ...form, label: v })} placeholder="Main reception, Admissions…" />
+        <TextInput label={t('institution.contacts.form.label')} value={form.label} onChange={(v) => setForm({ ...form, label: v })} placeholder={t('institution.contacts.form.labelPlaceholder')} />
         <label className="flex items-center gap-3 pt-1">
           <input type="checkbox" checked={form.isPrimary} onChange={(e) => setForm({ ...form, isPrimary: e.target.checked })} className="size-4 rounded accent-blue-600" />
-          <span className="text-sm">Mark as primary</span>
+          <span className="text-sm">{t('institution.contacts.form.markPrimary')}</span>
         </label>
       </form>
     </Modal>

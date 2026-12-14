@@ -1,0 +1,57 @@
+{
+  "layout": {
+    "subtitle": "Espace étudiant",
+    "nav": {
+      "overview": "Aperçu",
+      "myCourses": "Mes cours",
+      "myGrades": "Mes notes",
+      "messages": "Messages",
+      "profile": "Profil"
+    }
+  },
+  "dashboard": {
+    "title": "Aperçu",
+    "noProfile": "Aucun profil étudiant n'est associé à votre compte.",
+    "welcomeBack": "Bon retour,",
+    "classOf": "promotion {year}",
+    "statActiveCourses": "Cours actifs",
+    "noEnrollmentsYet": "Aucune inscription pour le moment",
+    "statEvaluations": "Évaluations",
+    "acrossAllYears": "toutes années confondues",
+    "statOverallAverage": "Moyenne générale",
+    "allEvaluations": "toutes évaluations",
+    "currentCourses": "Cours en cours",
+    "academicYear": "Année académique {year}",
+    "noAcademicYearSet": "Aucune année académique définie",
+    "viewAll": "Tout voir",
+    "noCoursesForYear": "Aucun cours pour la dernière année académique.",
+    "latestEvaluations": "Dernières évaluations",
+    "acrossAllYourCourses": "Pour tous vos cours",
+    "noEvaluationsRecorded": "Aucune évaluation enregistrée pour le moment."
+  },
+  "enrollments": {
+    "title": "Mes cours",
+    "description": "Les cours auxquels vous êtes inscrit·e, regroupés par année académique.",
+    "allAcademicYears": "Toutes les années académiques",
+    "noEnrollments": "Vous n'avez aucune inscription pour le moment. Contactez votre administration pour être inscrit·e à un cours.",
+    "academicYear": "Année académique {year}",
+    "courseCount": "{n, plural, one {# cours} other {# cours}}",
+    "gradeCount": "{n, plural, one {# note} other {# notes}}",
+    "average": "moyenne"
+  },
+  "grades": {
+    "title": "Mes notes",
+    "description": "Vos évaluations pour tous vos cours. Vue en lecture seule.",
+    "allAcademicYears": "Toutes les années académiques",
+    "overallAverage": "Moyenne générale",
+    "acrossEvaluations": "Sur {n, plural, one {# évaluation} other {# évaluations}} dans la période sélectionnée.",
+    "noCoursesToShow": "Aucun cours à afficher.",
+    "noEvaluationsYet": "Aucune évaluation pour le moment."
+  },
+  "messages": {
+    "title": "Messages"
+  },
+  "profile": {
+    "title": "Mon profil"
+  }
+}

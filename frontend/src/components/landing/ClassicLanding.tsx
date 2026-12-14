@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     CalendarDays, Sparkles,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -18,7 +19,8 @@ function icon(type: string) {
     return Globe;
 }
 
-export default function ClassicLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function ClassicLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-mesh text-white overflow-x-hidden relative">
             <header className="sticky top-0 z-30 flex items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 md:px-10 lg:px-12 py-3 sm:py-4 md:py-5 bg-ink-950/70 backdrop-blur-md border-b border-white/10">
@@ -47,7 +49,7 @@ export default function ClassicLanding({ inst, name, category, primaryAddress, g
                     <div className="min-w-0">
                         <div className="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-full glass text-[11px] sm:text-xs text-white/80 mb-4 sm:mb-5 md:mb-6">
                             <Sparkles className="size-3 sm:size-3.5 text-cyan-300" />
-                            {inst?.foundedYear ? `Founded ${inst.foundedYear}` : 'Welcome'}
+                            {inst?.foundedYear ? t('classic.badge.founded', { year: inst.foundedYear }) : t('classic.badge.welcome')}
                         </div>
                         <h1 className="font-extrabold tracking-tight leading-[1.05] text-[clamp(1.75rem,6vw,4.5rem)] break-words">
                             {name.split(' ').slice(0, -1).join(' ')}{' '}
@@ -60,12 +62,12 @@ export default function ClassicLanding({ inst, name, category, primaryAddress, g
                             <AccessCTA variant="hero" />
                             {inst?.description && (
                                 <a href="#about" className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-xl glass font-medium hover:bg-white/15 transition text-xs sm:text-base">
-                                    Learn more
+                                    {t('classic.hero.learnMore')}
                                 </a>
                             )}
                             {inst?.websiteUrl && (
                                 <a href={inst.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 rounded-xl glass font-medium hover:bg-white/15 transition text-xs sm:text-base">
-                                    <Globe className="size-4" /> <span className="hidden sm:inline">Official website</span><span className="sm:hidden">Website</span>
+                                    <Globe className="size-4" /> <span className="hidden sm:inline">{t('classic.hero.officialWebsite')}</span><span className="sm:hidden">{t('classic.hero.website')}</span>
                                 </a>
                             )}
                         </div>
@@ -89,20 +91,20 @@ export default function ClassicLanding({ inst, name, category, primaryAddress, g
                 </div>
 
                 <div className="mt-8 sm:mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4">
-                    <Fact icon={CalendarDays} label="Founded" value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
-                    <Fact icon={GraduationCap} label="Type" value={category} />
-                    <Fact icon={MapPin} label="City" value={primaryAddress?.city ?? '—'} />
-                    <Fact icon={Globe} label="Country" value={primaryAddress?.country ?? '—'} />
+                    <Fact icon={CalendarDays} label={t('classic.facts.founded')} value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
+                    <Fact icon={GraduationCap} label={t('classic.facts.type')} value={category} />
+                    <Fact icon={MapPin} label={t('classic.facts.city')} value={primaryAddress?.city ?? '—'} />
+                    <Fact icon={Globe} label={t('classic.facts.country')} value={primaryAddress?.country ?? '—'} />
                 </div>
             </section>
 
             {inst?.description && (
                 <section id="about" className="relative z-10 px-4 sm:px-6 md:px-10 lg:px-12 pb-12 sm:pb-16 md:pb-20 max-w-7xl mx-auto">
                     <div className="glass rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 max-w-4xl">
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 tracking-tight">About {name}</h2>
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 tracking-tight">{t('classic.about.heading', { name })}</h2>
                         <p className="text-white/80 leading-relaxed text-base sm:text-lg whitespace-pre-line">{inst.description}</p>
                         {inst.legalName && inst.legalName !== inst.name && (
-                            <p className="mt-4 sm:mt-6 text-xs sm:text-sm text-white/50">Legal name: {inst.legalName}</p>
+                            <p className="mt-4 sm:mt-6 text-xs sm:text-sm text-white/50">{t('classic.about.legalName', { legalName: inst.legalName })}</p>
                         )}
                     </div>
                 </section>
@@ -110,7 +112,7 @@ export default function ClassicLanding({ inst, name, category, primaryAddress, g
 
             {gallery.length > 0 && (
                 <section id="gallery" className="relative z-10 px-4 sm:px-6 md:px-10 lg:px-12 pb-12 sm:pb-16 md:pb-20 max-w-7xl mx-auto">
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 tracking-tight">Campus</h2>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 tracking-tight">{t('classic.gallery.heading')}</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                         {gallery.map((m) => (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -121,12 +123,12 @@ export default function ClassicLanding({ inst, name, category, primaryAddress, g
             )}
 
             <section id="contact" className="relative z-10 px-4 sm:px-6 md:px-10 lg:px-12 pb-16 sm:pb-20 md:pb-24 max-w-7xl mx-auto">
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 tracking-tight">Get in touch</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 tracking-tight">{t('classic.contact.heading')}</h2>
                 <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
                     {(inst?.addresses ?? []).length > 0 ? (
                         <div className="glass rounded-2xl p-5 sm:p-6">
                             <div className="flex items-center gap-2 mb-3 sm:mb-4 text-white/70">
-                                <MapPin className="size-4" /> <span className="uppercase tracking-wider text-xs">Addresses</span>
+                                <MapPin className="size-4" /> <span className="uppercase tracking-wider text-xs">{t('classic.contact.addresses')}</span>
                             </div>
                             <ul className="space-y-3 sm:space-y-4">
                                 {inst!.addresses.map((a) => (
@@ -141,13 +143,13 @@ export default function ClassicLanding({ inst, name, category, primaryAddress, g
                             </ul>
                         </div>
                     ) : (
-                        <EmptyCard icon={MapPin} text="No address published yet." />
+                        <EmptyCard icon={MapPin} text={t('classic.contact.noAddress')} />
                     )}
 
                     {(inst?.contacts ?? []).length > 0 ? (
                         <div className="glass rounded-2xl p-5 sm:p-6">
                             <div className="flex items-center gap-2 mb-3 sm:mb-4 text-white/70">
-                                <Phone className="size-4" /> <span className="uppercase tracking-wider text-xs">Channels</span>
+                                <Phone className="size-4" /> <span className="uppercase tracking-wider text-xs">{t('classic.contact.channels')}</span>
                             </div>
                             <ul className="space-y-2">
                                 {inst!.contacts.map((c) => {
@@ -165,14 +167,14 @@ export default function ClassicLanding({ inst, name, category, primaryAddress, g
                             </ul>
                         </div>
                     ) : (
-                        <EmptyCard icon={Phone} text="No contact channels published yet." />
+                        <EmptyCard icon={Phone} text={t('classic.contact.noContact')} />
                     )}
                 </div>
             </section>
 
             <footer className="relative z-10 border-t border-white/10 px-4 sm:px-6 md:px-10 lg:px-12 py-5 sm:py-6 text-xs sm:text-sm text-white/50 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-2">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('classic.footer.poweredBy')}</span>
             </footer>
         </main>
     );

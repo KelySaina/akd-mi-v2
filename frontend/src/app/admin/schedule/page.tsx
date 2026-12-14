@@ -1,19 +1,21 @@
 'use client';
+import { useTranslations } from 'next-intl';
 import { Topbar } from '@/components/Topbar';
 import { Calendar, Sparkles } from 'lucide-react';
 
 export default function SchedulePage() {
+  const t = useTranslations('admin');
   return (
     <>
-      <Topbar title="Schedule" />
+      <Topbar title={t('schedule.title')} />
       <main className="p-6 lg:p-8 max-w-5xl w-full mx-auto">
-        <ComingSoon icon={Calendar} title="Schedule" blurb="Build weekly time tables, assign rooms and teachers, and publish to students." />
+        <ComingSoon icon={Calendar} title={t('schedule.heading')} blurb={t('schedule.blurb')} comingSoon={t('schedule.comingSoon')} />
       </main>
     </>
   );
 }
 
-function ComingSoon({ icon: Icon, title, blurb }: { icon: any; title: string; blurb: string }) {
+function ComingSoon({ icon: Icon, title, blurb, comingSoon }: { icon: any; title: string; blurb: string; comingSoon: string }) {
   return (
     <div className="rounded-2xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 p-12 text-center relative overflow-hidden">
       <div className="absolute -top-20 -right-20 size-60 rounded-full bg-grad-brand opacity-10 blur-3xl" />
@@ -25,7 +27,7 @@ function ComingSoon({ icon: Icon, title, blurb }: { icon: any; title: string; bl
         <h2 className="mt-5 text-2xl font-bold">{title}</h2>
         <p className="mt-2 text-ink-500 max-w-md mx-auto">{blurb}</p>
         <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 text-brand-700 text-sm">
-          <Sparkles className="size-3.5" /> Coming soon
+          <Sparkles className="size-3.5" /> {comingSoon}
         </div>
       </div>
     </div>

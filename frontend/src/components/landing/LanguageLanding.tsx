@@ -2,6 +2,7 @@ import {
     MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Languages, MessageCircle, BookOpen, Plane,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -33,7 +34,8 @@ const GREETINGS = [
     { hi: 'Jambo',    lang: 'Swahili',    flag: '🇰🇪' },
 ];
 
-export default function LanguageLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function LanguageLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-white text-ink-900">
             <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-ink-200">
@@ -64,13 +66,13 @@ export default function LanguageLanding({ inst, name, category, primaryAddress, 
                 <div className="grid lg:grid-cols-2 gap-10 items-center">
                     <div>
                         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold">
-                            <Plane className="size-3.5" /> Speak the world
+                            <Plane className="size-3.5" /> {t('language.hero.badge')}
                         </div>
                         <h1 className="mt-5 text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
-                            Hello. <span className="text-sky-600">Bonjour.</span> <span className="text-indigo-600">Hola.</span> <span className="text-pink-600">你好.</span>
+                            {t('language.hero.greet1')} <span className="text-sky-600">{t('language.hero.greet2')}</span> <span className="text-indigo-600">{t('language.hero.greet3')}</span> <span className="text-pink-600">{t('language.hero.greet4')}</span>
                         </h1>
                         <p className="mt-5 text-lg text-ink-600 max-w-lg">
-                            {inst?.description ?? `At ${name}, every conversation is a passport. Learn, speak, connect.`}
+                            {inst?.description ?? t('language.hero.description', { name })}
                         </p>
                         <div className="mt-8 flex flex-wrap items-center gap-3">
                             <AccessCTA variant="hero" />
@@ -93,13 +95,13 @@ export default function LanguageLanding({ inst, name, category, primaryAddress, 
 
             <section id="about" className="bg-ink-50 border-y border-ink-200 py-14 md:py-20">
                 <div className="max-w-6xl mx-auto px-5 md:px-10">
-                    <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-10">How you learn at {name}</h2>
+                    <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-center mb-10">{t('language.about.heading', { name })}</h2>
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {[
-                            { icon: MessageCircle, t: 'Small classes', d: 'Max 8 students per room.' },
-                            { icon: Languages,    t: 'Native teachers', d: 'Certified instructors only.' },
-                            { icon: BookOpen,     t: 'Real materials', d: 'Books, podcasts, films.' },
-                            { icon: Plane,        t: 'Cultural trips', d: 'Immersion abroad each year.' },
+                            { icon: MessageCircle, t: t('language.about.cards.smallClasses.title'), d: t('language.about.cards.smallClasses.description') },
+                            { icon: Languages,    t: t('language.about.cards.nativeTeachers.title'), d: t('language.about.cards.nativeTeachers.description') },
+                            { icon: BookOpen,     t: t('language.about.cards.realMaterials.title'), d: t('language.about.cards.realMaterials.description') },
+                            { icon: Plane,        t: t('language.about.cards.culturalTrips.title'), d: t('language.about.cards.culturalTrips.description') },
                         ].map((c, i) => (
                             <div key={i} className="rounded-2xl border border-ink-200 bg-white p-5">
                                 <c.icon className="size-7 text-sky-600" />
@@ -113,7 +115,7 @@ export default function LanguageLanding({ inst, name, category, primaryAddress, 
 
             {gallery.length > 0 && (
                 <section id="gallery" className="max-w-6xl mx-auto px-5 md:px-10 py-14 md:py-20">
-                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-center mb-8">Around the school</h2>
+                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-center mb-8">{t('language.gallery.heading')}</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                         {gallery.map((m) => (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -125,11 +127,11 @@ export default function LanguageLanding({ inst, name, category, primaryAddress, 
 
             <section id="contact" className="bg-ink-50 border-t border-ink-200 py-14 md:py-20">
                 <div className="max-w-5xl mx-auto px-5 md:px-10">
-                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-center mb-10">Say hello</h2>
+                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-center mb-10">{t('language.contact.heading')}</h2>
                     <div className="grid md:grid-cols-2 gap-4">
                         {(inst?.addresses ?? []).length > 0 && (
                             <div className="rounded-2xl border border-ink-200 bg-white p-6">
-                                <div className="text-xs uppercase tracking-wider text-sky-700 font-semibold mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> Campus</div>
+                                <div className="text-xs uppercase tracking-wider text-sky-700 font-semibold mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> {t('language.contact.campus')}</div>
                                 <ul className="space-y-3 text-sm">
                                     {inst!.addresses.map((a) => (
                                         <li key={a.id}>
@@ -142,7 +144,7 @@ export default function LanguageLanding({ inst, name, category, primaryAddress, 
                         )}
                         {(inst?.contacts ?? []).length > 0 && (
                             <div className="rounded-2xl border border-ink-200 bg-white p-6">
-                                <div className="text-xs uppercase tracking-wider text-sky-700 font-semibold mb-3 flex items-center gap-2"><Phone className="size-3.5" /> Reach us</div>
+                                <div className="text-xs uppercase tracking-wider text-sky-700 font-semibold mb-3 flex items-center gap-2"><Phone className="size-3.5" /> {t('language.contact.reachUs')}</div>
                                 <ul className="space-y-1.5 text-sm">
                                     {inst!.contacts.map((c) => {
                                         const Icon = icon(c.type);
@@ -165,7 +167,7 @@ export default function LanguageLanding({ inst, name, category, primaryAddress, 
 
             <footer className="border-t border-ink-200 px-5 md:px-10 py-6 text-xs md:text-sm text-ink-500 max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between gap-2">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('language.footer.poweredBy')}</span>
             </footer>
         </main>
     );

@@ -1,0 +1,850 @@
+{
+  "layout": {},
+  "dashboard": {
+    "title": "Dashboard",
+    "welcomeBack": "Welcome back",
+    "greeting": "Here's what's happening across your institution today.",
+    "cards": {
+      "users": "Users",
+      "students": "Students",
+      "teachers": "Teachers",
+      "courses": "Courses"
+    },
+    "recentActivity": "Recent activity",
+    "viewAll": "View all",
+    "noActivity": "No activity yet.",
+    "quickLinks": "Quick links",
+    "links": {
+      "addStudent": "Add student",
+      "addTeacher": "Add teacher",
+      "newCourse": "New course",
+      "modules": "Modules",
+      "institution": "Institution",
+      "reports": "Reports"
+    }
+  },
+  "activity": {
+    "title": "Activity",
+    "heading": "Recent activity",
+    "subtitle": "What's happening across your institution",
+    "refresh": "Refresh",
+    "all": "All",
+    "kinds": {
+      "student": "Students",
+      "teacher": "Teachers",
+      "course": "Courses",
+      "enrollment": "Enrollments",
+      "grade": "Grades",
+      "media": "Media",
+      "status": "Status changes",
+      "settings": "Settings",
+      "deletion": "Deletions"
+    },
+    "empty": "No activity yet."
+  },
+  "courses": {
+    "title": "Courses",
+    "newCourse": "New course",
+    "empty": "No courses yet — create your first one.",
+    "noDescription": "No description.",
+    "unassigned": "— unassigned —",
+    "teacherPrefix": "Teacher:",
+    "credits": "{n, plural, one {# credit} other {# credits}}",
+    "edit": "Edit",
+    "attachments": "Attachments",
+    "deleteCourseLabel": "Delete course",
+    "cancel": "Cancel",
+    "close": "Close",
+    "saveChanges": "Save changes",
+    "createCourse": "Create course",
+    "status": {
+      "active": "active",
+      "archived": "archived"
+    },
+    "deleteConfirm": {
+      "title": "Delete course",
+      "message": "Delete \"{code} — {title}\"?\n\nThis will remove enrollments and attachments for this course. The files stay in the media library.",
+      "confirmLabel": "Delete course"
+    },
+    "modal": {
+      "createTitle": "Create a new course",
+      "editTitle": "Edit course · {code}",
+      "createDescription": "A course groups students around a syllabus and a teacher. You can add attachments and grade columns later.",
+      "editDescription": "Update the course details. Changes apply immediately to all current and future enrollments."
+    },
+    "form": {
+      "identitySection": {
+        "title": "Course identity",
+        "description": "Shown across catalogues, schedules and grade reports."
+      },
+      "code": "Code",
+      "codeHint": "Short identifier (institution-wide).",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Introduction to Computer Science",
+      "academicSection": {
+        "title": "Academic configuration",
+        "description": "Weight and ownership of the course."
+      },
+      "creditsLabel": "Credits",
+      "creditsHint": "Number of credits awarded on completion.",
+      "teacherLabel": "Teacher",
+      "teacherUnassigned": "— Unassigned —",
+      "teacherLoadFailed": "Failed to load teachers",
+      "teacherErrorHint": "Couldn't load teachers: {error}",
+      "teacherEmptyHint": "No teachers yet — create one from the Teachers page to assign here.",
+      "teacherCountHint": "{n, plural, one {# teacher} other {# teachers}} available.",
+      "descSection": {
+        "title": "Description",
+        "description": "What this course is about. Shown to students before they enrol."
+      },
+      "descLabel": "Course description",
+      "descPlaceholder": "Brief summary of objectives, prerequisites and assessment style."
+    },
+    "attachModal": {
+      "title": "Attachments",
+      "titleWithCode": "Attachments · {code}",
+      "description": "Pick syllabus, slides and supporting material from the institution media library, or upload new files."
+    }
+  },
+  "enrollments": {
+    "title": "Enrollments",
+    "bulkEnroll": "Bulk enroll",
+    "pendingBanner": "{n, plural, one {# enrollment request} other {# enrollment requests}} awaiting review",
+    "review": "Review →",
+    "searchPlaceholder": "Search student, code, or title…",
+    "allStatuses": "All statuses",
+    "allYears": "All years",
+    "countOf": "{visible} of {total}",
+    "noMatch": "No enrollments match these filters.",
+    "columns": {
+      "student": "Student",
+      "course": "Course",
+      "year": "Year",
+      "teacher": "Teacher",
+      "status": "Status"
+    },
+    "approve": "Approve",
+    "reject": "Reject",
+    "changeStatus": "Change status",
+    "delete": "Delete",
+    "deleteFailed": "Delete failed",
+    "updateFailed": "Update failed",
+    "deleteConfirm": {
+      "title": "Delete enrollment?",
+      "message": "Permanently delete {name}'s enrollment in {code}? This cannot be undone."
+    },
+    "pageOf": "Page {page} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "cancel": "Cancel",
+    "bulkModal": {
+      "title": "Bulk enroll students into courses",
+      "completeTitle": "Bulk enrollment complete",
+      "completeMessage": "{created, plural, one {# enrollment} other {# enrollments}} created.",
+      "completeMessageWithSkipped": "{created, plural, one {# enrollment} other {# enrollments}} created, {skipped} skipped (already enrolled).",
+      "failedTitle": "Bulk enroll failed",
+      "willCreate": "{n, plural, one {<b>#</b> enrollment will be created} other {<b>#</b> enrollments will be created}}",
+      "pickHint": "Pick at least one student and one course",
+      "enrolling": "Enrolling…",
+      "enrollCount": "Enroll {n}",
+      "enroll": "Enroll",
+      "academicContext": "Academic context",
+      "academicYear": "Academic year",
+      "semester": "Semester",
+      "studentsColumn": "Students",
+      "coursesColumn": "Courses",
+      "noStudentsMatch": "No students match your search.",
+      "noStudentsYet": "No students yet — create one in the Students page.",
+      "noCoursesMatch": "No courses match your search.",
+      "noCoursesYet": "No courses yet — create one in the Courses page.",
+      "clear": "Clear",
+      "selectAll": "Select all",
+      "selectAllVisible": "Select all visible",
+      "searchPlaceholder": "Search…",
+      "thisYear": "this year",
+      "skipNote": "Existing enrollments for <b>{year}</b> will be skipped automatically. The course's default teacher is assigned unless you change it later."
+    },
+    "statuses": {
+      "pending": "Pending",
+      "enrolled": "Enrolled",
+      "rejected": "Rejected",
+      "dropped": "Dropped",
+      "withdrawn": "Withdrawn",
+      "completed": "Completed"
+    }
+  },
+  "institution": {
+    "title": "Institution",
+    "notFound": "No institution found.",
+    "uncategorized": "Uncategorized",
+    "cancel": "Cancel",
+    "tabs": {
+      "profile": "Profile",
+      "addresses": "Addresses",
+      "contacts": "Contacts"
+    },
+    "profile": {
+      "name": "Name",
+      "legalName": "Legal name",
+      "category": "Category",
+      "foundedYear": "Founded year",
+      "website": "Website",
+      "description": "Description",
+      "descriptionPlaceholder": "Tell visitors about your institution…",
+      "logo": "Logo",
+      "logoHint": "Square works best.",
+      "cover": "Cover",
+      "coverHint": "Wide image for hero.",
+      "publishLabel": "Publish institution profile publicly",
+      "saving": "Saving",
+      "saveChanges": "Save changes",
+      "saved": "Saved."
+    },
+    "addresses": {
+      "title": "Addresses",
+      "subtitle": "Where your institution operates.",
+      "add": "Add address",
+      "empty": "No addresses yet.",
+      "primary": "Primary",
+      "edit": "Edit",
+      "save": "Save",
+      "deleteTitle": "Delete address",
+      "deleteMessage": "Delete this address?",
+      "delete": "Delete",
+      "addTitle": "Add address",
+      "editTitle": "Edit address",
+      "form": {
+        "label": "Label",
+        "labelPlaceholder": "HQ, Annex, Campus North…",
+        "street": "Street address",
+        "line2": "Address line 2",
+        "line2Placeholder": "Suite, building…",
+        "city": "City",
+        "region": "Region / State",
+        "postalCode": "Postal code",
+        "country": "Country",
+        "markPrimary": "Mark as primary address"
+      }
+    },
+    "contacts": {
+      "title": "Contacts",
+      "subtitle": "Phone numbers, emails, social profiles…",
+      "add": "Add contact",
+      "addTitle": "Add contact",
+      "empty": "No contact channels yet.",
+      "primary": "primary",
+      "deleteTitle": "Delete contact",
+      "deleteMessage": "Delete this contact?",
+      "delete": "Delete",
+      "form": {
+        "type": "Type",
+        "value": "Value",
+        "label": "Label",
+        "labelPlaceholder": "Main reception, Admissions…",
+        "markPrimary": "Mark as primary"
+      }
+    }
+  },
+  "media": {
+    "title": "Media library",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "searchPlaceholder": "Search by name or URL…",
+    "allKinds": "All kinds",
+    "itemCount": "{n, plural, one {# item} other {# items}}",
+    "dropHint": "Drop files here or click <upload>Upload</upload>.",
+    "dropSubHint": "Images go to MinIO and become reusable across the app.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "copyUrl": "Copy URL",
+    "copied": "Copied",
+    "exampleLabel": "e.g.",
+    "deleteConfirm": {
+      "title": "Delete media",
+      "message": "Delete this media item? It will be removed from all courses it is attached to.",
+      "confirmLabel": "Delete"
+    },
+    "kindModal": {
+      "title": "What kind of files are these?",
+      "descriptionSingle": "Choose a category for “{name}” — it controls where it shows up across the app.",
+      "descriptionMultiple": "Choose a category for the {n} files — it controls where they show up across the app."
+    },
+    "uploadCount": "Upload {n, plural, one {# file} other {# files}}",
+    "kinds": {
+      "auto": {
+        "label": "Smart auto",
+        "blurb": "Pick the kind from the file type. Images become gallery, videos become video, the rest become document.",
+        "example": "Use when you upload a mixed batch and just want it sorted."
+      },
+      "logo": {
+        "label": "Logo",
+        "blurb": "Your institution mark — shown in the topbar, on the public landing page and on shared links.",
+        "example": "A transparent PNG/SVG of the school logo."
+      },
+      "cover": {
+        "label": "Cover",
+        "blurb": "Large hero image used at the top of the landing page and in headers.",
+        "example": "A wide campus or classroom photo."
+      },
+      "gallery": {
+        "label": "Gallery",
+        "blurb": "Reusable photos for course thumbnails, event recaps, slideshows and decorative spots across the site.",
+        "example": "Class photos, event snapshots, illustrations."
+      },
+      "document": {
+        "label": "Document",
+        "blurb": "PDFs and downloadable papers students or staff might need to read or print.",
+        "example": "Syllabus, brochure, application form, rulebook."
+      },
+      "video": {
+        "label": "Video",
+        "blurb": "Promo or course videos. Stored as-is; embed by URL where you need them.",
+        "example": "Welcome video, course intro reel."
+      },
+      "other": {
+        "label": "Other",
+        "blurb": "Anything that doesn't fit the categories above. It will not appear in image pickers by default.",
+        "example": "Spreadsheets, archives, raw assets."
+      }
+    },
+    "editModal": {
+      "title": "Edit media",
+      "kind": "Kind",
+      "sortOrder": "Sort order",
+      "caption": "Caption"
+    }
+  },
+  "messages": {
+    "title": "Messages"
+  },
+  "modules": {
+    "title": "Modules",
+    "intro": "Enable or disable features for this institution. Disabled modules are hidden from end users.",
+    "items": {
+      "courses": {
+        "label": "Courses",
+        "description": "Programs, courses, syllabi."
+      },
+      "students": {
+        "label": "Students",
+        "description": "Student records & enrollment."
+      },
+      "teachers": {
+        "label": "Teachers",
+        "description": "Staff profiles & assignments."
+      },
+      "grades": {
+        "label": "Grades",
+        "description": "Grade books & report cards."
+      },
+      "schedule": {
+        "label": "Schedule",
+        "description": "Weekly time tables."
+      },
+      "library": {
+        "label": "Library",
+        "description": "Books, loans, and resources."
+      },
+      "messaging": {
+        "label": "Messaging",
+        "description": "Internal announcements & DMs."
+      },
+      "reports": {
+        "label": "Reports",
+        "description": "Analytics & KPIs."
+      }
+    }
+  },
+  "reports": {
+    "title": "Reports",
+    "heading": "Reports & Analytics",
+    "blurb": "Enrollment funnels, attendance heatmaps, grade distributions — all in one place.",
+    "comingSoon": "Coming soon"
+  },
+  "requests": {
+    "title": "Requests",
+    "studentApplications": "Student applications",
+    "passwordResets": "Password resets",
+    "refresh": "Refresh",
+    "loading": "Loading…",
+    "caughtUp": "You're all caught up.",
+    "reject": "Reject",
+    "done": "Done",
+    "failed": "Failed",
+    "passwords": {
+      "pending": "Pending",
+      "all": "All",
+      "loadFailed": "Failed to load requests",
+      "noPendingRequests": "No pending requests",
+      "noRequests": "No requests",
+      "reasonPrefix": "Reason:",
+      "resolvedAt": "resolved {date}",
+      "regenerate": "Regenerate",
+      "regeneratedTitle": "Password regenerated",
+      "regeneratedMessage": "A new password has been generated for <strong>{name}</strong>. Share it securely — it will not be shown again.",
+      "regenerateConfirm": {
+        "title": "Regenerate password?",
+        "message": "A new password will be generated for {name} ({email}). All their active sessions will be revoked. Continue?",
+        "confirmLabel": "Regenerate"
+      },
+      "rejectConfirm": {
+        "title": "Reject request?",
+        "message": "Reject {name}'s password reset request? They can submit a new request later.",
+        "confirmLabel": "Reject"
+      },
+      "source": {
+        "self": "In-app request",
+        "forgot": "Forgot password (login)",
+        "admin": "Admin-initiated"
+      }
+    },
+    "applications": {
+      "loadFailed": "Failed to load applications",
+      "approvalFailed": "Approval failed",
+      "rejectFailed": "Reject failed",
+      "pendingCount": "{n, plural, one {# pending application} other {# pending applications}}",
+      "noPending": "No pending applications",
+      "noPendingHint": "New self-registered students will appear here.",
+      "pendingBadge": "pending",
+      "appliedAt": "Applied {date}",
+      "approving": "Approving…",
+      "approve": "Approve",
+      "approvedTitle": "Student approved",
+      "stayHere": "Stay here",
+      "openProfile": "Open profile to complete details",
+      "approvedMessage": "<strong>{name}</strong> can now sign in. Share this one-time password securely — it will not be shown again.",
+      "approvedTip": "Tip: open the profile to set birth date, program, enrollment year, guardian contact and avatar.",
+      "rejectConfirm": {
+        "title": "Reject application?",
+        "message": "This will permanently delete {name}'s account request. Continue?"
+      }
+    }
+  },
+  "schedule": {
+    "title": "Schedule",
+    "heading": "Schedule",
+    "blurb": "Build weekly time tables, assign rooms and teachers, and publish to students.",
+    "comingSoon": "Coming soon"
+  },
+  "settings": {
+    "title": "Settings",
+    "heading": "Settings",
+    "subheading": "Configure your instance, branding and integrations.",
+    "soon": "Soon",
+    "open": "Open",
+    "institutionCard": {
+      "title": "Institution",
+      "description": "Identity, addresses, contact channels, branding and legal info."
+    },
+    "siteBuilderCard": {
+      "title": "Site builder",
+      "description": "Choose your public landing page template and preview live changes."
+    },
+    "modulesCard": {
+      "title": "Modules",
+      "description": "Activate or deactivate modules available on your instance."
+    },
+    "securityCard": {
+      "title": "Security",
+      "description": "Sessions, password policy and two-factor authentication."
+    },
+    "apiKeysCard": {
+      "title": "API keys",
+      "description": "Manage tokens used by integrations and automated clients."
+    },
+    "notificationsCard": {
+      "title": "Notifications",
+      "description": "Email senders, templates and digest preferences."
+    },
+    "integrationsCard": {
+      "title": "Integrations",
+      "description": "Connect external services like SSO, storage or analytics."
+    }
+  },
+  "site": {
+    "title": "Site builder",
+    "heading": "Site appearance",
+    "subheading": "Pick a landing template and a color theme. Both apply instantly to your public homepage.",
+    "loadFailed": "Failed to load",
+    "saveFailed": "Failed to save",
+    "invalidHex": "Custom colors must be valid HEX (e.g. #2563eb).",
+    "landingTemplate": "Landing template",
+    "active": "Active",
+    "selected": "Selected",
+    "livePreview": "Live preview",
+    "colorTheme": "Color theme",
+    "yourOwn": "Your own",
+    "custom": "Custom",
+    "primary": "Primary",
+    "accent": "Accent",
+    "applied": "Applied",
+    "preview": "Preview",
+    "applyChanges": "Apply changes",
+    "noChanges": "No changes",
+    "templates": {
+      "classic": {
+        "name": "Classic",
+        "description": "Dark mesh gradient with glass cards. Bold and immersive."
+      },
+      "modern": {
+        "name": "Modern",
+        "description": "Light & airy with a full-width cover banner and centered hero."
+      },
+      "minimal": {
+        "name": "Minimal",
+        "description": "Monochrome typography-first layout. Big space, thin rules."
+      },
+      "editorial": {
+        "name": "Editorial",
+        "description": "Magazine feel — serif headlines, drop cap, two-column body."
+      },
+      "vibrant": {
+        "name": "Vibrant",
+        "description": "Bold full-bleed color blocks and big gradient titles."
+      },
+      "corporate": {
+        "name": "Corporate",
+        "description": "Structured & trustworthy with a left rail and brand accents."
+      },
+      "academic": {
+        "name": "Academic",
+        "description": "Ivy-league serif, navy crest aesthetic, dignified and timeless."
+      },
+      "tech": {
+        "name": "Tech",
+        "description": "Bootcamp / coding school. Dark terminal vibe, mono fonts."
+      },
+      "art": {
+        "name": "Art & Design",
+        "description": "Brutalist big-imagery layout for art / design / fashion schools."
+      },
+      "boutique": {
+        "name": "Boutique",
+        "description": "E-commerce style program catalog. Cards, badges, browse-the-shelf."
+      },
+      "salon": {
+        "name": "Salon & Wellness",
+        "description": "Warm gold / blush tones for beauty, wellness, hair studios."
+      },
+      "kids": {
+        "name": "Kids",
+        "description": "Playful colorful blobs for kindergartens and primary schools."
+      },
+      "culinary": {
+        "name": "Culinary",
+        "description": "Warm wood & cream tones for cooking and pastry schools."
+      },
+      "sports": {
+        "name": "Sports",
+        "description": "High-energy bold sans for sports academies and fitness schools."
+      },
+      "music": {
+        "name": "Music",
+        "description": "Concert-hall dark with stage spotlight for music conservatories."
+      },
+      "language": {
+        "name": "Language",
+        "description": "Multilingual greeting hero for language schools."
+      },
+      "medical": {
+        "name": "Medical",
+        "description": "Calm clinical white & teal for nursing and medical schools."
+      },
+      "agri": {
+        "name": "Agriculture",
+        "description": "Earthy greens & sun for agriculture and sustainability schools."
+      }
+    },
+    "themeFamilies": {
+      "soft": {
+        "name": "Soft",
+        "description": "Pastels & airy gradients — friendly and approachable."
+      },
+      "bold": {
+        "name": "Bold",
+        "description": "High-energy palettes that pop on a page."
+      },
+      "mono": {
+        "name": "Mono & Earth",
+        "description": "Quiet, grounded neutrals for a serious tone."
+      }
+    }
+  },
+  "students": {
+    "title": "Students",
+    "newStudent": "New student",
+    "searchPlaceholder": "Search name, email, or student #…",
+    "allYears": "All years",
+    "allStatuses": "All statuses",
+    "statusOptions": {
+      "active": "Active",
+      "graduated": "Graduated",
+      "suspended": "Suspended",
+      "dropped": "Dropped",
+      "pending": "Pending"
+    },
+    "countOf": "{visible} of {total}",
+    "noMatch": "No students match these filters.",
+    "columns": {
+      "student": "Student",
+      "studentNumber": "Student #",
+      "program": "Program",
+      "year": "Year",
+      "status": "Status"
+    },
+    "open": "Open →",
+    "cancel": "Cancel",
+    "done": "Done",
+    "createStudent": "Create student",
+    "modal": {
+      "createdTitle": "Student created",
+      "createdDescription": "A password has been generated. Share it securely — it will not be shown again.",
+      "enrolTitle": "Enrol a new student",
+      "enrolDescription": "Create the user account and the student profile in one step. A password will be generated automatically."
+    },
+    "form": {
+      "identitySection": {
+        "title": "Identity",
+        "description": "How the student will be addressed and signed in."
+      },
+      "fullName": "Full name",
+      "fullNamePlaceholder": "e.g. Alex Johnson",
+      "email": "Email",
+      "emailPlaceholder": "alex@school.tld",
+      "emailHint": "Used to sign in. Must be unique.",
+      "academicSection": {
+        "title": "Academic record",
+        "description": "Used to identify the student inside the institution."
+      },
+      "studentNumber": "Student number",
+      "studentNumberHint": "Internal identifier shown on transcripts and badges.",
+      "enrollmentYear": "Enrollment year",
+      "enrollmentYearHint": "Academic year the student joined. Optional.",
+      "passwordNote": "A strong password will be generated automatically and revealed once after creation."
+    }
+  },
+  "studentDetail": {
+    "title": "Student",
+    "notFound": "Not found.",
+    "backToStudents": "Back to students",
+    "allStudents": "All students",
+    "allAcademicYears": "All academic years",
+    "disabled": "disabled",
+    "classOf": "class of {year}",
+    "cancel": "Cancel",
+    "tabs": {
+      "overview": "Overview",
+      "enrollments": "Enrollments",
+      "grades": "Grades"
+    },
+    "overview": {
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "birthDate": "Birth date",
+      "studentNumber": "Student #",
+      "enrollmentYear": "Enrollment year",
+      "status": "Status",
+      "avatar": "Avatar",
+      "avatarHint": "Profile picture.",
+      "guardianName": "Guardian name",
+      "guardianPhone": "Guardian phone",
+      "accountActive": "Account is active (can sign in)",
+      "saving": "Saving",
+      "saveChanges": "Save changes",
+      "saved": "Saved."
+    },
+    "enrollments": {
+      "title": "Course enrollments",
+      "subtitle": "Courses this student is registered to, per academic year.",
+      "add": "Add enrollment",
+      "addTitle": "Add enrollment",
+      "noneForYear": "No enrollments for the selected year.",
+      "noneYet": "No enrollments yet.",
+      "academicYear": "Academic year {year}",
+      "gradeCount": "{n, plural, one {# grade} other {# grades}}",
+      "avg": "avg {value}/100",
+      "remove": "Remove enrollment",
+      "removeTitle": "Remove enrollment",
+      "removeMessage": "Remove this enrollment? Linked grades will be deleted as well.",
+      "form": {
+        "course": "Course *",
+        "selectCourse": "Select a course…",
+        "teacher": "Teacher",
+        "unassigned": "— Unassigned —",
+        "academicYear": "Academic year",
+        "semester": "Semester",
+        "fullYear": "Full year"
+      }
+    },
+    "grades": {
+      "overallAverage": "Overall average",
+      "overallAverageHint": "Across all evaluations in the selected scope.",
+      "evaluation": "Evaluation",
+      "noEvaluations": "No evaluations yet for this course.",
+      "avgInline": "· avg {value}/100",
+      "noEnrollments": "No enrollments for the selected year — enroll the student in a course first.",
+      "editEvaluation": "Edit evaluation",
+      "newEvaluation": "New evaluation",
+      "newEvaluationWithCode": "New evaluation — {code}",
+      "save": "Save",
+      "add": "Add",
+      "deleteTitle": "Delete grade",
+      "deleteMessage": "Delete this grade?",
+      "delete": "Delete",
+      "form": {
+        "assessment": "Assessment",
+        "assessmentPlaceholder": "midterm, quiz 1, final…",
+        "score": "Score",
+        "outOf": "Out of",
+        "comment": "Comment"
+      },
+      "edit": "Edit"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "active": "Active",
+      "graduated": "Graduated",
+      "suspended": "Suspended",
+      "dropped": "Dropped"
+    }
+  },
+  "teachers": {
+    "title": "Teachers",
+    "newTeacher": "New teacher",
+    "empty": "No teachers yet.",
+    "columns": {
+      "teacher": "Teacher",
+      "staffNumber": "Staff #",
+      "title": "Title"
+    },
+    "status": {
+      "active": "active",
+      "disabled": "disabled"
+    },
+    "cancel": "Cancel",
+    "done": "Done",
+    "createTeacher": "Create teacher",
+    "passwordRevealLabel": "Shown only once. Copy and share it with the teacher now — it cannot be recovered later.",
+    "modal": {
+      "createdTitle": "Teacher created",
+      "createdDescription": "A password has been generated. Share it securely — it will not be shown again.",
+      "onboardTitle": "Onboard a new teacher",
+      "onboardDescription": "Create the user account and the teacher profile in one step. A password will be generated automatically."
+    },
+    "form": {
+      "identitySection": {
+        "title": "Identity",
+        "description": "How the teacher will be addressed and signed in."
+      },
+      "fullName": "Full name",
+      "fullNamePlaceholder": "e.g. Marie Curie",
+      "email": "Email",
+      "emailPlaceholder": "name@school.tld",
+      "emailHint": "Used to sign in. Must be unique.",
+      "staffSection": {
+        "title": "Staff profile",
+        "description": "Optional metadata shown on the teacher's profile and in course assignments."
+      },
+      "staffNumber": "Staff number",
+      "staffNumberPlaceholder": "e.g. STF-014",
+      "staffNumberHint": "Internal identifier. Leave blank if unused.",
+      "titleLabel": "Title",
+      "titlePlaceholder": "e.g. Mr., Dr., Prof.",
+      "titleHint": "Honorific shown before the name.",
+      "passwordNote": "A strong password will be generated automatically and revealed once after creation."
+    }
+  },
+  "users": {
+    "title": "Users",
+    "newUser": "New user",
+    "empty": "No users yet — create one.",
+    "columns": {
+      "user": "User",
+      "roles": "Roles",
+      "status": "Status",
+      "created": "Created"
+    },
+    "status": {
+      "active": "active",
+      "disabled": "disabled"
+    },
+    "editRolesTitle": "Edit roles",
+    "rolesButton": "Roles",
+    "regeneratePasswordTitle": "Regenerate password",
+    "resetButton": "Reset",
+    "cancel": "Cancel",
+    "done": "Done",
+    "failed": "Failed",
+    "rolesUpdateFailed": "Failed to update roles",
+    "roles": {
+      "admin": {
+        "label": "Admin",
+        "hint": "Full administrative access (settings, users, billing)."
+      },
+      "manager": {
+        "label": "Manager",
+        "hint": "Can manage students, teachers, courses, enrollments."
+      },
+      "teacher": {
+        "label": "Teacher",
+        "hint": "Can grade students and upload syllabus/materials for assigned courses."
+      },
+      "student": {
+        "label": "Student",
+        "hint": "Can view enrollments, grades, and request enrollments."
+      }
+    },
+    "regenerateConfirm": {
+      "title": "Regenerate password?",
+      "message": "Generate a new password for {name} ({email})? All their active sessions will be revoked.",
+      "confirmLabel": "Regenerate"
+    },
+    "createModal": {
+      "title": "Create a new user",
+      "description": "Provision an account and assign the right role. Additional roles can be stacked from the user row afterwards.",
+      "submit": "Create user",
+      "identitySection": {
+        "title": "Identity",
+        "description": "How the user will be addressed and signed in."
+      },
+      "fullName": "Full name",
+      "fullNamePlaceholder": "e.g. Jane Doe",
+      "fullNameHint": "Displayed across the platform.",
+      "email": "Email",
+      "emailPlaceholder": "name@institution.tld",
+      "emailHint": "Used as the sign-in identifier. Must be unique.",
+      "passwordSection": {
+        "title": "Initial password",
+        "description": "Share this with the user out-of-band. They can request a reset later from /forgot-password."
+      },
+      "password": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "passwordHint": "Minimum 8 characters. Use a strong, unique password — the user can change it later.",
+      "roleSection": {
+        "title": "Primary role",
+        "description": "Drives where the user lands after sign-in and the API privileges they hold by default."
+      },
+      "roleTip": "Tip: you can grant additional roles (e.g. give a Teacher the Manager privileges) from the user's row after creation."
+    },
+    "rolesModal": {
+      "title": "Manage roles",
+      "titleWithName": "Manage roles — {name}",
+      "description": "Set the primary role (controls landing page) and stack additional API-only privileges.",
+      "save": "Save roles",
+      "primaryRole": {
+        "title": "Primary role",
+        "description": "Determines where the user lands after sign-in and which UI scope they see."
+      },
+      "additionalRoles": {
+        "title": "Additional granted roles",
+        "description": "Stack roles to grant extra privileges without changing the landing page (e.g. a Teacher with Manager rights)."
+      }
+    },
+    "regenModal": {
+      "title": "Password regenerated",
+      "message": "A new password has been generated for <strong>{name}</strong>. Share it securely — it will not be shown again."
+    }
+  }
+}

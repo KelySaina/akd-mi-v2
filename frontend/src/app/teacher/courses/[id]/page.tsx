@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { ArrowLeft, BookOpen, Plus, Pencil, Trash2, Loader2, Award, TrendingUp, Users as UsersIcon } from 'lucide-react';
 import { Topbar } from '@/components/Topbar';
 import { Avatar, Badge } from '@/components/DataTable';
@@ -34,6 +35,7 @@ export default function TeacherCoursePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [yearFilter, setYearFilter] = useState<string>('all');
+  const t = useTranslations('teacher');
 
   // Modal state
   const [modal, setModal] = useState<{ enrollment: Enrollment; grade?: Grade } | null>(null);
@@ -74,7 +76,7 @@ export default function TeacherCoursePage() {
   const overall = computeAvg(allGrades);
 
   async function deleteGrade(g: Grade) {
-    const ok = await dialog.confirm({ title: 'Delete evaluation', message: 'Delete this evaluation?', tone: 'danger', confirmLabel: 'Delete' });
+    const ok = await dialog.confirm({ title: t('courseDetail.deleteEvaluationTitle'), message: t('courseDetail.deleteEvaluationMessage'), tone: 'danger', confirmLabel: t('courseDetail.deleteConfirmLabel') });
     if (!ok) return;
     setError(null);
     try { await api.delete(`/grades/${g.id}`); await load(); }
@@ -84,7 +86,7 @@ export default function TeacherCoursePage() {
   if (loading) {
     return (
       <>
-        <Topbar title="Course" />
+        <Topbar title={t('courseDetail.title')} />
         <main className="p-6"><div className="max-w-5xl mx-auto h-64 rounded-2xl shimmer" /></main>
       </>
     );
@@ -92,10 +94,10 @@ export default function TeacherCoursePage() {
   if (!course) {
     return (
       <>
-        <Topbar title="Course" />
+        <Topbar title={t('courseDetail.title')} />
         <main className="p-6 max-w-5xl mx-auto">
-          <div className="text-sm text-rose-700">{error ?? 'Course not found.'}</div>
-          <Link href="/teacher/courses" className="mt-3 inline-flex items-center gap-1 text-brand-700 hover:underline"><ArrowLeft className="size-4" /> Back</Link>
+          <div className="text-sm text-rose-700">{error ?? t('courseDetail.courseNotFound')}</div>
+          <Link href="/teacher/courses" className="mt-3 inline-flex items-center gap-1 text-brand-700 hover:underline"><ArrowLeft className="size-4" /> {t('courseDetail.back')}</Link>
         </main>
       </>
     );
@@ -103,10 +105,10 @@ export default function TeacherCoursePage() {
 
   return (
     <>
-      <Topbar title="Course" />
+      <Topbar title={t('courseDetail.title')} />
       <main className="p-4 lg:p-6 max-w-6xl w-full mx-auto space-y-4">
         <Link href="/teacher/courses" className="inline-flex items-center gap-1 text-sm text-ink-500 dark:text-ink-400 hover:text-amber-700 dark:hover:text-amber-300">
-          <ArrowLeft className="size-4" /> All my courses
+          <ArrowLeft className="size-4" /> {t('courseDetail.allMyCourses')}
         </Link>
 
         {/* Hero */}
@@ -117,7 +119,7 @@ export default function TeacherCoursePage() {
               <BookOpen className="size-6" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-xs uppercase tracking-wider text-white/70"><code>{course.code}</code> · {course.credits} credit{course.credits !== 1 ? 's' : ''}</div>
+              <div className="text-xs uppercase tracking-wider text-white/70"><code>{course.code}</code> · {t('courseDetail.creditCount', { n: course.credits })}</div>
               <h2 className="text-xl font-bold truncate">{course.title}</h2>
               {course.description && <p className="text-white/85 text-sm mt-0.5 truncate">{course.description}</p>}
             </div>
@@ -131,15 +133,15 @@ export default function TeacherCoursePage() {
             onChange={(e) => setYearFilter(e.target.value)}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
           >
-            <option value="all">All academic years</option>
+            <option value="all">{t('courseDetail.allAcademicYears')}</option>
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
           <div className="text-sm text-ink-500 dark:text-ink-400 inline-flex items-center gap-1">
-            <UsersIcon className="size-3.5" /> {visible.length} student{visible.length !== 1 ? 's' : ''}
+            <UsersIcon className="size-3.5" /> {t('courseDetail.studentCount', { n: visible.length })}
           </div>
           {overall !== null && (
             <div className="text-sm text-amber-700 dark:text-amber-300 font-medium inline-flex items-center gap-1 ml-auto">
-              <TrendingUp className="size-3.5" /> Class average: {overall.toFixed(1)}/100
+              <TrendingUp className="size-3.5" /> {t('courseDetail.classAverage', { value: overall.toFixed(1) })}
             </div>
           )}
         </div>
@@ -150,14 +152,14 @@ export default function TeacherCoursePage() {
 
         {/* Materials */}
         <div className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl p-4">
-          <h3 className="text-sm font-semibold mb-3">Course materials</h3>
+          <h3 className="text-sm font-semibold mb-3">{t('courseDetail.courseMaterials')}</h3>
           <CourseMediaManager courseId={courseId} />
         </div>
 
         {/* Roster */}
         {visible.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 p-12 text-center text-sm text-ink-500 dark:text-ink-400">
-            No students enrolled in this course {yearFilter !== 'all' ? `for ${yearFilter}.` : '.'}
+            {t('courseDetail.noStudentsEnrolled', { hasYear: yearFilter !== 'all' ? 'yes' : 'other', year: yearFilter })}
           </div>
         ) : (
           <div className="space-y-3">
@@ -183,12 +185,12 @@ export default function TeacherCoursePage() {
                         <div className="text-[11px] text-ink-400">average</div>
                       </div>
                     )}
-                    <Button onClick={() => setModal({ enrollment: e })}><Plus className="size-4" /> Evaluation</Button>
+                    <Button onClick={() => setModal({ enrollment: e })}><Plus className="size-4" /> {t('courseDetail.evaluation')}</Button>
                   </div>
 
                   {gs.length === 0 ? (
                     <div className="rounded-lg border border-dashed border-ink-200 dark:border-ink-700 p-4 text-center text-xs text-ink-500 dark:text-ink-400">
-                      <Award className="size-4 inline-block mr-1" /> No evaluations recorded for this student yet.
+                      <Award className="size-4 inline-block mr-1" /> {t('courseDetail.noEvaluationsForStudent')}
                     </div>
                   ) : (
                     <ul className="divide-y divide-ink-100 dark:divide-ink-800">
@@ -207,8 +209,8 @@ export default function TeacherCoursePage() {
                               <div className="text-[11px]">{pct.toFixed(0)}%</div>
                             </div>
                             <div className="flex items-center gap-1">
-                              <button onClick={() => setModal({ enrollment: e, grade: g })} className="size-8 grid place-items-center rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500" title="Edit"><Pencil className="size-4" /></button>
-                              <button onClick={() => deleteGrade(g)} className="size-8 grid place-items-center rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600" title="Delete"><Trash2 className="size-4" /></button>
+                              <button onClick={() => setModal({ enrollment: e, grade: g })} className="size-8 grid place-items-center rounded-md hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500" title={t('courseDetail.edit')}><Pencil className="size-4" /></button>
+                              <button onClick={() => deleteGrade(g)} className="size-8 grid place-items-center rounded-md hover:bg-rose-50 dark:hover:bg-rose-500/10 text-rose-600" title={t('courseDetail.delete')}><Trash2 className="size-4" /></button>
                             </div>
                           </li>
                         );
@@ -247,6 +249,7 @@ function GradeModal({
   const isEdit = !!grade;
   const [form, setForm] = useState({ assessment: '', score: '', maxScore: '100', comment: '' });
   const [busy, setBusy] = useState(false);
+  const t = useTranslations('teacher');
 
   useEffect(() => {
     if (!open) return;
@@ -275,24 +278,24 @@ function GradeModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={grade ? 'Edit evaluation' : (enrollment ? `New evaluation — ${enrollment.student.user.name}` : 'New evaluation')}
+      title={grade ? t('courseDetail.editEvaluation') : (enrollment ? t('courseDetail.newEvaluationFor', { name: enrollment.student.user.name }) : t('courseDetail.newEvaluation'))}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose}>{t('courseDetail.cancel')}</Button>
           <Button onClick={() => (document.getElementById('grade-form') as HTMLFormElement)?.requestSubmit()} disabled={busy}>
-            {busy ? <Loader2 className="size-4 animate-spin" /> : grade ? 'Save' : 'Add'}
+            {busy ? <Loader2 className="size-4 animate-spin" /> : grade ? t('courseDetail.save') : t('courseDetail.add')}
           </Button>
         </>
       }
     >
       <form id="grade-form" onSubmit={submit} className="space-y-4">
-        <TextInput label="Assessment" value={form.assessment} onChange={(v) => setForm({ ...form, assessment: v })} required placeholder="midterm, quiz 1, final…" />
+        <TextInput label={t('courseDetail.assessmentLabel')} value={form.assessment} onChange={(v) => setForm({ ...form, assessment: v })} required placeholder={t('courseDetail.assessmentPlaceholder')} />
         <div className="grid grid-cols-2 gap-3">
-          <TextInput label="Score" type="number" value={form.score} onChange={(v) => setForm({ ...form, score: v })} required />
-          <TextInput label="Out of" type="number" value={form.maxScore} onChange={(v) => setForm({ ...form, maxScore: v })} required />
+          <TextInput label={t('courseDetail.scoreLabel')} type="number" value={form.score} onChange={(v) => setForm({ ...form, score: v })} required />
+          <TextInput label={t('courseDetail.outOfLabel')} type="number" value={form.maxScore} onChange={(v) => setForm({ ...form, maxScore: v })} required />
         </div>
         <label className="block">
-          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Comment</span>
+          <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('courseDetail.commentLabel')}</span>
           <textarea
             rows={3}
             value={form.comment}

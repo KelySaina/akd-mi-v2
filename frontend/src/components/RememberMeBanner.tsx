@@ -11,12 +11,14 @@
  */
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { ShieldCheck, X } from 'lucide-react';
 import { isRemembered, rememberCurrentSession } from '@/lib/auth';
 
 const DISMISS_KEY = 'akdmi:remember-banner-dismissed';
 
 export function RememberMeBanner() {
+    const t = useTranslations('shared');
     // Render nothing on the server / first client paint to avoid a hydration
     // mismatch — we only know the storage state once mounted.
     const [show, setShow] = useState(false);
@@ -46,18 +48,18 @@ export function RememberMeBanner() {
             <div className="max-w-7xl mx-auto px-4 py-2 flex items-center gap-3 text-sm">
                 <ShieldCheck className="size-4 shrink-0" />
                 <span className="flex-1 min-w-0 truncate">
-                    You’re signed in for this session only. Want to stay signed in on this device?
+                    {t('rememberMeBanner.message')}
                 </span>
                 <button
                     onClick={rememberNow}
                     className="shrink-0 px-3 py-1 rounded-md bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition"
                 >
-                    Remember me
+                    {t('rememberMeBanner.rememberMe')}
                 </button>
                 <button
                     onClick={dismiss}
                     className="shrink-0 p-1 rounded-md hover:bg-amber-100 dark:hover:bg-amber-900/60"
-                    aria-label="Dismiss"
+                    aria-label={t('rememberMeBanner.dismiss')}
                 >
                     <X className="size-4" />
                 </button>

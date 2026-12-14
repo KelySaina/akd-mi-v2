@@ -3,6 +3,7 @@ import { resolvePublicUrl } from '@/lib/public-url';
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Search, MapPin, ExternalLink, Building2, Globe2, Sparkles, X } from 'lucide-react';
 
 export type PublicInstance = {
@@ -26,6 +27,7 @@ export function DirectoryClient({
     instances: PublicInstance[];
     categories: CategoryItem[];
 }) {
+    const t = useTranslations('portal.directoryClient');
     const [q, setQ] = useState('');
     const [cat, setCat] = useState<string>('all');
     const [country, setCountry] = useState<string>('all');
@@ -75,17 +77,16 @@ export function DirectoryClient({
 
                 <div className="max-w-6xl mx-auto px-6 pt-16 pb-12 sm:pt-24 sm:pb-16">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 dark:bg-white/5 backdrop-blur border border-[var(--border)] text-xs font-medium muted">
-                        <Sparkles className="size-3.5 text-indigo-500" /> The AKD-MI institution directory
+                        <Sparkles className="size-3.5 text-indigo-500" /> {t('hero.badge')}
                     </div>
                     <h1 className="mt-5 text-4xl sm:text-6xl font-bold tracking-tight">
-                        Find your next{' '}
+                        {t('hero.titlePrefix')}{' '}
                         <span className="bg-clip-text text-transparent bg-gradient-to-br from-indigo-500 to-violet-500">
-                            institution
+                            {t('hero.titleHighlight')}
                         </span>
                     </h1>
                     <p className="mt-4 text-base sm:text-lg muted max-w-2xl">
-                        Browse and explore every school, training centre and university running on the
-                        AKD-MI platform.
+                        {t('hero.subtitle')}
                     </p>
 
                     {/* Search bar */}
@@ -96,7 +97,7 @@ export function DirectoryClient({
                                 type="text"
                                 value={q}
                                 onChange={(e) => setQ(e.target.value)}
-                                placeholder="Search by name, city, country…"
+                                placeholder={t('searchPlaceholder')}
                                 className="w-full h-14 pl-12 pr-12 rounded-2xl border border-[var(--border)] bg-[var(--panel)]/80 backdrop-blur text-[var(--ink)] text-base outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm"
                             />
                             {q && (
@@ -104,7 +105,7 @@ export function DirectoryClient({
                                     type="button"
                                     onClick={() => setQ('')}
                                     className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/10"
-                                    aria-label="Clear search"
+                                    aria-label={t('clearSearchAria')}
                                 >
                                     <X className="size-4 muted" />
                                 </button>
@@ -114,9 +115,9 @@ export function DirectoryClient({
 
                     {/* Stats */}
                     <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm">
-                        <Stat icon={<Building2 className="size-4" />} value={instances.length} label="institutions" />
-                        <Stat icon={<Globe2 className="size-4" />} value={countries.length} label="countries" />
-                        <Stat icon={<Sparkles className="size-4" />} value={categories.length} label="categories" />
+                        <Stat icon={<Building2 className="size-4" />} value={instances.length} label={t('stats.institutions')} />
+                        <Stat icon={<Globe2 className="size-4" />} value={countries.length} label={t('stats.countries')} />
+                        <Stat icon={<Sparkles className="size-4" />} value={categories.length} label={t('stats.categories')} />
                     </div>
                 </div>
             </section>
@@ -128,7 +129,7 @@ export function DirectoryClient({
                         <FilterPill
                             active={cat === 'all'}
                             onClick={() => setCat('all')}
-                            label="All categories"
+                            label={t('filters.allCategories')}
                         />
                         {categories.map((c) => (
                             <FilterPill
@@ -145,7 +146,7 @@ export function DirectoryClient({
                             onChange={(e) => setCountry(e.target.value)}
                             className="h-9 rounded-lg border border-[var(--border)] bg-[var(--panel)] text-sm px-3"
                         >
-                            <option value="all">All countries</option>
+                            <option value="all">{t('filters.allCountries')}</option>
                             {countries.map((c) => (
                                 <option key={c} value={c}>{c}</option>
                             ))}
@@ -156,7 +157,7 @@ export function DirectoryClient({
                                 onClick={clearFilters}
                                 className="text-xs muted hover:text-[var(--ink)] underline underline-offset-4"
                             >
-                                Reset
+                                {t('filters.reset')}
                             </button>
                         )}
                     </div>
@@ -168,8 +169,8 @@ export function DirectoryClient({
                 <div className="flex items-end justify-between mb-6">
                     <h2 className="text-lg font-semibold">
                         {filtered.length === instances.length
-                            ? `${instances.length} institution${instances.length === 1 ? '' : 's'}`
-                            : `${filtered.length} of ${instances.length} institution${instances.length === 1 ? '' : 's'}`}
+                            ? t('results.all', { count: instances.length })
+                            : t('results.filtered', { filtered: filtered.length, total: instances.length })}
                     </h2>
                 </div>
 
@@ -216,6 +217,7 @@ function FilterPill({ active, onClick, label }: { active: boolean; onClick: () =
 }
 
 function InstanceCard({ inst, categoryLabel }: { inst: PublicInstance; categoryLabel: string }) {
+    const t = useTranslations('portal.directoryClient');
     const location = [inst.city, inst.country].filter(Boolean).join(', ');
     const [resolvedUrl, setResolvedUrl] = useState<string | null>(inst.publicUrl ?? null);
     useEffect(() => { setResolvedUrl(resolvePublicUrl(inst.publicUrl)); }, [inst.publicUrl]);
@@ -257,7 +259,7 @@ function InstanceCard({ inst, categoryLabel }: { inst: PublicInstance; categoryL
                     <code className="text-xs muted">{inst.slug}</code>
                     {inst.publicUrl && (
                         <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-300 font-medium group-hover:gap-1.5 transition-all">
-                            Visit <ExternalLink className="size-3.5" />
+                            {t('visit')} <ExternalLink className="size-3.5" />
                         </span>
                     )}
                 </div>
@@ -276,16 +278,17 @@ function InstanceCard({ inst, categoryLabel }: { inst: PublicInstance; categoryL
 }
 
 function EmptyState({ hasFilters, onReset }: { hasFilters: boolean; onReset: () => void }) {
+    const t = useTranslations('portal.directoryClient');
     return (
         <div className="card p-12 text-center">
             <div className="mx-auto size-12 rounded-full bg-indigo-100 dark:bg-indigo-500/15 grid place-items-center text-indigo-600 dark:text-indigo-300 mb-4">
                 <Search className="size-5" />
             </div>
-            <h3 className="text-lg font-semibold">No institutions match your filters</h3>
+            <h3 className="text-lg font-semibold">{t('emptyState.title')}</h3>
             <p className="mt-1 muted text-sm">
                 {hasFilters
-                    ? 'Try a broader search or reset the filters.'
-                    : 'No published institutions yet. Check back soon.'}
+                    ? t('emptyState.withFilters')
+                    : t('emptyState.noFilters')}
             </p>
             {hasFilters && (
                 <button
@@ -293,7 +296,7 @@ function EmptyState({ hasFilters, onReset }: { hasFilters: boolean; onReset: () 
                     onClick={onReset}
                     className="mt-5 inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 text-white text-sm font-medium hover:brightness-110"
                 >
-                    Reset filters
+                    {t('emptyState.resetFilters')}
                 </button>
             )}
         </div>

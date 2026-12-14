@@ -1,0 +1,195 @@
+{
+  "accessCta": {
+    "mySpace": "Mon espace",
+    "signOut": "Se déconnecter",
+    "applyNow": "Candidater",
+    "signIn": "Se connecter",
+    "goToYourSpace": "Accéder à votre espace",
+    "beginYourJourney": "Commencez votre parcours"
+  },
+  "courseMediaManager": {
+    "detachDialog": {
+      "title": "Détacher le fichier",
+      "message": "Détacher « {name} » de ce cours ?\n(Le fichier reste dans la médiathèque.)",
+      "confirmLabel": "Détacher"
+    },
+    "uploading": "Envoi en cours…",
+    "uploadNew": "Importer un fichier",
+    "pickFromLibrary": "Choisir dans la médiathèque",
+    "storageHint": "Les fichiers sont stockés dans la médiathèque de l'établissement et peuvent être rattachés à plusieurs cours.",
+    "empty": "Aucune pièce jointe pour le moment.",
+    "detachAria": "Détacher",
+    "detachTitle": "Détacher (reste dans la médiathèque)",
+    "pickerTitle": "Rattacher depuis la médiathèque"
+  },
+  "dataTable": {
+    "empty": "Rien à afficher pour le moment."
+  },
+  "dialogProvider": {
+    "close": "Fermer",
+    "confirmLabelDefault": "Confirmer",
+    "deleteLabelDefault": "Supprimer",
+    "okLabelDefault": "OK",
+    "cancelLabelDefault": "Annuler",
+    "titleConfirmDanger": "Confirmer la suppression",
+    "titleConfirmDefault": "Êtes-vous sûr ?",
+    "titleNotice": "Information"
+  },
+  "mediaPicker": {
+    "selectDefaultTitle": "Sélectionner un média",
+    "cancel": "Annuler",
+    "useSelected": "Utiliser la sélection",
+    "useCount": "Utiliser ({count})",
+    "searchPlaceholder": "Rechercher…",
+    "allKinds": "Tous les types",
+    "upload": "Importer",
+    "emptyLibrary": "Votre médiathèque est vide. Importez un fichier pour commencer.",
+    "urlOrPickPlaceholder": "https://… ou choisir dans la médiathèque",
+    "chooseFromLibrary": "Choisir dans la médiathèque",
+    "clear": "Effacer",
+    "selectFieldTitle": "Sélectionner {label}",
+    "copyUrl": "Copier l'URL",
+    "copied": "Copié"
+  },
+  "messagesView": {
+    "defaultTitle": "Messages",
+    "searchPlaceholder": "Rechercher une conversation",
+    "newConversation": "Nouvelle conversation",
+    "loading": "Chargement…",
+    "noMatches": "Aucun résultat.",
+    "noConversationsYet": "Aucune conversation pour le moment. Démarrez-en une avec le bouton +.",
+    "noMessagesYetPreview": "Aucun message pour le moment",
+    "selectConversation": "Sélectionnez une conversation",
+    "info": "Infos",
+    "back": "Retour",
+    "noMessagesYet": "Aucun message pour le moment — dites bonjour.",
+    "loadOlder": "Charger les messages précédents",
+    "writeMessage": "Écrire un message…",
+    "send": "Envoyer",
+    "sendErrorDefault": "Échec de l'envoi. Veuillez réessayer.",
+    "sendErrorPrefix": "Échec de l'envoi : {error}",
+    "dismiss": "Ignorer",
+    "deleteMessageConfirm": "Supprimer ce message ?",
+    "deleteMessage": "Supprimer",
+    "edited": "modifié",
+    "attachment": "Pièce jointe",
+    "group": "Groupe",
+    "members": "{count} membres",
+    "direct": "Direct",
+    "you": "vous",
+    "newConversationModal": {
+      "title": "Nouvelle conversation",
+      "directTab": "Direct",
+      "groupTab": "Groupe",
+      "groupNamePlaceholder": "Nom du groupe (facultatif)",
+      "searchPeoplePlaceholder": "Rechercher des personnes…",
+      "noPeopleFound": "Aucune personne trouvée.",
+      "createErrorDefault": "Échec de la création",
+      "cancel": "Annuler",
+      "creating": "Création…",
+      "startConversation": "Démarrer la conversation"
+    },
+    "infoDrawer": {
+      "title": "Infos sur la conversation",
+      "groupNameLabel": "Nom du groupe",
+      "save": "Enregistrer",
+      "membersCount": "Membres ({count})",
+      "leaveConfirm": "Quitter cette conversation ?",
+      "leave": "Quitter la conversation"
+    }
+  },
+  "messengerWidget": {
+    "openMessages": "Ouvrir les messages",
+    "title": "Messages",
+    "openFullView": "Ouvrir la vue complète",
+    "close": "Fermer",
+    "searchPlaceholder": "Rechercher",
+    "loading": "Chargement…",
+    "noMatches": "Aucun résultat.",
+    "noConversationsYet": "Aucune conversation pour le moment.",
+    "startConversation": "Démarrer une conversation →",
+    "noMessagesYetPreview": "Aucun message pour le moment"
+  },
+  "mobileSidebarShell": {
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "navigation": "Navigation"
+  },
+  "passwordReveal": {
+    "defaultLabel": "Affiché une seule fois. Copiez-le et partagez-le maintenant — il ne pourra plus être récupéré ensuite.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "hint": "Cliquez sur le mot de passe pour le sélectionner, ou utilisez le bouton Copier."
+  },
+  "rememberMeBanner": {
+    "message": "Vous êtes connecté pour cette session uniquement. Souhaitez-vous rester connecté sur cet appareil ?",
+    "rememberMe": "Se souvenir de moi",
+    "dismiss": "Ignorer"
+  },
+  "roleSidebar": {
+    "signOut": "Se déconnecter",
+    "guest": "Invité"
+  },
+  "selfProfile": {
+    "defaultTitle": "Profil",
+    "accountInfoTitle": "Informations du compte",
+    "accountInfoHint": "Ces informations apparaissent sur votre tableau de bord et dans les listes partagées.",
+    "fullName": "Nom complet",
+    "phone": "Téléphone",
+    "emailReadonly": "E-mail (lecture seule — demandez à un administrateur de le modifier)",
+    "avatar": "Avatar",
+    "avatarHint": "Les images carrées sont préférables.",
+    "saving": "Enregistrement",
+    "saveChanges": "Enregistrer les modifications",
+    "changePassword": "Modifier le mot de passe",
+    "saved": "Enregistré.",
+    "update": "Mettre à jour",
+    "cancel": "Annuler",
+    "passwordUpdated": "Mot de passe mis à jour. ✓",
+    "currentPassword": "Mot de passe actuel",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordPlaceholder": "Au moins 8 caractères",
+    "confirmNewPassword": "Confirmer le nouveau mot de passe",
+    "errorMinLength": "Le mot de passe doit contenir au moins 8 caractères.",
+    "errorMismatch": "La confirmation ne correspond pas."
+  },
+  "sidebar": {
+    "adminConsole": "Console d'administration",
+    "groups": {
+      "overview": "Aperçu",
+      "people": "Personnes",
+      "academics": "Scolarité",
+      "resources": "Ressources",
+      "operations": "Opérations",
+      "configuration": "Configuration"
+    },
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "users": "Utilisateurs",
+      "students": "Étudiants",
+      "teachers": "Enseignants",
+      "courses": "Cours",
+      "enrollments": "Inscriptions",
+      "schedule": "Emploi du temps",
+      "media": "Médias",
+      "activity": "Activité",
+      "requests": "Demandes",
+      "messages": "Messages",
+      "reports": "Rapports",
+      "modules": "Modules",
+      "settings": "Paramètres"
+    },
+    "signOut": "Se déconnecter"
+  },
+  "topbar": {
+    "searchPlaceholder": "Rechercher…",
+    "notifications": "Notifications",
+    "refresh": "Actualiser",
+    "allCaughtUp": "Vous êtes à jour.",
+    "messages": "Messages"
+  },
+  "ui": {
+    "close": "Fermer",
+    "required": "Obligatoire"
+  }
+}

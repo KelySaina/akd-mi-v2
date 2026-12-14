@@ -3,18 +3,21 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Menu, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 
 type Props = { hasGallery: boolean };
 
-const LINKS: { href: string; label: string; key: 'about' | 'contact' | 'gallery' }[] = [
-    { href: '#about',   label: 'About',   key: 'about' },
-    { href: '#contact', label: 'Contact', key: 'contact' },
-    { href: '#gallery', label: 'Gallery', key: 'gallery' },
-];
-
 export default function LandingNav({ hasGallery }: Props) {
+    const t = useTranslations('landing');
     const [open, setOpen] = useState(false);
     const [mounted, setMounted] = useState(false);
+
+    const LINKS: { href: string; label: string; key: 'about' | 'contact' | 'gallery' }[] = [
+        { href: '#about',   label: t('nav.about'),   key: 'about' },
+        { href: '#contact', label: t('nav.contact'), key: 'contact' },
+        { href: '#gallery', label: t('nav.gallery'), key: 'gallery' },
+    ];
 
     useEffect(() => { setMounted(true); }, []);
 
@@ -51,6 +54,7 @@ export default function LandingNav({ hasGallery }: Props) {
                 {links.map((l) => (
                     <a key={l.key} href={l.href} className="hover:text-white transition">{l.label}</a>
                 ))}
+                <LocaleSwitcher />
             </nav>
 
             {/* mobile toggle */}
@@ -58,7 +62,7 @@ export default function LandingNav({ hasGallery }: Props) {
                 type="button"
                 onClick={() => setOpen(true)}
                 className="lg:hidden inline-flex items-center justify-center size-10 rounded-lg bg-white/15 border border-white/25 text-white hover:bg-white/25 active:scale-95 transition shadow-lg"
-                aria-label="Open menu"
+                aria-label={t('nav.openMenu')}
                 aria-expanded={open}
                 aria-controls="landing-mobile-menu"
             >
@@ -80,12 +84,12 @@ export default function LandingNav({ hasGallery }: Props) {
                         className="absolute top-0 inset-x-0 max-h-[90vh] overflow-y-auto bg-white dark:bg-ink-900 border-b border-ink-200 dark:border-ink-800 shadow-2xl flex flex-col text-ink-900 dark:text-ink-100 animate-[slideDown_180ms_ease-out]"
                     >
                         <div className="flex items-center justify-between px-4 py-3 border-b border-ink-200 dark:border-ink-800">
-                            <span className="text-xs uppercase tracking-wider text-ink-500 dark:text-ink-400">Menu</span>
+                            <span className="text-xs uppercase tracking-wider text-ink-500 dark:text-ink-400">{t('nav.menu')}</span>
                             <button
                                 type="button"
                                 onClick={() => setOpen(false)}
                                 className="inline-flex items-center justify-center size-9 rounded-lg hover:bg-ink-100 dark:hover:bg-ink-800 text-ink-500 dark:text-ink-400 transition"
-                                aria-label="Close menu"
+                                aria-label={t('nav.closeMenu')}
                             >
                                 <X className="size-5" />
                             </button>
@@ -101,6 +105,9 @@ export default function LandingNav({ hasGallery }: Props) {
                                     {l.label}
                                 </a>
                             ))}
+                            <div className="px-4 py-2">
+                                <LocaleSwitcher />
+                            </div>
                         </nav>
                     </div>
                 </div>,

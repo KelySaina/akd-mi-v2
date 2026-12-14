@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     CalendarDays, ArrowRight,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -22,7 +23,8 @@ function icon(type: string) {
  * Modern: light, airy, image-forward. Full-width cover banner + centered hero text below.
  * Light background; uses the standard ink palette for readability.
  */
-export default function ModernLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function ModernLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-ink-50 dark:bg-ink-950 text-ink-900 dark:text-ink-100">
             {/* nav */}
@@ -69,7 +71,7 @@ export default function ModernLanding({ inst, name, category, primaryAddress, ga
                 </h1>
                 <div className="mt-2 sm:mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-ink-900/90 text-xs sm:text-sm font-medium text-ink-700 dark:text-ink-200 backdrop-blur">
                     <CalendarDays className="size-3.5" />
-                    {inst?.foundedYear ? `Founded ${inst.foundedYear}` : category}
+                    {inst?.foundedYear ? t('modern.hero.founded', { year: inst.foundedYear }) : category}
                 </div>
                 {inst?.description && (
                     <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-ink-700 dark:text-ink-300 max-w-2xl mx-auto leading-relaxed">
@@ -80,7 +82,7 @@ export default function ModernLanding({ inst, name, category, primaryAddress, ga
                     <AccessCTA variant="hero" />
                     {inst?.description && (
                         <a href="#about" className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-white dark:bg-ink-800 border border-ink-200 dark:border-ink-700 font-medium hover:bg-ink-100 dark:hover:bg-ink-700 transition text-sm sm:text-base shadow-sm">
-                            Learn more <ArrowRight className="size-4" />
+                            {t('modern.hero.learnMore')} <ArrowRight className="size-4" />
                         </a>
                     )}
                 </div>
@@ -89,20 +91,20 @@ export default function ModernLanding({ inst, name, category, primaryAddress, ga
             {/* Facts */}
             <section className="mt-10 sm:mt-14 md:mt-20 px-4 sm:px-6 md:px-10 lg:px-12 max-w-6xl mx-auto">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                    <Stat icon={CalendarDays} label="Founded" value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
-                    <Stat icon={GraduationCap} label="Type" value={category} />
-                    <Stat icon={MapPin} label="City" value={primaryAddress?.city ?? '—'} />
-                    <Stat icon={Globe} label="Country" value={primaryAddress?.country ?? '—'} />
+                    <Stat icon={CalendarDays} label={t('modern.facts.founded')} value={inst?.foundedYear ? String(inst.foundedYear) : '—'} />
+                    <Stat icon={GraduationCap} label={t('modern.facts.type')} value={category} />
+                    <Stat icon={MapPin} label={t('modern.facts.city')} value={primaryAddress?.city ?? '—'} />
+                    <Stat icon={Globe} label={t('modern.facts.country')} value={primaryAddress?.country ?? '—'} />
                 </div>
             </section>
 
             {/* About */}
             {inst?.description && (
                 <section id="about" className="mt-12 sm:mt-16 md:mt-20 px-4 sm:px-6 md:px-10 lg:px-12 max-w-4xl mx-auto">
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 tracking-tight">About {name}</h2>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 tracking-tight">{t('modern.about.heading', { name })}</h2>
                     <p className="text-ink-700 dark:text-ink-300 leading-relaxed text-base sm:text-lg whitespace-pre-line">{inst.description}</p>
                     {inst.legalName && inst.legalName !== inst.name && (
-                        <p className="mt-4 sm:mt-6 text-xs sm:text-sm text-ink-500">Legal name: {inst.legalName}</p>
+                        <p className="mt-4 sm:mt-6 text-xs sm:text-sm text-ink-500">{t('modern.about.legalName', { legalName: inst.legalName })}</p>
                     )}
                 </section>
             )}
@@ -110,7 +112,7 @@ export default function ModernLanding({ inst, name, category, primaryAddress, ga
             {/* Gallery */}
             {gallery.length > 0 && (
                 <section id="gallery" className="mt-12 sm:mt-16 md:mt-20 px-4 sm:px-6 md:px-10 lg:px-12 max-w-7xl mx-auto">
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 tracking-tight">Campus</h2>
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 tracking-tight">{t('modern.gallery.heading')}</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                         {gallery.map((m) => (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -122,12 +124,12 @@ export default function ModernLanding({ inst, name, category, primaryAddress, ga
 
             {/* Contact */}
             <section id="contact" className="mt-12 sm:mt-16 md:mt-20 px-4 sm:px-6 md:px-10 lg:px-12 max-w-6xl mx-auto pb-16 sm:pb-20 md:pb-24">
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 tracking-tight">Get in touch</h2>
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 sm:mb-8 tracking-tight">{t('modern.contact.heading')}</h2>
                 <div className="grid md:grid-cols-2 gap-3 sm:gap-4">
                     {(inst?.addresses ?? []).length > 0 ? (
                         <div className="rounded-2xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 p-5 sm:p-6 shadow-sm">
                             <div className="flex items-center gap-2 mb-3 sm:mb-4 text-ink-500 dark:text-ink-400">
-                                <MapPin className="size-4" /> <span className="uppercase tracking-wider text-xs">Addresses</span>
+                                <MapPin className="size-4" /> <span className="uppercase tracking-wider text-xs">{t('modern.contact.addresses')}</span>
                             </div>
                             <ul className="space-y-3 sm:space-y-4">
                                 {inst!.addresses.map((a) => (
@@ -142,13 +144,13 @@ export default function ModernLanding({ inst, name, category, primaryAddress, ga
                             </ul>
                         </div>
                     ) : (
-                        <EmptyCard icon={MapPin} text="No address published yet." />
+                        <EmptyCard icon={MapPin} text={t('modern.contact.noAddress')} />
                     )}
 
                     {(inst?.contacts ?? []).length > 0 ? (
                         <div className="rounded-2xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 p-5 sm:p-6 shadow-sm">
                             <div className="flex items-center gap-2 mb-3 sm:mb-4 text-ink-500 dark:text-ink-400">
-                                <Phone className="size-4" /> <span className="uppercase tracking-wider text-xs">Channels</span>
+                                <Phone className="size-4" /> <span className="uppercase tracking-wider text-xs">{t('modern.contact.channels')}</span>
                             </div>
                             <ul className="space-y-1">
                                 {inst!.contacts.map((c) => {
@@ -166,14 +168,14 @@ export default function ModernLanding({ inst, name, category, primaryAddress, ga
                             </ul>
                         </div>
                     ) : (
-                        <EmptyCard icon={Phone} text="No contact channels published yet." />
+                        <EmptyCard icon={Phone} text={t('modern.contact.noContact')} />
                     )}
                 </div>
             </section>
 
             <footer className="border-t border-ink-200 dark:border-ink-800 px-4 sm:px-6 md:px-10 lg:px-12 py-5 sm:py-6 text-xs sm:text-sm text-ink-500 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-2">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('modern.footer.poweredBy')}</span>
             </footer>
         </main>
     );

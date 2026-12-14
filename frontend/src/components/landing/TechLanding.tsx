@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Terminal, Code2, Cpu, Zap, ChevronRight,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -18,7 +19,8 @@ function icon(type: string) {
     return Globe;
 }
 
-export default function TechLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function TechLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     const slug = (inst?.slug ?? name).toLowerCase().replace(/\s+/g, '-');
     return (
         <main className="min-h-screen bg-[#0a0f1c] text-emerald-50 font-mono overflow-x-hidden">
@@ -70,7 +72,7 @@ export default function TechLanding({ inst, name, category, primaryAddress, gall
                         <div className="text-emerald-200/80 mb-4">{name}</div>
                         <div className="text-emerald-400">$ cat about.md</div>
                         <h1 className="mt-2 text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight text-emerald-50 leading-tight">
-                            Build the future.<br />
+                            {t('tech.hero.heading')}<br />
                             <span className="text-emerald-400">$ ./learn-by-doing</span>
                         </h1>
                         {inst?.description && (
@@ -82,7 +84,7 @@ export default function TechLanding({ inst, name, category, primaryAddress, gall
                         </div>
                         <div className="mt-6 text-emerald-500/60 flex items-center gap-2">
                             <span className="size-2 bg-emerald-400 animate-pulse rounded-full" />
-                            <span className="text-xs">_ awaiting input</span>
+                            <span className="text-xs">_ {t('tech.hero.awaitingInput')}</span>
                         </div>
                     </div>
                 </div>
@@ -91,10 +93,10 @@ export default function TechLanding({ inst, name, category, primaryAddress, gall
             {/* Stack */}
             <section className="px-5 md:px-10 pb-14 md:pb-20 max-w-6xl mx-auto">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <Stat icon={Code2} label="Practice" value="100%" hint="project-based" />
-                    <Stat icon={Cpu} label="Stack" value="Modern" hint="latest tooling" />
-                    <Stat icon={Zap} label="Velocity" value="Ship fast" hint="weekly demos" />
-                    <Stat icon={Terminal} label="Format" value={category} hint={primaryAddress?.city ?? '—'} />
+                    <Stat icon={Code2} label={t('tech.stats.practice.label')} value="100%" hint={t('tech.stats.practice.hint')} />
+                    <Stat icon={Cpu} label={t('tech.stats.stack.label')} value={t('tech.stats.stack.value')} hint={t('tech.stats.stack.hint')} />
+                    <Stat icon={Zap} label={t('tech.stats.velocity.label')} value={t('tech.stats.velocity.value')} hint={t('tech.stats.velocity.hint')} />
+                    <Stat icon={Terminal} label={t('tech.stats.format.label')} value={category} hint={primaryAddress?.city ?? '—'} />
                 </div>
             </section>
 
@@ -112,7 +114,7 @@ export default function TechLanding({ inst, name, category, primaryAddress, gall
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                                 <div className="absolute bottom-3 left-3 right-3 text-xs text-emerald-200/90 flex items-center gap-2">
                                     <ChevronRight className="size-3 text-emerald-400" />
-                                    {m.caption ?? 'track'}
+                                    {m.caption ?? t('tech.gallery.trackFallback')}
                                 </div>
                             </div>
                         ))}
@@ -138,7 +140,7 @@ export default function TechLanding({ inst, name, category, primaryAddress, gall
                 <div className="grid md:grid-cols-2 gap-4">
                     {(inst?.addresses ?? []).length > 0 && (
                         <div className="rounded-xl border border-emerald-500/20 bg-black/40 p-5">
-                            <div className="text-emerald-400 text-xs mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> addresses</div>
+                            <div className="text-emerald-400 text-xs mb-3 flex items-center gap-2"><MapPin className="size-3.5" /> {t('tech.contact.addressesLabel')}</div>
                             <ul className="space-y-3 text-sm">
                                 {inst!.addresses.map((a) => (
                                     <li key={a.id} className="text-emerald-100/90">
@@ -152,7 +154,7 @@ export default function TechLanding({ inst, name, category, primaryAddress, gall
                     )}
                     {(inst?.contacts ?? []).length > 0 && (
                         <div className="rounded-xl border border-emerald-500/20 bg-black/40 p-5">
-                            <div className="text-emerald-400 text-xs mb-3 flex items-center gap-2"><Phone className="size-3.5" /> channels</div>
+                            <div className="text-emerald-400 text-xs mb-3 flex items-center gap-2"><Phone className="size-3.5" /> {t('tech.contact.channelsLabel')}</div>
                             <ul className="space-y-1.5 text-sm">
                                 {inst!.contacts.map((c) => {
                                     const Icon = icon(c.type);
@@ -174,7 +176,7 @@ export default function TechLanding({ inst, name, category, primaryAddress, gall
 
             <footer className="border-t border-emerald-500/20 px-5 md:px-10 py-5 text-xs text-emerald-500/60 flex flex-col md:flex-row md:justify-between gap-2 max-w-6xl mx-auto">
                 <span>// © {new Date().getFullYear()} {name}</span>
-                <span>// powered by AKD-MI</span>
+                <span>// {t('tech.footer.poweredBy')}</span>
             </footer>
         </main>
     );

@@ -2,6 +2,7 @@ import {
     GraduationCap, MapPin, Phone, Mail, Globe, Facebook, Instagram, Twitter, Linkedin,
     Palette, Brush, Camera, Scissors as ScissorsIcon, ArrowUpRight,
 } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import AccessCTA from '@/components/AccessCTA';
 import LandingNav from '@/components/LandingNav';
 import { contactHref, type LandingProps } from './types';
@@ -18,7 +19,8 @@ function icon(type: string) {
     return Globe;
 }
 
-export default function ArtLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+export default async function ArtLanding({ inst, name, category, primaryAddress, gallery }: LandingProps) {
+    const t = await getTranslations('landing');
     return (
         <main className="min-h-screen bg-stone-50 text-stone-900 selection:bg-fuchsia-300/60">
             <header className="px-5 md:px-10 py-5 md:py-7 border-b border-stone-900">
@@ -48,12 +50,12 @@ export default function ArtLanding({ inst, name, category, primaryAddress, galle
             <section className="border-b border-stone-900">
                 <div className="max-w-7xl mx-auto px-5 md:px-10 py-10 md:py-16 grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
                     <div className="lg:col-span-7">
-                        <div className="text-xs md:text-sm uppercase tracking-[0.35em] text-stone-500 mb-6">Est. {inst?.foundedYear ?? '—'} · {primaryAddress?.city ?? 'Worldwide'}</div>
+                        <div className="text-xs md:text-sm uppercase tracking-[0.35em] text-stone-500 mb-6">{t('art.header.established', { year: inst?.foundedYear ?? '—' })} · {primaryAddress?.city ?? t('art.header.worldwide')}</div>
                         <h1 className="font-black uppercase tracking-tighter leading-[0.85] text-[clamp(3rem,12vw,10rem)]">
-                            Make.<br />Break.<br /><span className="text-fuchsia-600">Remake.</span>
+                            {t('art.hero.titleLine1')}<br />{t('art.hero.titleLine2')}<br /><span className="text-fuchsia-600">{t('art.hero.titleLine3')}</span>
                         </h1>
                         <p className="mt-8 text-lg md:text-2xl max-w-xl leading-snug">
-                            {inst?.description ?? `A space to learn, dissent, and craft. ${name} trains the next generation of makers.`}
+                            {inst?.description ?? t('art.hero.descriptionFallback', { name })}
                         </p>
                         <div className="mt-10 flex flex-wrap items-center gap-3">
                             <AccessCTA variant="hero" />
@@ -75,10 +77,10 @@ export default function ArtLanding({ inst, name, category, primaryAddress, galle
             {/* Disciplines */}
             <section className="border-b border-stone-900">
                 <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 divide-x divide-stone-900">
-                    <Disc icon={Palette} label="Fine Arts" />
-                    <Disc icon={Brush} label="Design" />
-                    <Disc icon={Camera} label="Photography" />
-                    <Disc icon={ScissorsIcon} label="Fashion" />
+                    <Disc icon={Palette} label={t('art.disciplines.fineArts')} />
+                    <Disc icon={Brush} label={t('art.disciplines.design')} />
+                    <Disc icon={Camera} label={t('art.disciplines.photography')} />
+                    <Disc icon={ScissorsIcon} label={t('art.disciplines.fashion')} />
                 </div>
             </section>
 
@@ -87,8 +89,8 @@ export default function ArtLanding({ inst, name, category, primaryAddress, galle
                 <section id="gallery" className="border-b border-stone-900">
                     <div className="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16">
                         <div className="flex items-end justify-between mb-8">
-                            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter">Works</h2>
-                            <span className="text-xs uppercase tracking-[0.3em] text-stone-500 hidden md:block">— student & faculty selection</span>
+                            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter">{t('art.gallery.heading')}</h2>
+                            <span className="text-xs uppercase tracking-[0.3em] text-stone-500 hidden md:block">— {t('art.gallery.subtitle')}</span>
                         </div>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4">
                             {gallery.map((m, i) => (
@@ -106,7 +108,7 @@ export default function ArtLanding({ inst, name, category, primaryAddress, galle
             {inst?.description && (
                 <section id="about" className="border-b border-stone-900">
                     <div className="max-w-5xl mx-auto px-5 md:px-10 py-14 md:py-20">
-                        <div className="text-xs uppercase tracking-[0.35em] text-fuchsia-600 mb-4">Manifesto</div>
+                        <div className="text-xs uppercase tracking-[0.35em] text-fuchsia-600 mb-4">{t('art.about.label')}</div>
                         <p className="text-2xl md:text-4xl leading-tight font-medium whitespace-pre-line">{inst.description}</p>
                     </div>
                 </section>
@@ -116,7 +118,7 @@ export default function ArtLanding({ inst, name, category, primaryAddress, galle
             <section id="contact" className="border-b border-stone-900">
                 <div className="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16 grid md:grid-cols-2 gap-10">
                     <div>
-                        <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-6">Visit</h2>
+                        <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-6">{t('art.contact.visitHeading')}</h2>
                         <ul className="space-y-4 text-base md:text-lg">
                             {(inst?.addresses ?? []).map((a) => (
                                 <li key={a.id} className="border-l-2 border-stone-900 pl-4">
@@ -128,7 +130,7 @@ export default function ArtLanding({ inst, name, category, primaryAddress, galle
                         </ul>
                     </div>
                     <div>
-                        <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-6">Reach out</h2>
+                        <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-6">{t('art.contact.reachOutHeading')}</h2>
                         <ul className="space-y-2">
                             {(inst?.contacts ?? []).map((c) => {
                                 const Icon = icon(c.type);
@@ -149,7 +151,7 @@ export default function ArtLanding({ inst, name, category, primaryAddress, galle
 
             <footer className="px-5 md:px-10 py-5 text-xs uppercase tracking-[0.3em] text-stone-500 max-w-7xl mx-auto flex flex-col md:flex-row md:justify-between gap-2">
                 <span>© {new Date().getFullYear()} {name}</span>
-                <span>Powered by AKD-MI</span>
+                <span>{t('art.footer.poweredBy')}</span>
             </footer>
         </main>
     );

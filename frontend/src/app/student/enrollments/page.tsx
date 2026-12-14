@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { BookOpen, Users as UsersIcon, ClipboardList } from 'lucide-react';
 import { Topbar } from '@/components/Topbar';
 import { Badge } from '@/components/DataTable';
@@ -8,6 +9,7 @@ import { useStudentMe, computeAvg } from '../useStudentMe';
 export default function StudentEnrollmentsPage() {
   const { me, loading, error } = useStudentMe();
   const [yearFilter, setYearFilter] = useState<string>('all');
+  const t = useTranslations('student');
 
   const years = useMemo(
     () => me ? Array.from(new Set(me.enrollments.map((e) => e.academicYear))).sort().reverse() : [],
@@ -17,7 +19,7 @@ export default function StudentEnrollmentsPage() {
   if (loading || !me) {
     return (
       <>
-        <Topbar title="My courses" />
+        <Topbar title={t('enrollments.title')} />
         <main className="p-6"><div className="max-w-5xl mx-auto h-64 rounded-2xl shimmer" /></main>
       </>
     );
@@ -32,16 +34,16 @@ export default function StudentEnrollmentsPage() {
 
   return (
     <>
-      <Topbar title="My courses" />
+      <Topbar title={t('enrollments.title')} />
       <main className="p-4 lg:p-6 max-w-5xl w-full mx-auto space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <p className="text-sm text-ink-500 dark:text-ink-400">Courses you're enrolled in, grouped by academic year.</p>
+          <p className="text-sm text-ink-500 dark:text-ink-400">{t('enrollments.description')}</p>
           <select
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm"
           >
-            <option value="all">All academic years</option>
+            <option value="all">{t('enrollments.allAcademicYears')}</option>
             {years.map((y) => <option key={y} value={y}>{y}</option>)}
           </select>
         </div>
@@ -52,13 +54,13 @@ export default function StudentEnrollmentsPage() {
 
         {visible.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 p-12 text-center text-sm text-ink-500 dark:text-ink-400">
-            You don't have any enrollments yet. Contact your administration to be enrolled in a course.
+            {t('enrollments.noEnrollments')}
           </div>
         ) : groupYears.map((year) => (
           <div key={year} className="bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 rounded-2xl overflow-hidden">
             <div className="px-4 py-3 border-b border-ink-100 dark:border-ink-800 flex items-center justify-between">
-              <div className="font-semibold text-sm">Academic year {year}</div>
-              <div className="text-xs text-ink-500 dark:text-ink-400">{grouped[year].length} course{grouped[year].length !== 1 ? 's' : ''}</div>
+              <div className="font-semibold text-sm">{t('enrollments.academicYear', { year })}</div>
+              <div className="text-xs text-ink-500 dark:text-ink-400">{t('enrollments.courseCount', { n: grouped[year].length })}</div>
             </div>
             <ul className="divide-y divide-ink-100 dark:divide-ink-800">
               {grouped[year].map((e) => {
@@ -74,13 +76,13 @@ export default function StudentEnrollmentsPage() {
                         {e.semester && <span>{e.semester}</span>}
                         <Badge tone={e.status === 'enrolled' ? 'success' : 'default'}>{e.status}</Badge>
                         {e.teacher?.user?.name && <span className="inline-flex items-center gap-1"><UsersIcon className="size-3" /> {e.teacher.user.name}</span>}
-                        <span className="inline-flex items-center gap-1"><ClipboardList className="size-3" /> {e.grades.length} grade{e.grades.length !== 1 ? 's' : ''}</span>
+                        <span className="inline-flex items-center gap-1"><ClipboardList className="size-3" /> {t('enrollments.gradeCount', { n: e.grades.length })}</span>
                       </div>
                     </div>
                     {avg !== null && (
                       <div className="text-right tabular-nums">
                         <div className="text-sm font-semibold text-brand-700 dark:text-brand-300">{avg.toFixed(1)}/100</div>
-                        <div className="text-[11px] text-ink-400">average</div>
+                        <div className="text-[11px] text-ink-400">{t('enrollments.average')}</div>
                       </div>
                     )}
                   </li>

@@ -1,5 +1,6 @@
 'use client';
 import { ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 
 export function DataTable<T extends { id: string }>({
   columns, rows, empty,
@@ -8,10 +9,11 @@ export function DataTable<T extends { id: string }>({
   rows: T[];
   empty?: ReactNode;
 }) {
+  const t = useTranslations('shared');
   if (rows.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 p-12 text-center text-ink-500 dark:text-ink-400">
-        {empty ?? 'Nothing here yet.'}
+        {empty ?? t('dataTable.empty')}
       </div>
     );
   }

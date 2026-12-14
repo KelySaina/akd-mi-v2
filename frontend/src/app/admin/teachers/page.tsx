@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Users } from 'lucide-react';
 import { Topbar, PrimaryButton } from '@/components/Topbar';
 import { DataTable, Avatar, Badge } from '@/components/DataTable';
@@ -14,6 +15,7 @@ type Teacher = {
 };
 
 export default function TeachersPage() {
+  const t = useTranslations('admin');
   const [rows, setRows] = useState<Teacher[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
@@ -44,7 +46,7 @@ export default function TeachersPage() {
 
   return (
     <>
-      <Topbar title="Teachers" action={<PrimaryButton onClick={() => { setGenerated(null); setOpen(true); }}>New teacher</PrimaryButton>} />
+      <Topbar title={t('teachers.title')} action={<PrimaryButton onClick={() => { setGenerated(null); setOpen(true); }}>{t('teachers.newTeacher')}</PrimaryButton>} />
       <main className="p-6 lg:p-8 max-w-7xl w-full mx-auto">
         {error && <div className="mb-4 text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{error}</div>}
 
@@ -55,9 +57,9 @@ export default function TeachersPage() {
         ) : (
           <DataTable
             rows={rows}
-            empty="No teachers yet."
+            empty={t('teachers.empty')}
             columns={[
-              { key: 'teacher', header: 'Teacher', render: (r) => (
+              { key: 'teacher', header: t('teachers.columns.teacher'), render: (r) => (
                 <div className="flex items-center gap-3">
                   <Avatar name={r.user.name} src={r.user.avatarUrl} />
                   <div>
@@ -66,9 +68,9 @@ export default function TeachersPage() {
                   </div>
                 </div>
               ) },
-              { key: 'num', header: 'Staff #', render: (r) => r.staffNumber ?? <span className="text-ink-400">—</span> },
-              { key: 'title', header: 'Title', render: (r) => r.title ?? <span className="text-ink-400">—</span> },
-              { key: 'status', header: '', render: (r) => <Badge tone={r.user.isActive ? 'success' : 'danger'}>{r.user.isActive ? 'active' : 'disabled'}</Badge> },
+              { key: 'num', header: t('teachers.columns.staffNumber'), render: (r) => r.staffNumber ?? <span className="text-ink-400">—</span> },
+              { key: 'title', header: t('teachers.columns.title'), render: (r) => r.title ?? <span className="text-ink-400">—</span> },
+              { key: 'status', header: '', render: (r) => <Badge tone={r.user.isActive ? 'success' : 'danger'}>{r.user.isActive ? t('teachers.status.active') : t('teachers.status.disabled')}</Badge> },
             ]}
           />
         )}
@@ -77,54 +79,54 @@ export default function TeachersPage() {
       <Modal
         open={open}
         onClose={() => { if (!generated) setOpen(false); }}
-        title={generated ? 'Teacher created' : 'Onboard a new teacher'}
+        title={generated ? t('teachers.modal.createdTitle') : t('teachers.modal.onboardTitle')}
         description={generated
-          ? 'A password has been generated. Share it securely — it will not be shown again.'
-          : 'Create the user account and the teacher profile in one step. A password will be generated automatically.'}
+          ? t('teachers.modal.createdDescription')
+          : t('teachers.modal.onboardDescription')}
         icon={<Users className="size-5" />}
         intent={generated ? 'info' : 'primary'}
         size={generated ? 'md' : 'xl'}
         dismissOnBackdrop={!generated}
         footer={
           generated ? (
-            <Button onClick={() => { setOpen(false); setGenerated(null); setForm({ email: '', name: '', staffNumber: '', title: '' }); }}>Done</Button>
+            <Button onClick={() => { setOpen(false); setGenerated(null); setForm({ email: '', name: '', staffNumber: '', title: '' }); }}>{t('teachers.done')}</Button>
           ) : (
             <>
-              <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+              <Button variant="ghost" onClick={() => setOpen(false)}>{t('teachers.cancel')}</Button>
               <Button onClick={() => (document.getElementById('teacher-form') as HTMLFormElement)?.requestSubmit()}>
-                <Users className="size-4" /> Create teacher
+                <Users className="size-4" /> {t('teachers.createTeacher')}
               </Button>
             </>
           )
         }
       >
         {generated ? (
-          <PasswordReveal password={generated} label="Shown only once. Copy and share it with the teacher now — it cannot be recovered later." />
+          <PasswordReveal password={generated} label={t('teachers.passwordRevealLabel')} />
         ) : (
           <form id="teacher-form" onSubmit={create} className="space-y-6">
             <FormSection
-              title="Identity"
-              description="How the teacher will be addressed and signed in."
+              title={t('teachers.form.identitySection.title')}
+              description={t('teachers.form.identitySection.description')}
               required
             >
               <FormGrid cols={2}>
-                <TextInput label="Full name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required placeholder="e.g. Marie Curie" maxLength={120} />
-                <TextInput label="Email" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} required placeholder="name@school.tld" hint="Used to sign in. Must be unique." />
+                <TextInput label={t('teachers.form.fullName')} value={form.name} onChange={(v) => setForm({ ...form, name: v })} required placeholder={t('teachers.form.fullNamePlaceholder')} maxLength={120} />
+                <TextInput label={t('teachers.form.email')} type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} required placeholder={t('teachers.form.emailPlaceholder')} hint={t('teachers.form.emailHint')} />
               </FormGrid>
             </FormSection>
 
             <FormSection
-              title="Staff profile"
-              description="Optional metadata shown on the teacher's profile and in course assignments."
+              title={t('teachers.form.staffSection.title')}
+              description={t('teachers.form.staffSection.description')}
             >
               <FormGrid cols={2}>
-                <TextInput label="Staff number" value={form.staffNumber} onChange={(v) => setForm({ ...form, staffNumber: v })} placeholder="e.g. STF-014" hint="Internal identifier. Leave blank if unused." />
-                <TextInput label="Title" value={form.title} onChange={(v) => setForm({ ...form, title: v })} placeholder="e.g. Mr., Dr., Prof." hint="Honorific shown before the name." />
+                <TextInput label={t('teachers.form.staffNumber')} value={form.staffNumber} onChange={(v) => setForm({ ...form, staffNumber: v })} placeholder={t('teachers.form.staffNumberPlaceholder')} hint={t('teachers.form.staffNumberHint')} />
+                <TextInput label={t('teachers.form.titleLabel')} value={form.title} onChange={(v) => setForm({ ...form, title: v })} placeholder={t('teachers.form.titlePlaceholder')} hint={t('teachers.form.titleHint')} />
               </FormGrid>
             </FormSection>
 
             <div className="text-xs text-ink-500 dark:text-ink-400 bg-ink-50 dark:bg-ink-800/60 rounded-lg px-3 py-2 border border-ink-200 dark:border-ink-700">
-              A strong password will be generated automatically and revealed once after creation.
+              {t('teachers.form.passwordNote')}
             </div>
           </form>
         )}

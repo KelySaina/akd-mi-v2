@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Topbar } from '@/components/Topbar';
 import { Users, GraduationCap, BookOpen, FileBarChart, ArrowUpRight, Activity } from 'lucide-react';
 import { api } from '@/lib/api';
@@ -15,6 +16,7 @@ type Stats = {
 };
 
 export default function Dashboard() {
+  const t = useTranslations('admin');
   const { user } = useAuth();
   const [stats, setStats] = useState<Stats>({});
   const [loading, setLoading] = useState(true);
@@ -53,24 +55,24 @@ export default function Dashboard() {
   }, []);
 
   const cards = [
-    { label: 'Users',    value: stats.users,    icon: Users,         tone: 'from-blue-500 to-cyan-500' },
-    { label: 'Students', value: stats.students, icon: GraduationCap, tone: 'from-sky-500 to-cyan-500' },
-    { label: 'Teachers', value: stats.teachers, icon: Users,         tone: 'from-emerald-500 to-teal-500' },
-    { label: 'Courses',  value: stats.courses,  icon: BookOpen,      tone: 'from-amber-500 to-orange-500' },
+    { label: t('dashboard.cards.users'),    value: stats.users,    icon: Users,         tone: 'from-blue-500 to-cyan-500' },
+    { label: t('dashboard.cards.students'), value: stats.students, icon: GraduationCap, tone: 'from-sky-500 to-cyan-500' },
+    { label: t('dashboard.cards.teachers'), value: stats.teachers, icon: Users,         tone: 'from-emerald-500 to-teal-500' },
+    { label: t('dashboard.cards.courses'),  value: stats.courses,  icon: BookOpen,      tone: 'from-amber-500 to-orange-500' },
   ];
 
   return (
     <>
-      <Topbar title="Dashboard" />
+      <Topbar title={t('dashboard.title')} />
       <main className="p-6 lg:p-8 max-w-7xl w-full mx-auto">
         {/* greeting */}
         <section className="rounded-2xl bg-grad-brand text-white p-6 lg:p-8 mb-6 relative overflow-hidden">
           <div className="absolute -top-16 -right-16 size-64 rounded-full bg-white/10 blur-2xl" />
           <div className="relative">
-            <div className="text-sm text-white/80">Welcome back</div>
+            <div className="text-sm text-white/80">{t('dashboard.welcomeBack')}</div>
             <h2 className="mt-1 text-2xl lg:text-3xl font-bold">{user?.name ?? '·'} 👋</h2>
             <p className="mt-2 text-white/80 max-w-xl">
-              Here&apos;s what&apos;s happening across your institution today.
+              {t('dashboard.greeting')}
             </p>
           </div>
         </section>
@@ -98,8 +100,8 @@ export default function Dashboard() {
         <section className="grid lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 rounded-2xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-semibold">Recent activity</h3>
-              <Link href="/admin/activity" className="text-sm text-brand-700 dark:text-brand-400 hover:underline">View all</Link>
+              <h3 className="font-semibold">{t('dashboard.recentActivity')}</h3>
+              <Link href="/admin/activity" className="text-sm text-brand-700 dark:text-brand-400 hover:underline">{t('dashboard.viewAll')}</Link>
             </div>
             {activityLoading ? (
               <ul className="space-y-3">
@@ -114,7 +116,7 @@ export default function Dashboard() {
                 ))}
               </ul>
             ) : activity.length === 0 ? (
-              <div className="py-8 text-center text-sm text-ink-500">No activity yet.</div>
+              <div className="py-8 text-center text-sm text-ink-500">{t('dashboard.noActivity')}</div>
             ) : (
               <ul className="space-y-3">
                 {activity.map((it) => {
@@ -141,15 +143,15 @@ export default function Dashboard() {
           </div>
 
           <div className="rounded-2xl bg-white dark:bg-ink-900 border border-ink-200 dark:border-ink-800 p-6">
-            <h3 className="font-semibold mb-4 flex items-center gap-2"><FileBarChart className="size-4 text-brand-600 dark:text-brand-400" /> Quick links</h3>
+            <h3 className="font-semibold mb-4 flex items-center gap-2"><FileBarChart className="size-4 text-brand-600 dark:text-brand-400" /> {t('dashboard.quickLinks')}</h3>
             <div className="grid grid-cols-2 gap-2">
               {[
-                ['Add student',  '/admin/students'],
-                ['Add teacher',  '/admin/teachers'],
-                ['New course',   '/admin/courses'],
-                ['Modules',      '/admin/modules'],
-                ['Institution',  '/admin/institution'],
-                ['Reports',      '/admin/reports'],
+                [t('dashboard.links.addStudent'),  '/admin/students'],
+                [t('dashboard.links.addTeacher'),  '/admin/teachers'],
+                [t('dashboard.links.newCourse'),   '/admin/courses'],
+                [t('dashboard.links.modules'),      '/admin/modules'],
+                [t('dashboard.links.institution'),  '/admin/institution'],
+                [t('dashboard.links.reports'),      '/admin/reports'],
               ].map(([label, href]) => (
                 <a
                   key={href}

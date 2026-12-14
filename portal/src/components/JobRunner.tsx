@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { X, Square, RefreshCw, Loader2, CheckCircle2, XCircle, MinusCircle } from 'lucide-react';
 
 export type JobStatus = 'pending' | 'running' | 'succeeded' | 'failed' | 'canceled';
@@ -69,12 +70,13 @@ export async function cancelJob(jobId: string): Promise<boolean> {
 }
 
 function StatusPill({ status }: { status: JobStatus }) {
+    const t = useTranslations('portal.jobRunner.status');
     const map = {
-        pending:   { cls: 'bg-slate-100 text-slate-600 dark:bg-slate-500/20 dark:text-slate-300', icon: <Loader2 className="size-3 animate-spin" />, label: 'Pending' },
-        running:   { cls: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300', icon: <Loader2 className="size-3 animate-spin" />, label: 'Running' },
-        succeeded: { cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300', icon: <CheckCircle2 className="size-3" />, label: 'Succeeded' },
-        failed:    { cls: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300', icon: <XCircle className="size-3" />, label: 'Failed' },
-        canceled:  { cls: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300', icon: <MinusCircle className="size-3" />, label: 'Canceled' },
+        pending:   { cls: 'bg-slate-100 text-slate-600 dark:bg-slate-500/20 dark:text-slate-300', icon: <Loader2 className="size-3 animate-spin" />, label: t('pending') },
+        running:   { cls: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300', icon: <Loader2 className="size-3 animate-spin" />, label: t('running') },
+        succeeded: { cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300', icon: <CheckCircle2 className="size-3" />, label: t('succeeded') },
+        failed:    { cls: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300', icon: <XCircle className="size-3" />, label: t('failed') },
+        canceled:  { cls: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300', icon: <MinusCircle className="size-3" />, label: t('canceled') },
     } as const;
     const m = map[status];
     return <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium ${m.cls}`}>{m.icon}{m.label}</span>;
@@ -102,6 +104,7 @@ export function JobRunner({
     onDone?: (snap: JobSnapshot) => void;
     compact?: boolean;
 }) {
+    const t = useTranslations('portal.jobRunner');
     const { snap, lines, err } = useJob(jobId);
     const preRef = useRef<HTMLPreElement>(null);
     const [autoscroll, setAutoscroll] = useState(true);
@@ -138,27 +141,27 @@ export function JobRunner({
             <div className="px-4 py-3 border-b border-[var(--border)] flex items-center gap-2 flex-wrap">
                 {snap ? <StatusPill status={snap.status} /> : <StatusPill status="pending" />}
                 <div className="min-w-0">
-                    <div className="font-semibold text-sm truncate">{snap?.title ?? 'Starting job…'}</div>
+                    <div className="font-semibold text-sm truncate">{snap?.title ?? t('startingJob')}</div>
                     {snap && (
                         <div className="text-[11px] muted">
-                            step {Math.min(snap.currentStep + 1, snap.steps.length)}/{snap.steps.length} · {formatElapsed(snap.startedAt, snap.endedAt)}
-                            {snap.exitCode != null && snap.status !== 'succeeded' && ` · exit ${snap.exitCode}`}
+                            {t('step', { current: Math.min(snap.currentStep + 1, snap.steps.length), total: snap.steps.length })} · {formatElapsed(snap.startedAt, snap.endedAt)}
+                            {snap.exitCode != null && snap.status !== 'succeeded' && t('exitCode', { code: snap.exitCode })}
                         </div>
                     )}
                 </div>
                 <div className="flex-1" />
                 <label className="text-[11px] muted flex items-center gap-1">
-                    <input type="checkbox" checked={autoscroll} onChange={(e) => setAutoscroll(e.target.checked)} /> auto-scroll
+                    <input type="checkbox" checked={autoscroll} onChange={(e) => setAutoscroll(e.target.checked)} /> {t('autoScroll')}
                 </label>
                 {snap && (snap.status === 'running' || snap.status === 'pending') && (
                     <button
                         onClick={onCancel}
                         className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] border border-[var(--border)] hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10"
-                        title="Cancel job"
-                    ><Square className="size-3" /> Cancel</button>
+                        title={t('cancelTitle')}
+                    ><Square className="size-3" /> {t('cancel')}</button>
                 )}
                 {onClose && (
-                    <button onClick={onClose} className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/5" title="Close"><X className="size-4" /></button>
+                    <button onClick={onClose} className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/5" title={t('closeTitle')}><X className="size-4" /></button>
                 )}
             </div>
             {err && <div className="px-4 py-2 text-xs text-rose-600 border-b border-[var(--border)]">{err}</div>}
@@ -167,7 +170,7 @@ export function JobRunner({
             )}
             <pre ref={preRef} className="flex-1 overflow-auto text-[11px] leading-5 p-3 bg-black/90 font-mono whitespace-pre-wrap break-all">
                 {lines.length === 0 && (
-                    <span className="text-slate-500 inline-flex items-center gap-2"><RefreshCw className="size-3 animate-spin" /> waiting for output…</span>
+                    <span className="text-slate-500 inline-flex items-center gap-2"><RefreshCw className="size-3 animate-spin" /> {t('waitingForOutput')}</span>
                 )}
                 {lines.map((l, i) => (
                     <div key={i} className={streamCls(l.stream)}>{l.text}</div>

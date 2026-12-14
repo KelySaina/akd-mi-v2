@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { NextIntlClientProvider } from 'next-intl';
+import { getLocale, getMessages } from 'next-intl/server';
 import { themeBootScript } from '@/lib/theme';
 import { INSTANCE_CATEGORY } from '@/lib/category';
 import { resolveTheme, themeStyle, type Institution } from '@/components/landing/types';
@@ -37,10 +39,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     const { primary, accent } = resolveTheme(settings?.landingTheme);
     const landingTemplate = (settings?.landingTemplate as string | undefined) ?? 'classic';
     const style = themeStyle(primary, accent);
+    const locale = await getLocale();
+    const messages = await getMessages();
 
     return (
         <html
-            lang="en"
+            lang={locale}
             data-category={INSTANCE_CATEGORY}
             data-landing-template={landingTemplate}
             style={style}
@@ -50,7 +54,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
             </head>
             <body>
-                <DialogProvider>{children}</DialogProvider>
+                <NextIntlClientProvider locale={locale} messages={messages}>
+                    <DialogProvider>{children}</DialogProvider>
+                </NextIntlClientProvider>
             </body>
         </html>
     );

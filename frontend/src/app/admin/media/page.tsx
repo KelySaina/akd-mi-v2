@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Loader2, Trash2, Copy, Search, ImagePlus, Image as ImageIcon, Sparkles, Layout, FileText, Film, Wand2, Box, ArrowRight } from 'lucide-react';
 import { Topbar, PrimaryButton } from '@/components/Topbar';
 import { Button, Modal, TextInput } from '@/components/ui';
@@ -9,23 +10,22 @@ import { useDialog } from '@/components/DialogProvider';
 
 type KindOption = {
   value: string;
-  label: string;
+  key: string;
   icon: typeof ImageIcon;
-  blurb: string;
-  example: string;
 };
 
 const KIND_OPTIONS: KindOption[] = [
-  { value: 'auto',     label: 'Smart auto',   icon: Wand2,     blurb: 'Pick the kind from the file type. Images become gallery, videos become video, the rest become document.', example: 'Use when you upload a mixed batch and just want it sorted.' },
-  { value: 'logo',     label: 'Logo',         icon: Sparkles,  blurb: 'Your institution mark — shown in the topbar, on the public landing page and on shared links.',           example: 'A transparent PNG/SVG of the school logo.' },
-  { value: 'cover',    label: 'Cover',        icon: Layout,    blurb: 'Large hero image used at the top of the landing page and in headers.',                                  example: 'A wide campus or classroom photo.' },
-  { value: 'gallery',  label: 'Gallery',      icon: ImageIcon, blurb: 'Reusable photos for course thumbnails, event recaps, slideshows and decorative spots across the site.',  example: 'Class photos, event snapshots, illustrations.' },
-  { value: 'document', label: 'Document',     icon: FileText,  blurb: 'PDFs and downloadable papers students or staff might need to read or print.',                            example: 'Syllabus, brochure, application form, rulebook.' },
-  { value: 'video',    label: 'Video',        icon: Film,      blurb: 'Promo or course videos. Stored as-is; embed by URL where you need them.',                                example: 'Welcome video, course intro reel.' },
-  { value: 'other',    label: 'Other',        icon: Box,       blurb: 'Anything that doesn’t fit the categories above. It will not appear in image pickers by default.',         example: 'Spreadsheets, archives, raw assets.' },
+  { value: 'auto',     key: 'auto',     icon: Wand2 },
+  { value: 'logo',     key: 'logo',     icon: Sparkles },
+  { value: 'cover',    key: 'cover',    icon: Layout },
+  { value: 'gallery',  key: 'gallery',  icon: ImageIcon },
+  { value: 'document', key: 'document', icon: FileText },
+  { value: 'video',    key: 'video',    icon: Film },
+  { value: 'other',    key: 'other',    icon: Box },
 ];
 
 export default function MediaLibraryPage() {
+  const t = useTranslations('admin');
   const [items, setItems] = useState<MediaItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -81,10 +81,10 @@ export default function MediaLibraryPage() {
 
   async function remove(id: string) {
     const ok = await dialog.confirm({
-      title: 'Delete media',
-      message: 'Delete this media item? It will be removed from all courses it is attached to.',
+      title: t('media.deleteConfirm.title'),
+      message: t('media.deleteConfirm.message'),
       tone: 'danger',
-      confirmLabel: 'Delete',
+      confirmLabel: t('media.deleteConfirm.confirmLabel'),
     });
     if (!ok) return;
     try { await api.delete(`/institution/media/${id}`); await reload(); }
@@ -100,10 +100,10 @@ export default function MediaLibraryPage() {
   return (
     <>
       <Topbar
-        title="Media library"
+        title={t('media.title')}
         action={
           <PrimaryButton onClick={() => fileInput.current?.click()}>
-            {uploading ? 'Uploading…' : 'Upload'}
+            {uploading ? t('media.uploading') : t('media.upload')}
           </PrimaryButton>
         }
       />
@@ -124,7 +124,7 @@ export default function MediaLibraryPage() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search by name or URL…"
+              placeholder={t('media.searchPlaceholder')}
               className="bg-transparent outline-none text-sm flex-1 placeholder:text-ink-400"
             />
           </div>
@@ -133,11 +133,11 @@ export default function MediaLibraryPage() {
             onChange={(e) => setKindFilter(e.target.value)}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-sm capitalize"
           >
-            <option value="all">All kinds</option>
+            <option value="all">{t('media.allKinds')}</option>
             {MEDIA_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
           </select>
           <div className="text-sm text-ink-500 dark:text-ink-400 ml-auto">
-            {filtered.length} item{filtered.length !== 1 ? 's' : ''}
+            {t('media.itemCount', { n: filtered.length })}
           </div>
         </div>
 
@@ -167,8 +167,8 @@ export default function MediaLibraryPage() {
             <div className="h-72 grid place-items-center text-center text-ink-500 dark:text-ink-400">
               <div>
                 <ImagePlus className="size-10 mx-auto opacity-50" />
-                <div className="mt-3 text-sm">Drop files here or click <button onClick={() => fileInput.current?.click()} className="text-brand-700 dark:text-brand-300 hover:underline">Upload</button>.</div>
-                <div className="text-xs mt-1">Images go to MinIO and become reusable across the app.</div>
+                <div className="mt-3 text-sm">{t.rich('media.dropHint', { upload: (chunks) => <button onClick={() => fileInput.current?.click()} className="text-brand-700 dark:text-brand-300 hover:underline">{chunks}</button> })}</div>
+                <div className="text-xs mt-1">{t('media.dropSubHint')}</div>
               </div>
             </div>
           ) : (
@@ -191,15 +191,15 @@ export default function MediaLibraryPage() {
       <Modal
         open={!!pendingFiles}
         onClose={() => !uploading && setPendingFiles(null)}
-        title="What kind of files are these?"
+        title={t('media.kindModal.title')}
         description={pendingFiles && pendingFiles.length === 1
-          ? `Choose a category for “${pendingFiles[0].name}” — it controls where it shows up across the app.`
-          : `Choose a category for the ${pendingFiles?.length ?? 0} files — it controls where they show up across the app.`}
+          ? t('media.kindModal.descriptionSingle', { name: pendingFiles[0].name })
+          : t('media.kindModal.descriptionMultiple', { n: pendingFiles?.length ?? 0 })}
         size="xl"
         dismissOnBackdrop={!uploading}
         footer={
           <>
-            <Button variant="ghost" onClick={() => setPendingFiles(null)} disabled={uploading}>Cancel</Button>
+            <Button variant="ghost" onClick={() => setPendingFiles(null)} disabled={uploading}>{t('media.cancel')}</Button>
             <Button
               onClick={async () => {
                 const files = pendingFiles;
@@ -209,7 +209,7 @@ export default function MediaLibraryPage() {
               }}
               disabled={uploading}
             >
-              {uploading ? <><Loader2 className="size-4 animate-spin" /> Uploading…</> : <>Upload {pendingFiles?.length ?? 0} file{(pendingFiles?.length ?? 0) === 1 ? '' : 's'} <ArrowRight className="size-4" /></>}
+              {uploading ? <><Loader2 className="size-4 animate-spin" /> {t('media.uploading')}</> : <>{t('media.uploadCount', { n: pendingFiles?.length ?? 0 })} <ArrowRight className="size-4" /></>}
             </Button>
           </>
         }
@@ -237,9 +237,9 @@ export default function MediaLibraryPage() {
                   <Icon className="size-4" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-semibold">{k.label}</div>
-                  <div className="text-xs text-ink-600 dark:text-ink-300 mt-0.5 leading-snug">{k.blurb}</div>
-                  <div className="text-[11px] text-ink-500 dark:text-ink-400 mt-1 italic">e.g. {k.example}</div>
+                  <div className="text-sm font-semibold">{t(`media.kinds.${k.key}.label`)}</div>
+                  <div className="text-xs text-ink-600 dark:text-ink-300 mt-0.5 leading-snug">{t(`media.kinds.${k.key}.blurb`)}</div>
+                  <div className="text-[11px] text-ink-500 dark:text-ink-400 mt-1 italic">{t('media.exampleLabel')} {t(`media.kinds.${k.key}.example`)}</div>
                 </div>
               </button>
             );
@@ -251,6 +251,7 @@ export default function MediaLibraryPage() {
 }
 
 function MediaCard({ item, onDelete, onEdit }: { item: MediaItem; onDelete: () => void; onEdit: () => void }) {
+  const t = useTranslations('admin');
   const [copied, setCopied] = useState(false);
   const isImage = /\.(png|jpe?g|gif|webp|svg)$/i.test(item.url) || item.kind !== 'document';
   return (
@@ -270,21 +271,21 @@ function MediaCard({ item, onDelete, onEdit }: { item: MediaItem; onDelete: () =
               catch { /* ignore */ }
             }}
             className="size-6 grid place-items-center rounded bg-white/15 hover:bg-white/25"
-            title="Copy URL"
+            title={t('media.copyUrl')}
           >
             <Copy className="size-3" />
           </button>
           <button
             onClick={onDelete}
             className="size-6 grid place-items-center rounded bg-rose-500/80 hover:bg-rose-500"
-            title="Delete"
+            title={t('media.delete')}
           >
             <Trash2 className="size-3" />
           </button>
         </div>
       </div>
       {copied && (
-        <div className="absolute top-1 right-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500 text-white">Copied</div>
+        <div className="absolute top-1 right-1 text-[10px] px-1.5 py-0.5 rounded bg-emerald-500 text-white">{t('media.copied')}</div>
       )}
     </div>
   );
@@ -293,6 +294,7 @@ function MediaCard({ item, onDelete, onEdit }: { item: MediaItem; onDelete: () =
 function EditMediaModal({
   item, onClose, onSaved, onError,
 }: { item: MediaItem | null; onClose: () => void; onSaved: () => void; onError: (m: string | null) => void }) {
+  const t = useTranslations('admin');
   const [form, setForm] = useState({ kind: '', caption: '', sortOrder: 0 });
   const [busy, setBusy] = useState(false);
 
@@ -318,11 +320,11 @@ function EditMediaModal({
     <Modal
       open={!!item}
       onClose={onClose}
-      title="Edit media"
+      title={t('media.editModal.title')}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
-          <Button onClick={save} disabled={busy}>{busy ? <Loader2 className="size-4 animate-spin" /> : 'Save'}</Button>
+          <Button variant="ghost" onClick={onClose}>{t('media.cancel')}</Button>
+          <Button onClick={save} disabled={busy}>{busy ? <Loader2 className="size-4 animate-spin" /> : t('media.save')}</Button>
         </>
       }
     >
@@ -348,7 +350,7 @@ function EditMediaModal({
           </div>
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-sm font-medium text-ink-700 dark:text-ink-200">Kind</span>
+              <span className="text-sm font-medium text-ink-700 dark:text-ink-200">{t('media.editModal.kind')}</span>
               <select
                 value={form.kind}
                 onChange={(e) => setForm({ ...form, kind: e.target.value })}
@@ -358,12 +360,12 @@ function EditMediaModal({
               </select>
             </label>
             <TextInput
-              label="Sort order" type="number"
+              label={t('media.editModal.sortOrder')} type="number"
               value={String(form.sortOrder)}
               onChange={(v) => setForm({ ...form, sortOrder: Number(v) || 0 })}
             />
           </div>
-          <TextInput label="Caption" value={form.caption} onChange={(v) => setForm({ ...form, caption: v })} />
+          <TextInput label={t('media.editModal.caption')} value={form.caption} onChange={(v) => setForm({ ...form, caption: v })} />
         </div>
       )}
     </Modal>

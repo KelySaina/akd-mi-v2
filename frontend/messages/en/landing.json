@@ -1,0 +1,718 @@
+{
+  "nav": {
+    "about": "About",
+    "contact": "Contact",
+    "gallery": "Gallery",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "classic": {
+    "badge": {
+      "founded": "Founded {year}",
+      "welcome": "Welcome"
+    },
+    "hero": {
+      "learnMore": "Learn more",
+      "officialWebsite": "Official website",
+      "website": "Website"
+    },
+    "facts": {
+      "founded": "Founded",
+      "type": "Type",
+      "city": "City",
+      "country": "Country"
+    },
+    "about": {
+      "heading": "About {name}",
+      "legalName": "Legal name: {legalName}"
+    },
+    "gallery": {
+      "heading": "Campus"
+    },
+    "contact": {
+      "heading": "Get in touch",
+      "addresses": "Addresses",
+      "noAddress": "No address published yet.",
+      "channels": "Channels",
+      "noContact": "No contact channels published yet."
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "academic": {
+    "motto": "Veritas · Lux · Scientia",
+    "header": {
+      "established": "Est. {year}"
+    },
+    "pillars": {
+      "scholarship": {
+        "title": "Scholarship",
+        "body": "Rigorous curricula crafted by distinguished faculty."
+      },
+      "tradition": {
+        "title": "Tradition",
+        "body": "A legacy of academic excellence and integrity."
+      },
+      "distinction": {
+        "title": "Distinction",
+        "body": "Graduates recognized across industry and academia."
+      },
+      "community": {
+        "title": "Community",
+        "body": "Mentorship, residential life and lifelong networks."
+      }
+    },
+    "about": {
+      "heading": "About the Institution",
+      "legalName": "Legal name: {legalName}"
+    },
+    "gallery": {
+      "heading": "Campus & Halls"
+    },
+    "contact": {
+      "heading": "Correspondence",
+      "addresses": "Addresses",
+      "channels": "Channels"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "agri": {
+    "hero": {
+      "badge": "Grow with the land",
+      "titleLine1": "Cultivate",
+      "titleLine1Emphasis": "knowledge",
+      "titleLine2": "Harvest",
+      "titleLine2Emphasis": "tomorrow",
+      "descriptionFallback": "{name} trains tomorrow's farmers, agronomists and stewards of the land."
+    },
+    "fields": {
+      "eyebrow": "Fields of study",
+      "heading": "Where we plant ideas",
+      "agronomy": {
+        "title": "Agronomy",
+        "body": "Soils, crops, plant science."
+      },
+      "farmManagement": {
+        "title": "Farm management",
+        "body": "Operations, economics, tooling."
+      },
+      "sustainability": {
+        "title": "Sustainability",
+        "body": "Permaculture · agroecology."
+      },
+      "agribusiness": {
+        "title": "Agribusiness",
+        "body": "Market, supply chains, trade."
+      }
+    },
+    "gallery": {
+      "heading": "From our fields"
+    },
+    "contact": {
+      "heading": "Visit the farm",
+      "estate": "Estate",
+      "reachUs": "Reach us"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "art": {
+    "header": {
+      "established": "Est. {year}",
+      "worldwide": "Worldwide"
+    },
+    "hero": {
+      "titleLine1": "Make.",
+      "titleLine2": "Break.",
+      "titleLine3": "Remake.",
+      "descriptionFallback": "A space to learn, dissent, and craft. {name} trains the next generation of makers."
+    },
+    "disciplines": {
+      "fineArts": "Fine Arts",
+      "design": "Design",
+      "photography": "Photography",
+      "fashion": "Fashion"
+    },
+    "gallery": {
+      "heading": "Works",
+      "subtitle": "student & faculty selection"
+    },
+    "about": {
+      "label": "Manifesto"
+    },
+    "contact": {
+      "visitHeading": "Visit",
+      "reachOutHeading": "Reach out"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "boutique": {
+    "announcement": "Enrollment open — secure your seat for the next intake",
+    "header": {
+      "shopPrograms": "Shop programs"
+    },
+    "hero": {
+      "badge": "Limited seats per cohort",
+      "title": "Discover your next",
+      "titleEmphasis": "chapter",
+      "descriptionFallback": "Browse the catalog at {name}. Pick your program. Get learning.",
+      "ratedByAlumni": "Rated by alumni",
+      "lovedTitle": "Loved by students",
+      "lovedSubtitle": "Join the community"
+    },
+    "programs": {
+      "eyebrow": "Catalog",
+      "heading": "Featured programs",
+      "subtitle": "Showing top picks · sorted by popularity",
+      "applyButton": "Apply",
+      "foundation": {
+        "title": "Foundation Track",
+        "badge": "Bestseller",
+        "tagline": "Get the essentials — 12 weeks."
+      },
+      "advanced": {
+        "title": "Advanced Certificate",
+        "badge": "Popular",
+        "tagline": "Go deeper — 24 weeks."
+      },
+      "master": {
+        "title": "Master Program",
+        "badge": "New",
+        "tagline": "For serious learners — 1 year."
+      }
+    },
+    "about": {
+      "eyebrow": "About {name}"
+    },
+    "gallery": {
+      "heading": "Lookbook"
+    },
+    "contact": {
+      "heading": "Customer service",
+      "visit": "Visit",
+      "reachUs": "Reach us"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "corporate": {
+    "utility": {
+      "officialSite": "Official site of {name}."
+    },
+    "hero": {
+      "established": "Established {year}",
+      "readMore": "Read more",
+      "trustAccredited": "Accredited institution",
+      "trustRecognized": "Recognized programs",
+      "trustVerified": "Verified contacts",
+      "foundedLabel": "Founded"
+    },
+    "figures": {
+      "founded": "Founded",
+      "type": "Type",
+      "city": "City",
+      "country": "Country"
+    },
+    "about": {
+      "eyebrow": "About us",
+      "heading": "Who we are",
+      "legalName": "Legally registered as"
+    },
+    "gallery": {
+      "eyebrow": "Facilities",
+      "heading": "Our campus"
+    },
+    "contact": {
+      "eyebrow": "Get in touch",
+      "heading": "Contact directory",
+      "locations": "Locations",
+      "channels": "Channels",
+      "noAddress": "No address published yet.",
+      "noContact": "No contact channels yet."
+    },
+    "footer": {
+      "rights": "All rights reserved.",
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "culinary": {
+    "hero": {
+      "badge": "From scratch",
+      "titleMain": "Taste, technique",
+      "titleAccent": "& tradition",
+      "descriptionFallback": "Welcome to {name}. Learn the trade — from the prep table to the pass."
+    },
+    "about": {
+      "kicker": "Today's menu",
+      "heading": "Course menu",
+      "handsOn": "Hands-on lab + service",
+      "lecture": "Lecture + tasting"
+    },
+    "recipes": {
+      "pastry": {
+        "title": "Classic French pastry",
+        "level": "Foundation",
+        "time": "6 weeks"
+      },
+      "mediterranean": {
+        "title": "Mediterranean cuisine",
+        "level": "Intermediate",
+        "time": "8 weeks"
+      },
+      "sourdough": {
+        "title": "Sourdough & bread craft",
+        "level": "Foundation",
+        "time": "4 weeks"
+      },
+      "knife": {
+        "title": "Knife skills & butchery",
+        "level": "Foundation",
+        "time": "3 weeks"
+      },
+      "plating": {
+        "title": "Plating & gastronomy",
+        "level": "Advanced",
+        "time": "10 weeks"
+      },
+      "wine": {
+        "title": "Wine & pairings",
+        "level": "Advanced",
+        "time": "5 weeks"
+      }
+    },
+    "gallery": {
+      "heading": "From the kitchen"
+    },
+    "contact": {
+      "heading": "Pay us a visit",
+      "kitchen": "Kitchen",
+      "reservations": "Reservations"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "editorial": {
+    "masthead": {
+      "volume": "Vol. {volume} · {date}"
+    },
+    "lede": {
+      "placeholder": "A short story is yet to be written.",
+      "continueReading": "Continue reading"
+    },
+    "about": {
+      "heading": "About {name}",
+      "legalName": "Legal name: {legalName}"
+    },
+    "facts": {
+      "established": "Established",
+      "discipline": "Discipline",
+      "city": "City",
+      "country": "Country"
+    },
+    "gallery": {
+      "eyebrow": "Plates"
+    },
+    "contact": {
+      "eyebrow": "Colophon",
+      "address": "Address",
+      "correspondence": "Correspondence"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "kids": {
+    "hero": {
+      "badge": "Learning is fun",
+      "titleMain": "Big",
+      "titleHighlight1": "dreams",
+      "titleSecondary": "start",
+      "titleHighlight2": "small",
+      "descriptionFallback": "At {name} every child explores, plays, and grows in a safe, joyful environment."
+    },
+    "activities": {
+      "artCrafts": "Art & Crafts",
+      "storyTime": "Story time",
+      "outdoorPlay": "Outdoor play",
+      "music": "Music"
+    },
+    "about": {
+      "badge": "About us"
+    },
+    "gallery": {
+      "heading": "Look at us!"
+    },
+    "contact": {
+      "heading": "Come visit!",
+      "where": "Where",
+      "sayHi": "Say hi"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "language": {
+    "hero": {
+      "badge": "Speak the world",
+      "greet1": "Hello.",
+      "greet2": "Bonjour.",
+      "greet3": "Hola.",
+      "greet4": "你好.",
+      "description": "At {name}, every conversation is a passport. Learn, speak, connect."
+    },
+    "about": {
+      "heading": "How you learn at {name}",
+      "cards": {
+        "smallClasses": {
+          "title": "Small classes",
+          "description": "Max 8 students per room."
+        },
+        "nativeTeachers": {
+          "title": "Native teachers",
+          "description": "Certified instructors only."
+        },
+        "realMaterials": {
+          "title": "Real materials",
+          "description": "Books, podcasts, films."
+        },
+        "culturalTrips": {
+          "title": "Cultural trips",
+          "description": "Immersion abroad each year."
+        }
+      }
+    },
+    "gallery": {
+      "heading": "Around the school"
+    },
+    "contact": {
+      "heading": "Say hello",
+      "campus": "Campus",
+      "reachUs": "Reach us"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "medical": {
+    "hero": {
+      "badge": "Care begins with knowledge",
+      "lead": "Train to",
+      "highlightHeal": "heal",
+      "highlightServe": "serve",
+      "description": "{name} prepares the next generation of nurses, medics and health professionals — with rigor and compassion."
+    },
+    "about": {
+      "heading": "A career, a calling",
+      "cards": {
+        "compassion": {
+          "title": "Compassion",
+          "description": "Patient-first mindset, every day."
+        },
+        "safety": {
+          "title": "Safety",
+          "description": "Evidence-based, audited practice."
+        },
+        "rigor": {
+          "title": "Rigor",
+          "description": "Clinical labs · case studies."
+        },
+        "practice": {
+          "title": "Practice",
+          "description": "Internships in partner hospitals."
+        }
+      }
+    },
+    "gallery": {
+      "heading": "Inside our wards"
+    },
+    "contact": {
+      "heading": "Reach our admissions desk",
+      "faculty": "Faculty",
+      "admissions": "Admissions"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "minimal": {
+    "hero": {
+      "founded": " · est. {year}",
+      "learnMore": "Learn more →"
+    },
+    "facts": {
+      "founded": "Founded",
+      "type": "Type",
+      "city": "City",
+      "country": "Country"
+    },
+    "about": {
+      "label": "About",
+      "legalName": "Legal name: {legalName}"
+    },
+    "gallery": {
+      "label": "Campus"
+    },
+    "contact": {
+      "label": "Get in touch",
+      "addresses": "Addresses",
+      "channels": "Channels"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "modern": {
+    "hero": {
+      "founded": "Founded {year}",
+      "learnMore": "Learn more"
+    },
+    "facts": {
+      "founded": "Founded",
+      "type": "Type",
+      "city": "City",
+      "country": "Country"
+    },
+    "about": {
+      "heading": "About {name}",
+      "legalName": "Legal name: {legalName}"
+    },
+    "gallery": {
+      "heading": "Campus"
+    },
+    "contact": {
+      "heading": "Get in touch",
+      "addresses": "Addresses",
+      "noAddress": "No address published yet.",
+      "channels": "Channels",
+      "noContact": "No contact channels published yet."
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "music": {
+    "hero": {
+      "nowPlaying": "Now playing",
+      "heading": "Find your",
+      "highlight": "sound",
+      "descriptionFallback": "{name} — where instruments speak and voices carry. Compose, perform, record."
+    },
+    "about": {
+      "heading": "Programs in tune with you",
+      "programs": {
+        "classical": {
+          "title": "Classical",
+          "desc": "Piano · strings · theory"
+        },
+        "voice": {
+          "title": "Voice",
+          "desc": "Pop · jazz · opera"
+        },
+        "production": {
+          "title": "Production",
+          "desc": "DAW · mixing · sound design"
+        },
+        "performance": {
+          "title": "Performance",
+          "desc": "Stage · live ensemble"
+        }
+      }
+    },
+    "gallery": {
+      "heading": "On stage"
+    },
+    "contact": {
+      "heading": "Come hear us",
+      "addressLabel": "Concert hall",
+      "contactLabel": "Front desk"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "salon": {
+    "hero": {
+      "badge": "Where craft meets care",
+      "heading1": "Beauty is a",
+      "highlight": "craft",
+      "heading2": "Learn it gracefully.",
+      "descriptionFallback": "Step into {name} and master the art of styling, color, skincare and presence.",
+      "ratingTitle": "Loved by alumni",
+      "ratingSubtitle": "Classes filling up"
+    },
+    "about": {
+      "eyebrow": "Our offerings",
+      "heading": "Courses & workshops"
+    },
+    "services": {
+      "items": {
+        "hairStyling": {
+          "title": "Hair styling masterclass",
+          "duration": "4 weeks",
+          "level": "Beginner"
+        },
+        "colorBalayage": {
+          "title": "Color & balayage workshop",
+          "duration": "6 weeks",
+          "level": "Intermediate"
+        },
+        "bridalStyling": {
+          "title": "Bridal & event styling",
+          "duration": "8 weeks",
+          "level": "Advanced"
+        },
+        "skincareMakeup": {
+          "title": "Skincare & makeup essentials",
+          "duration": "4 weeks",
+          "level": "Beginner"
+        },
+        "nailArt": {
+          "title": "Nail art & gel techniques",
+          "duration": "3 weeks",
+          "level": "All levels"
+        },
+        "salonManagement": {
+          "title": "Salon management",
+          "duration": "10 weeks",
+          "level": "Pro"
+        }
+      }
+    },
+    "gallery": {
+      "heading": "Looks & moments"
+    },
+    "contact": {
+      "heading": "Visit us",
+      "addressLabel": "Salon",
+      "contactLabel": "Book a call"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "sports": {
+    "hero": {
+      "eyebrow": "No shortcuts · No excuses",
+      "line1": "Train.",
+      "line2": "Compete.",
+      "line3": "Conquer.",
+      "descriptionFallback": "{name} forges athletes. Discipline, strength, mindset — built daily."
+    },
+    "stats": {
+      "champions": "Champions trained",
+      "daysPerYear": "Days a year",
+      "morningSessions": "Morning sessions",
+      "placementRate": "Placement rate"
+    },
+    "about": {
+      "eyebrow": "Disciplines",
+      "heading": "Pick your fight",
+      "programs": {
+        "strength": {
+          "title": "Strength",
+          "desc": "Power-lifting & conditioning"
+        },
+        "speed": {
+          "title": "Speed",
+          "desc": "Sprint & agility training"
+        },
+        "teamSports": {
+          "title": "Team sports",
+          "desc": "Football · Basketball · Rugby"
+        },
+        "combat": {
+          "title": "Combat",
+          "desc": "Boxing · MMA · Wrestling"
+        }
+      }
+    },
+    "gallery": {
+      "heading": "In action"
+    },
+    "contact": {
+      "heading": "Get in",
+      "addressLabel": "Facility",
+      "contactLabel": "Coach line"
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  },
+  "tech": {
+    "hero": {
+      "heading": "Build the future.",
+      "awaitingInput": "awaiting input"
+    },
+    "stats": {
+      "practice": {
+        "label": "Practice",
+        "hint": "project-based"
+      },
+      "stack": {
+        "label": "Stack",
+        "value": "Modern",
+        "hint": "latest tooling"
+      },
+      "velocity": {
+        "label": "Velocity",
+        "value": "Ship fast",
+        "hint": "weekly demos"
+      },
+      "format": {
+        "label": "Format"
+      }
+    },
+    "gallery": {
+      "trackFallback": "track"
+    },
+    "contact": {
+      "addressesLabel": "addresses",
+      "channelsLabel": "channels"
+    },
+    "footer": {
+      "poweredBy": "powered by AKD-MI"
+    }
+  },
+  "vibrant": {
+    "hero": {
+      "since": "Since {year}",
+      "helloThere": "Hello there",
+      "heading": "Welcome to",
+      "learnMore": "Learn more"
+    },
+    "facts": {
+      "founded": "Founded",
+      "type": "Type",
+      "city": "City",
+      "country": "Country"
+    },
+    "about": {
+      "eyebrow": "About",
+      "legalName": "Legal name: {legalName}"
+    },
+    "gallery": {
+      "heading": "On",
+      "highlight": "campus"
+    },
+    "contact": {
+      "heading": "Say",
+      "highlight": "hi",
+      "addressesLabel": "Addresses",
+      "noAddress": "No address published yet.",
+      "channelsLabel": "Channels",
+      "noContact": "No contact channels yet."
+    },
+    "footer": {
+      "poweredBy": "Powered by AKD-MI"
+    }
+  }
+}

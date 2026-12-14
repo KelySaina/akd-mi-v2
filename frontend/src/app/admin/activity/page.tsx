@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Topbar } from '@/components/Topbar';
 import { api } from '@/lib/api';
 import { formatRelative, type ActivityItem, type ActivityKind } from '@/lib/activity';
@@ -10,21 +11,22 @@ import {
     RefreshCw, Loader2,
 } from 'lucide-react';
 
-const KIND_META: Record<ActivityKind, { icon: typeof Activity; tone: string; label: string }> = {
-    student:    { icon: GraduationCap,  tone: 'from-sky-500 to-cyan-500',         label: 'Students' },
-    teacher:    { icon: Users,          tone: 'from-emerald-500 to-teal-500',     label: 'Teachers' },
-    course:     { icon: BookOpen,       tone: 'from-amber-500 to-orange-500',     label: 'Courses' },
-    enrollment: { icon: ClipboardList,  tone: 'from-blue-500 to-indigo-500',      label: 'Enrollments' },
-    grade:      { icon: Award,          tone: 'from-fuchsia-500 to-pink-500',     label: 'Grades' },
-    media:      { icon: ImageIcon,      tone: 'from-rose-500 to-pink-500',        label: 'Media' },
-    status:     { icon: ToggleRight,    tone: 'from-slate-500 to-zinc-500',       label: 'Status changes' },
-    settings:   { icon: SettingsIcon,   tone: 'from-violet-500 to-indigo-500',    label: 'Settings' },
-    deletion:   { icon: Trash2,         tone: 'from-red-500 to-rose-600',         label: 'Deletions' },
+const KIND_META: Record<ActivityKind, { icon: typeof Activity; tone: string; labelKey: string }> = {
+    student:    { icon: GraduationCap,  tone: 'from-sky-500 to-cyan-500',         labelKey: 'student' },
+    teacher:    { icon: Users,          tone: 'from-emerald-500 to-teal-500',     labelKey: 'teacher' },
+    course:     { icon: BookOpen,       tone: 'from-amber-500 to-orange-500',     labelKey: 'course' },
+    enrollment: { icon: ClipboardList,  tone: 'from-blue-500 to-indigo-500',      labelKey: 'enrollment' },
+    grade:      { icon: Award,          tone: 'from-fuchsia-500 to-pink-500',     labelKey: 'grade' },
+    media:      { icon: ImageIcon,      tone: 'from-rose-500 to-pink-500',        labelKey: 'media' },
+    status:     { icon: ToggleRight,    tone: 'from-slate-500 to-zinc-500',       labelKey: 'status' },
+    settings:   { icon: SettingsIcon,   tone: 'from-violet-500 to-indigo-500',    labelKey: 'settings' },
+    deletion:   { icon: Trash2,         tone: 'from-red-500 to-rose-600',         labelKey: 'deletion' },
 };
 
 const ALL_KINDS: ActivityKind[] = ['student', 'teacher', 'course', 'enrollment', 'grade', 'media', 'status', 'settings', 'deletion'];
 
 export default function ActivityPage() {
+    const t = useTranslations('admin');
     const [items, setItems] = useState<ActivityItem[]>([]);
     const [loading, setLoading] = useState(true);
     const [filter, setFilter] = useState<ActivityKind | 'all'>('all');
@@ -43,14 +45,14 @@ export default function ActivityPage() {
 
     return (
         <>
-            <Topbar title="Activity" />
+            <Topbar title={t('activity.title')} />
             <main className="p-6 lg:p-8 max-w-5xl w-full mx-auto">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">
                     <div>
-                        <h2 className="text-2xl font-bold">Recent activity</h2>
+                        <h2 className="text-2xl font-bold">{t('activity.heading')}</h2>
                         <p className="text-sm text-ink-500 dark:text-ink-400 mt-1">
-                            What&apos;s happening across your institution
+                            {t('activity.subtitle')}
                         </p>
                     </div>
                     <button
@@ -59,20 +61,20 @@ export default function ActivityPage() {
                         className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 text-sm hover:bg-ink-50 dark:hover:bg-ink-800/60 disabled:opacity-50"
                     >
                         {loading ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
-                        Refresh
+                        {t('activity.refresh')}
                     </button>
                 </div>
 
                 {/* Filters */}
                 <div className="flex flex-wrap gap-2 mb-6">
-                    <FilterChip active={filter === 'all'} onClick={() => setFilter('all')}>All</FilterChip>
+                    <FilterChip active={filter === 'all'} onClick={() => setFilter('all')}>{t('activity.all')}</FilterChip>
                     {ALL_KINDS.map((k) => {
                         const meta = KIND_META[k];
                         const Icon = meta.icon;
                         return (
                             <FilterChip key={k} active={filter === k} onClick={() => setFilter(k)}>
                                 <Icon className="size-3.5" />
-                                {meta.label}
+                                {t(`activity.kinds.${meta.labelKey}`)}
                             </FilterChip>
                         );
                     })}
@@ -85,7 +87,7 @@ export default function ActivityPage() {
                             <Loader2 className="size-5 animate-spin" />
                         </div>
                     ) : filtered.length === 0 ? (
-                        <div className="p-10 text-center text-ink-500 text-sm">No activity yet.</div>
+                        <div className="p-10 text-center text-ink-500 text-sm">{t('activity.empty')}</div>
                     ) : (
                         <ul className="divide-y divide-ink-100 dark:divide-ink-800">
                             {filtered.map((it) => {

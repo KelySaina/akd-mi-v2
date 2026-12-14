@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Topbar, PrimaryButton } from '@/components/Topbar';
 import { DataTable, Badge } from '@/components/DataTable';
 import { Modal, TextInput, SelectInput, Button, FormSection, FormGrid, FormFull, TextAreaInput } from '@/components/ui';
@@ -24,6 +25,7 @@ type Course = {
 const EMPTY_FORM = { code: '', title: '', description: '', credits: 3, teacherId: '' };
 
 export default function CoursesPage() {
+  const t = useTranslations('admin');
   const [rows, setRows] = useState<Course[]>([]);
   const [teachers, setTeachers] = useState<TeacherInfo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -49,7 +51,7 @@ export default function CoursesPage() {
     } catch (e: any) {
       // Show in modal as a helper, not as a top-level error
       console.error('Failed to load teachers:', e);
-      setTeachersError(e?.message ?? 'Failed to load teachers');
+      setTeachersError(e?.message ?? t('courses.form.teacherLoadFailed'));
       setTeachers([]);
     }
     setLoading(false);
@@ -98,10 +100,10 @@ export default function CoursesPage() {
 
   async function remove(c: Course) {
     const ok = await dialog.confirm({
-      title: 'Delete course',
-      message: `Delete "${c.code} — ${c.title}"?\n\nThis will remove enrollments and attachments for this course. The files stay in the media library.`,
+      title: t('courses.deleteConfirm.title'),
+      message: t('courses.deleteConfirm.message', { code: c.code, title: c.title }),
       tone: 'danger',
-      confirmLabel: 'Delete course',
+      confirmLabel: t('courses.deleteConfirm.confirmLabel'),
     });
     if (!ok) return;
     setError(null);
@@ -112,13 +114,13 @@ export default function CoursesPage() {
   }
 
   const teacherOptions = [
-    { value: '', label: '— Unassigned —' },
-    ...teachers.map((t) => ({ value: t.id, label: `${t.user.name} (${t.user.email})` })),
+    { value: '', label: t('courses.form.teacherUnassigned') },
+    ...teachers.map((tc) => ({ value: tc.id, label: `${tc.user.name} (${tc.user.email})` })),
   ];
 
   return (
     <>
-      <Topbar title="Courses" action={<PrimaryButton onClick={openCreate}>New course</PrimaryButton>} />
+      <Topbar title={t('courses.title')} action={<PrimaryButton onClick={openCreate}>{t('courses.newCourse')}</PrimaryButton>} />
       <main className="p-6 lg:p-8 max-w-7xl w-full mx-auto">
         {error && <div className="mb-4 text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">{error}</div>}
 
@@ -127,7 +129,7 @@ export default function CoursesPage() {
             {[...Array(6)].map((_, i) => <div key={i} className="h-36 rounded-2xl shimmer" />)}
           </div>
         ) : rows.length === 0 ? (
-          <DataTable rows={[]} columns={[]} empty="No courses yet — create your first one." />
+          <DataTable rows={[]} columns={[]} empty={t('courses.empty')} />
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {rows.map((c) => (
@@ -136,18 +138,18 @@ export default function CoursesPage() {
                   <div className="size-10 rounded-xl bg-brand-100 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 grid place-items-center">
                     <BookOpen className="size-5" />
                   </div>
-                  <Badge tone={c.isActive ? 'success' : 'default'}>{c.isActive ? 'active' : 'archived'}</Badge>
+                  <Badge tone={c.isActive ? 'success' : 'default'}>{c.isActive ? t('courses.status.active') : t('courses.status.archived')}</Badge>
                 </div>
                 <div className="mt-3 text-xs uppercase tracking-wider text-ink-500 font-mono">{c.code}</div>
                 <h3 className="mt-1 font-semibold leading-tight">{c.title}</h3>
                 <p className="mt-2 text-sm text-ink-500 line-clamp-2 min-h-[2.5em]">
-                  {c.description ?? <span className="text-ink-400">No description.</span>}
+                  {c.description ?? <span className="text-ink-400">{t('courses.noDescription')}</span>}
                 </p>
                 <div className="mt-3 text-xs text-ink-500">
-                  Teacher: {c.teacher ? <span className="text-ink-700 dark:text-ink-200">{c.teacher.user.name}</span> : <span className="text-ink-400">— unassigned —</span>}
+                  {t('courses.teacherPrefix')} {c.teacher ? <span className="text-ink-700 dark:text-ink-200">{c.teacher.user.name}</span> : <span className="text-ink-400">{t('courses.unassigned')}</span>}
                 </div>
                 <div className="mt-3 pt-3 border-t border-ink-100 dark:border-ink-800 flex items-center justify-between text-xs text-ink-500">
-                  <span>{c.credits} {c.credits === 1 ? 'credit' : 'credits'}</span>
+                  <span>{t('courses.credits', { n: c.credits })}</span>
                   <span>{c.program?.name ?? '—'}</span>
                 </div>
                 <div className="mt-3 flex gap-2">
@@ -155,19 +157,19 @@ export default function CoursesPage() {
                     onClick={() => openEdit(c)}
                     className="flex-1 text-xs px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 hover:bg-ink-50 dark:hover:bg-ink-800 transition"
                   >
-                    Edit
+                    {t('courses.edit')}
                   </button>
                   <button
                     onClick={() => setAttaching(c)}
                     className="flex-1 inline-flex items-center justify-center gap-1 text-xs px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 hover:bg-ink-50 dark:hover:bg-ink-800 transition"
                   >
-                    <Paperclip className="size-3.5" /> Attachments
+                    <Paperclip className="size-3.5" /> {t('courses.attachments')}
                   </button>
                   <button
                     onClick={() => remove(c)}
                     className="inline-flex items-center justify-center gap-1 text-xs px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition"
-                    aria-label="Delete course"
-                    title="Delete course"
+                    aria-label={t('courses.deleteCourseLabel')}
+                    title={t('courses.deleteCourseLabel')}
                   >
                     <Trash2 className="size-3.5" />
                   </button>
@@ -181,45 +183,45 @@ export default function CoursesPage() {
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title={editing ? `Edit course · ${editing.code}` : 'Create a new course'}
+        title={editing ? t('courses.modal.editTitle', { code: editing.code }) : t('courses.modal.createTitle')}
         description={editing
-          ? 'Update the course details. Changes apply immediately to all current and future enrollments.'
-          : 'A course groups students around a syllabus and a teacher. You can add attachments and grade columns later.'}
+          ? t('courses.modal.editDescription')
+          : t('courses.modal.createDescription')}
         icon={<BookOpen className="size-5" />}
         intent="primary"
         size="xl"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="ghost" onClick={() => setOpen(false)}>{t('courses.cancel')}</Button>
             <Button onClick={() => (document.getElementById('course-form') as HTMLFormElement)?.requestSubmit()}>
-              <BookOpen className="size-4" /> {editing ? 'Save changes' : 'Create course'}
+              <BookOpen className="size-4" /> {editing ? t('courses.saveChanges') : t('courses.createCourse')}
             </Button>
           </>
         }
       >
         <form id="course-form" onSubmit={submit} className="space-y-6">
           <FormSection
-            title="Course identity"
-            description="Shown across catalogues, schedules and grade reports."
+            title={t('courses.form.identitySection.title')}
+            description={t('courses.form.identitySection.description')}
             required
           >
             <FormGrid cols={3}>
               <TextInput
-                label="Code"
+                label={t('courses.form.code')}
                 value={form.code}
                 onChange={(v) => setForm({ ...form, code: v })}
                 required
                 placeholder="CS-101"
-                hint="Short identifier (institution-wide)."
+                hint={t('courses.form.codeHint')}
                 maxLength={20}
               />
               <FormFull>
                 <TextInput
-                  label="Title"
+                  label={t('courses.form.titleLabel')}
                   value={form.title}
                   onChange={(v) => setForm({ ...form, title: v })}
                   required
-                  placeholder="Introduction to Computer Science"
+                  placeholder={t('courses.form.titlePlaceholder')}
                   maxLength={200}
                 />
               </FormFull>
@@ -227,42 +229,42 @@ export default function CoursesPage() {
           </FormSection>
 
           <FormSection
-            title="Academic configuration"
-            description="Weight and ownership of the course."
+            title={t('courses.form.academicSection.title')}
+            description={t('courses.form.academicSection.description')}
           >
             <FormGrid cols={2}>
               <TextInput
-                label="Credits"
+                label={t('courses.form.creditsLabel')}
                 type="number"
                 value={String(form.credits)}
                 onChange={(v) => setForm({ ...form, credits: Number(v) })}
-                hint="Number of credits awarded on completion."
+                hint={t('courses.form.creditsHint')}
               />
               <SelectInput
-                label="Teacher"
+                label={t('courses.form.teacherLabel')}
                 value={form.teacherId}
                 onChange={(v) => setForm({ ...form, teacherId: v })}
                 options={teacherOptions}
                 hint={
                   teachersError
-                    ? `Couldn’t load teachers: ${teachersError}`
+                    ? t('courses.form.teacherErrorHint', { error: teachersError })
                     : teachers.length === 0
-                      ? 'No teachers yet — create one from the Teachers page to assign here.'
-                      : `${teachers.length} teacher${teachers.length === 1 ? '' : 's'} available.`
+                      ? t('courses.form.teacherEmptyHint')
+                      : t('courses.form.teacherCountHint', { n: teachers.length })
                 }
               />
             </FormGrid>
           </FormSection>
 
           <FormSection
-            title="Description"
-            description="What this course is about. Shown to students before they enrol."
+            title={t('courses.form.descSection.title')}
+            description={t('courses.form.descSection.description')}
           >
             <TextAreaInput
-              label="Course description"
+              label={t('courses.form.descLabel')}
               value={form.description}
               onChange={(v) => setForm({ ...form, description: v })}
-              placeholder="Brief summary of objectives, prerequisites and assessment style."
+              placeholder={t('courses.form.descPlaceholder')}
               rows={4}
               maxLength={2000}
             />
@@ -273,12 +275,12 @@ export default function CoursesPage() {
       <Modal
         open={!!attaching}
         onClose={() => setAttaching(null)}
-        title={attaching ? `Attachments · ${attaching.code}` : 'Attachments'}
-        description="Pick syllabus, slides and supporting material from the institution media library, or upload new files."
+        title={attaching ? t('courses.attachModal.titleWithCode', { code: attaching.code }) : t('courses.attachModal.title')}
+        description={t('courses.attachModal.description')}
         icon={<Paperclip className="size-5" />}
         intent="info"
         size="2xl"
-        footer={<Button variant="ghost" onClick={() => setAttaching(null)}>Close</Button>}
+        footer={<Button variant="ghost" onClick={() => setAttaching(null)}>{t('courses.close')}</Button>}
       >
         {attaching && <CourseMediaManager courseId={attaching.id} />}
       </Modal>

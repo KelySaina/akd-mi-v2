@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { AlertTriangle, Info, CheckCircle2, XCircle, X } from 'lucide-react';
 
 // ─────────────────────────── types ───────────────────────────
@@ -108,6 +109,7 @@ export function DialogsProvider({ children }: { children: React.ReactNode }) {
 // ─────────────────────────── confirm dialog ───────────────────────────
 
 function ConfirmDialog({ req, onResolve }: { req: ConfirmReq; onResolve: (v: boolean) => void }) {
+    const t = useTranslations('portal.dialogs');
     const [typed, setTyped] = useState('');
     const inputRef = useRef<HTMLInputElement>(null);
     const variant = req.variant ?? 'primary';
@@ -133,14 +135,14 @@ function ConfirmDialog({ req, onResolve }: { req: ConfirmReq; onResolve: (v: boo
                 <div className="flex items-start gap-3">
                     <Icon className={`size-6 shrink-0 ${iconCls}`} />
                     <div className="min-w-0">
-                        <h2 className="font-semibold text-base">{req.title ?? 'Are you sure?'}</h2>
+                        <h2 className="font-semibold text-base">{req.title ?? t('confirmDefaultTitle')}</h2>
                         {req.message && <div className="text-sm muted mt-1">{req.message}</div>}
                     </div>
                 </div>
                 {requiresType && (
                     <label className="block">
                         <span className="block text-xs muted mb-1">
-                            Type <code className="px-1 rounded bg-black/5 dark:bg-white/10">{req.typeToConfirm}</code> to confirm
+                            {t.rich('typeToConfirm', { value: req.typeToConfirm ?? '', code: (chunks) => <code className="px-1 rounded bg-black/5 dark:bg-white/10">{chunks}</code> })}
                         </span>
                         <input
                             ref={inputRef}
@@ -153,14 +155,14 @@ function ConfirmDialog({ req, onResolve }: { req: ConfirmReq; onResolve: (v: boo
                 )}
                 <div className="flex items-center justify-end gap-2 pt-1">
                     <DialogButton variant="ghost" onClick={() => onResolve(false)}>
-                        {req.cancelText ?? 'Cancel'}
+                        {req.cancelText ?? t('cancelText')}
                     </DialogButton>
                     <DialogButton
                         variant={variant}
                         onClick={() => onResolve(true)}
                         disabled={!canConfirm}
                     >
-                        {req.confirmText ?? 'Confirm'}
+                        {req.confirmText ?? t('confirmText')}
                     </DialogButton>
                 </div>
             </div>
@@ -171,6 +173,7 @@ function ConfirmDialog({ req, onResolve }: { req: ConfirmReq; onResolve: (v: boo
 // ─────────────────────────── alert dialog ───────────────────────────
 
 function AlertDialog({ req, onResolve }: { req: AlertReq; onResolve: () => void }) {
+    const t = useTranslations('portal.dialogs');
     useEffect(() => {
         function onKey(e: KeyboardEvent) {
             if (e.key === 'Escape' || e.key === 'Enter') onResolve();
@@ -188,12 +191,12 @@ function AlertDialog({ req, onResolve }: { req: AlertReq; onResolve: () => void 
                 <div className="flex items-start gap-3">
                     <Icon className={`size-6 shrink-0 ${cls}`} />
                     <div className="min-w-0">
-                        <h2 className="font-semibold text-base">{req.title ?? 'Notice'}</h2>
+                        <h2 className="font-semibold text-base">{req.title ?? t('alertDefaultTitle')}</h2>
                         {req.message && <div className="text-sm muted mt-1 whitespace-pre-wrap">{req.message}</div>}
                     </div>
                 </div>
                 <div className="flex items-center justify-end pt-1">
-                    <DialogButton variant="primary" onClick={onResolve}>{req.okText ?? 'OK'}</DialogButton>
+                    <DialogButton variant="primary" onClick={onResolve}>{req.okText ?? t('okText')}</DialogButton>
                 </div>
             </div>
         </div>

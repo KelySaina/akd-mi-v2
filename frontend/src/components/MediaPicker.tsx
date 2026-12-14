@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Upload, Loader2, Search, Check, ImagePlus, Trash2, Copy, FileText, Film, Link as LinkIcon } from 'lucide-react';
 import { api, uploadFile } from '@/lib/api';
 import { Modal, Button } from '@/components/ui';
@@ -75,7 +76,7 @@ export function MediaPicker({
   multiple = false,
   defaultKind = 'gallery',
   accept = 'image/*',
-  title = 'Select media',
+  title,
 }: {
   open: boolean;
   onClose: () => void;
@@ -85,6 +86,8 @@ export function MediaPicker({
   accept?: string;
   title?: string;
 }) {
+  const t = useTranslations('shared');
+  const resolvedTitle = title ?? t('mediaPicker.selectDefaultTitle');
   const [items, setItems] = useState<MediaItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -146,12 +149,12 @@ export function MediaPicker({
     <Modal
       open={open}
       onClose={onClose}
-      title={title}
+      title={resolvedTitle}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="ghost" onClick={onClose}>{t('mediaPicker.cancel')}</Button>
           <Button onClick={confirm} disabled={selected.size === 0}>
-            <Check className="size-4" /> Use {selected.size > 1 ? `(${selected.size})` : 'selected'}
+            <Check className="size-4" /> {selected.size > 1 ? t('mediaPicker.useCount', { count: selected.size }) : t('mediaPicker.useSelected')}
           </Button>
         </>
       }
@@ -164,7 +167,7 @@ export function MediaPicker({
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search…"
+              placeholder={t('mediaPicker.searchPlaceholder')}
               className="bg-transparent outline-none text-sm flex-1 placeholder:text-ink-400"
             />
           </div>
@@ -173,7 +176,7 @@ export function MediaPicker({
             onChange={(e) => setKindFilter(e.target.value)}
             className="px-3 py-1.5 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-sm capitalize"
           >
-            <option value="all">All kinds</option>
+            <option value="all">{t('mediaPicker.allKinds')}</option>
             {MEDIA_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
           </select>
           <input
@@ -185,7 +188,7 @@ export function MediaPicker({
             onChange={(e) => onFiles(e.target.files)}
           />
           <Button onClick={() => fileInput.current?.click()} disabled={uploading}>
-            {uploading ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />} Upload
+            {uploading ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />} {t('mediaPicker.upload')}
           </Button>
         </div>
 
@@ -202,7 +205,7 @@ export function MediaPicker({
           ) : filtered.length === 0 ? (
             <div className="h-64 grid place-items-center text-ink-500 dark:text-ink-400 text-sm gap-3">
               <ImagePlus className="size-8 opacity-50" />
-              <div>Your library is empty. Upload a file to get started.</div>
+              <div>{t('mediaPicker.emptyLibrary')}</div>
             </div>
           ) : (
             <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
@@ -255,6 +258,7 @@ export function MediaPicker({
 export function MediaField({
   label, value, onChange, kindHint = 'gallery', hint,
 }: { label: string; value: string; onChange: (url: string) => void; kindHint?: string; hint?: string }) {
+  const t = useTranslations('shared');
   const [pickerOpen, setPickerOpen] = useState(false);
   return (
     <div>
@@ -270,15 +274,15 @@ export function MediaField({
           <input
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="https://… or pick from library"
+            placeholder={t('mediaPicker.urlOrPickPlaceholder')}
             className="w-full px-3 py-2 rounded-lg border border-ink-200 dark:border-ink-700 bg-white dark:bg-ink-800 text-ink-900 dark:text-ink-100 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 dark:focus:ring-brand-500/30"
           />
           <div className="mt-1 flex items-center gap-2">
             <button type="button" onClick={() => setPickerOpen(true)} className="text-xs text-brand-700 dark:text-brand-300 hover:underline inline-flex items-center gap-1">
-              <ImagePlus className="size-3" /> Choose from library
+              <ImagePlus className="size-3" /> {t('mediaPicker.chooseFromLibrary')}
             </button>
             {value && (
-              <button type="button" onClick={() => onChange('')} className="text-xs text-ink-500 hover:underline">Clear</button>
+              <button type="button" onClick={() => onChange('')} className="text-xs text-ink-500 hover:underline">{t('mediaPicker.clear')}</button>
             )}
             {hint && <span className="text-xs text-ink-500 dark:text-ink-400 ml-auto">{hint}</span>}
           </div>
@@ -288,7 +292,7 @@ export function MediaField({
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
         defaultKind={kindHint}
-        title={`Select ${label.toLowerCase()}`}
+        title={t('mediaPicker.selectFieldTitle', { label: label.toLowerCase() })}
         onSelect={(items) => { if (items[0]) onChange(items[0].url); }}
       />
     </div>
@@ -297,6 +301,7 @@ export function MediaField({
 
 /** Inline button that shows a copy-to-clipboard chip. */
 export function CopyUrlButton({ url }: { url: string }) {
+  const t = useTranslations('shared');
   const [done, setDone] = useState(false);
   return (
     <button
@@ -306,9 +311,9 @@ export function CopyUrlButton({ url }: { url: string }) {
         catch { /* ignore */ }
       }}
       className="inline-flex items-center gap-1 text-xs text-ink-600 dark:text-ink-300 hover:text-brand-700 dark:hover:text-brand-300"
-      title="Copy URL"
+      title={t('mediaPicker.copyUrl')}
     >
-      <Copy className="size-3" /> {done ? 'Copied' : 'Copy URL'}
+      <Copy className="size-3" /> {done ? t('mediaPicker.copied') : t('mediaPicker.copyUrl')}
     </button>
   );
 }

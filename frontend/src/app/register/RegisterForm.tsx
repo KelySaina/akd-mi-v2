@@ -1,6 +1,7 @@
 'use client';
 import { Suspense, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import {
     Mail, User, Phone, ArrowRight, Loader2,
     CheckCircle2, Sparkles, Heart, BookOpen, Compass, PartyPopper, Quote,
@@ -8,6 +9,7 @@ import {
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { templateBrand } from '@/lib/templateBrand';
+import { LocaleSwitcher } from '@/components/LocaleSwitcher';
 
 export function RegisterForm({ name, template }: { name: string; template: string }) {
     return (
@@ -17,14 +19,8 @@ export function RegisterForm({ name, template }: { name: string; template: strin
     );
 }
 
-const STORIES = [
-    { quote: "I walked in shy and left with a family. Best decision I ever made.", who: "Amina, class of 2024" },
-    { quote: "Professors actually know my name. That changes everything.",        who: "Léo, second year" },
-    { quote: "The community here pushed me to dream bigger.",                     who: "Priya, alumni" },
-    { quote: "From day one it felt like coming home.",                            who: "Marcus, first year" },
-];
-
 function RegisterInner({ name, template }: { name: string; template: string }) {
+    const t = useTranslations('auth');
     const [form, setForm] = useState({ name: '', email: '', phone: '' });
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
@@ -33,11 +29,12 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
 
     const brand = templateBrand(template);
     const BrandIcon = brand.icon;
+    const stories = t.raw('register.stories') as { quote: string; who: string }[];
 
     useEffect(() => {
-        const t = setInterval(() => setStory((s) => (s + 1) % STORIES.length), 5500);
-        return () => clearInterval(t);
-    }, []);
+        const timer = setInterval(() => setStory((s) => (s + 1) % stories.length), 5500);
+        return () => clearInterval(timer);
+    }, [stories.length]);
 
     async function onSubmit(e: React.FormEvent) {
         e.preventDefault();
@@ -53,9 +50,9 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
         } catch (err: any) {
             const msg = err?.message ?? '';
             if (msg.includes('EmailAlreadyRegistered') || /409/.test(msg)) {
-                setError('That email is already on file. Try signing in instead — or use a different address.');
+                setError(t('register.emailAlreadyRegistered'));
             } else {
-                setError(msg || 'Something went wrong. Please try again.');
+                setError(msg || t('register.genericError'));
             }
         } finally { setLoading(false); }
     }
@@ -70,22 +67,24 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
                             <PartyPopper className="size-9" />
                         </div>
                         <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
-                            <Sparkles className="size-3.5" /> You&apos;re almost in
+                            <Sparkles className="size-3.5" /> {t('register.done.badge')}
                         </div>
                         <h1 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
-                            Welcome to <span className="text-brand-700 dark:text-brand-300">{name}</span>.
+                            {t.rich('register.done.welcomeTitle', {
+                                name,
+                                styled: (chunks) => <span className="text-brand-700 dark:text-brand-300">{chunks}</span>,
+                            })}
                         </h1>
                         <p className="mt-4 text-ink-600 dark:text-ink-300 leading-relaxed">
-                            Your request is in good hands. An administrator will review it and
-                            send your sign-in details by email — usually within a day.
+                            {t('register.done.description')}
                         </p>
 
                         <div className="mt-8 rounded-2xl border border-ink-200 dark:border-ink-800 bg-white/70 dark:bg-ink-800/40 backdrop-blur p-5 text-left">
-                            <div className="text-xs font-semibold uppercase tracking-wider text-ink-500 mb-3">What happens next</div>
+                            <div className="text-xs font-semibold uppercase tracking-wider text-ink-500 mb-3">{t('register.done.whatHappensNext')}</div>
                             <ol className="space-y-3 text-sm">
-                                <Step n={1} title="Request received" sub="We&apos;ve got everything we need." done />
-                                <Step n={2} title="Administrator review" sub="A real person reads your request — no bots." />
-                                <Step n={3} title="Welcome email" sub="You&apos;ll get your student number and sign-in link." />
+                                <Step n={1} title={t('register.done.step1Title')} sub={t('register.done.step1Sub')} done />
+                                <Step n={2} title={t('register.done.step2Title')} sub={t('register.done.step2Sub')} />
+                                <Step n={3} title={t('register.done.step3Title')} sub={t('register.done.step3Sub')} />
                             </ol>
                         </div>
 
@@ -93,7 +92,7 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
                             href="/"
                             className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-grad-brand text-white font-semibold shadow-xl shadow-brand-500/30 hover:scale-[1.02] active:scale-[0.98] transition"
                         >
-                            Back to homepage <ArrowRight className="size-4" />
+                            {t('register.done.backToHomepage')} <ArrowRight className="size-4" />
                         </Link>
                     </div>
                 </div>
@@ -112,9 +111,12 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
                         </div>
                         <span className="truncate">{name}</span>
                     </Link>
-                    <Link href="/login" className="text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-brand-700 dark:hover:text-brand-300 inline-flex items-center gap-1">
-                        Already a student? <span className="text-brand-700 dark:text-brand-300 font-semibold">Sign in →</span>
-                    </Link>
+                    <div className="flex items-center gap-4">
+                        <Link href="/login" className="text-sm font-medium text-ink-600 dark:text-ink-300 hover:text-brand-700 dark:hover:text-brand-300 inline-flex items-center gap-1">
+                            {t('register.alreadyStudent')} <span className="text-brand-700 dark:text-brand-300 font-semibold">{t('register.signInLink')}</span>
+                        </Link>
+                        <LocaleSwitcher />
+                    </div>
                 </nav>
             </header>
 
@@ -123,23 +125,22 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
                 <HeroArt />
                 <div className="relative max-w-4xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-12 text-center">
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/70 dark:bg-white/5 backdrop-blur border border-ink-200/60 dark:border-white/10 text-xs font-semibold text-brand-700 dark:text-brand-300 shadow-sm">
-                        <Heart className="size-3.5 fill-current text-rose-500" /> Welcome home
+                        <Heart className="size-3.5 fill-current text-rose-500" /> {t('register.welcomeHomeBadge')}
                     </div>
                     <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.05]">
-                        Your seat at <span className="bg-grad-brand bg-clip-text text-transparent">{name}</span><br className="hidden sm:block" />
-                        <span className="text-ink-700 dark:text-ink-200">is waiting.</span>
+                        {t('register.heroSeatAt')} <span className="bg-grad-brand bg-clip-text text-transparent">{name}</span><br className="hidden sm:block" />
+                        <span className="text-ink-700 dark:text-ink-200">{t('register.heroIsWaiting')}</span>
                     </h1>
                     <p className="mt-5 max-w-2xl mx-auto text-lg text-ink-600 dark:text-ink-300 leading-relaxed">
-                        Tell us who you are. We&apos;ll take care of the rest — an admin will set up
-                        your student number and credentials, then send everything to your inbox.
+                        {t('register.heroSubtitle')}
                     </p>
 
                     <div className="mt-6 flex items-center justify-center gap-4 sm:gap-6 text-xs text-ink-500 dark:text-ink-400">
-                        <Quick icon={<ShieldCheck className="size-3.5" />} label="Reviewed by a person" />
+                        <Quick icon={<ShieldCheck className="size-3.5" />} label={t('register.reviewedByPerson')} />
                         <span className="size-1 rounded-full bg-ink-300 dark:bg-ink-700" />
-                        <Quick icon={<Send className="size-3.5" />} label="Reply within a day" />
+                        <Quick icon={<Send className="size-3.5" />} label={t('register.replyWithinDay')} />
                         <span className="hidden sm:inline size-1 rounded-full bg-ink-300 dark:bg-ink-700" />
-                        <Quick icon={<Sparkles className="size-3.5" />} label="60-second form" />
+                        <Quick icon={<Sparkles className="size-3.5" />} label={t('register.sixtySecondForm')} />
                     </div>
                 </div>
             </section>
@@ -159,23 +160,23 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
                                 <Users className="size-5" />
                             </div>
                             <div>
-                                <h2 className="text-xl sm:text-2xl font-bold tracking-tight">Let&apos;s get to know you</h2>
-                                <p className="text-sm text-ink-500 dark:text-ink-400">Just three things — that&apos;s all we need.</p>
+                                <h2 className="text-xl sm:text-2xl font-bold tracking-tight">{t('register.formTitle')}</h2>
+                                <p className="text-sm text-ink-500 dark:text-ink-400">{t('register.formSubtitle')}</p>
                             </div>
                         </div>
 
                         <div className="space-y-4">
-                            <Field label="Your name" icon={<User className="size-4" />}>
+                            <Field label={t('register.nameLabel')} icon={<User className="size-4" />}>
                                 <input
                                     type="text" required value={form.name}
                                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                                    placeholder="The name you go by"
+                                    placeholder={t('register.namePlaceholder')}
                                     autoComplete="name"
                                     className="w-full bg-transparent outline-none placeholder:text-ink-400"
                                 />
                             </Field>
 
-                            <Field label="Email" icon={<Mail className="size-4" />}>
+                            <Field label={t('register.emailLabel')} icon={<Mail className="size-4" />}>
                                 <input
                                     type="email" required value={form.email}
                                     onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -185,11 +186,11 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
                                 />
                             </Field>
 
-                            <Field label="Phone" hint="optional" icon={<Phone className="size-4" />}>
+                            <Field label={t('register.phoneLabel')} hint={t('register.phoneHint')} icon={<Phone className="size-4" />}>
                                 <input
                                     type="tel" value={form.phone}
                                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                                    placeholder="So we can reach you"
+                                    placeholder={t('register.phonePlaceholder')}
                                     autoComplete="tel"
                                     className="w-full bg-transparent outline-none placeholder:text-ink-400"
                                 />
@@ -207,15 +208,14 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
                             className="group mt-6 w-full inline-flex items-center justify-center gap-2 bg-grad-brand text-white font-semibold py-4 rounded-2xl shadow-xl shadow-brand-500/30 hover:shadow-brand-500/50 hover:scale-[1.01] active:scale-[0.99] transition disabled:opacity-60 disabled:hover:scale-100"
                         >
                             {loading ? (
-                                <><Loader2 className="size-4 animate-spin" /> Sending your request…</>
+                                <><Loader2 className="size-4 animate-spin" /> {t('register.sendingRequest')}</>
                             ) : (
-                                <>Take my seat <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></>
+                                <>{t('register.takeMySeat')} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" /></>
                             )}
                         </button>
 
                         <p className="text-[11px] text-ink-400 text-center mt-3">
-                            No password needed yet. Once an admin approves your request,
-                            we&apos;ll email you everything you need to sign in.
+                            {t('register.noPasswordNote')}
                         </p>
                     </div>
                 </form>
@@ -224,9 +224,9 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
             {/* STUDENT VOICES */}
             <section className="relative px-5 sm:px-8 pb-12">
                 <div className="max-w-4xl mx-auto grid sm:grid-cols-3 gap-4">
-                    <Pillar icon={<BookOpen className="size-5" />} label="Learn"  sub="with mentors who care" />
-                    <Pillar icon={<Heart className="size-5" />}    label="Belong" sub="from day one" />
-                    <Pillar icon={<Compass className="size-5" />}  label="Grow"   sub="beyond the classroom" />
+                    <Pillar icon={<BookOpen className="size-5" />} label={t('register.pillarLearn')}  sub={t('register.pillarLearnSub')} />
+                    <Pillar icon={<Heart className="size-5" />}    label={t('register.pillarBelong')} sub={t('register.pillarBelongSub')} />
+                    <Pillar icon={<Compass className="size-5" />}  label={t('register.pillarGrow')}   sub={t('register.pillarGrowSub')} />
                 </div>
             </section>
 
@@ -235,18 +235,18 @@ function RegisterInner({ name, template }: { name: string; template: string }) {
                     <div className="absolute inset-0 [background-image:radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.18),transparent_60%)] pointer-events-none" />
                     <Quote className="size-8 text-white/40" />
                     <blockquote className="mt-3 text-lg sm:text-xl font-medium leading-relaxed">
-                        &ldquo;{STORIES[story].quote}&rdquo;
+                        &ldquo;{stories[story].quote}&rdquo;
                     </blockquote>
-                    <figcaption className="mt-4 text-sm text-white/80">— {STORIES[story].who}</figcaption>
+                    <figcaption className="mt-4 text-sm text-white/80">— {stories[story].who}</figcaption>
                 </figure>
             </section>
 
             {/* FOOTER */}
             <footer className="relative px-5 sm:px-8 pb-10">
                 <div className="max-w-4xl mx-auto text-center text-sm text-ink-500 dark:text-ink-400">
-                    Made for students, by educators.{' '}
+                    {t('register.footerText')}{' '}
                     <Link href="/" className="text-brand-700 dark:text-brand-300 font-medium hover:underline">
-                        ← Back to {name}
+                        {t('register.backTo', { name })}
                     </Link>
                 </div>
             </footer>

@@ -1,5 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTranslations } from 'next-intl';
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';
 
 type Tone = 'info' | 'success' | 'warning' | 'danger';
@@ -69,6 +70,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
 }
 
 function DialogShell({ state, onClose }: { state: DialogState; onClose: (answer: boolean) => void }) {
+    const t = useTranslations('shared');
     const isConfirm = state.kind === 'confirm';
     const tone: Tone = state.tone ?? (isConfirm ? 'warning' : 'info');
     const styles = TONE_STYLES[tone];
@@ -93,12 +95,12 @@ function DialogShell({ state, onClose }: { state: DialogState; onClose: (answer:
     }, [onClose]);
 
     const okLabel = isConfirm
-        ? (state as ConfirmOptions).confirmLabel ?? (tone === 'danger' ? 'Delete' : 'Confirm')
-        : (state as AlertOptions).okLabel ?? 'OK';
-    const cancelLabel = isConfirm ? ((state as ConfirmOptions).cancelLabel ?? 'Cancel') : null;
+        ? (state as ConfirmOptions).confirmLabel ?? (tone === 'danger' ? t('dialogProvider.deleteLabelDefault') : t('dialogProvider.confirmLabelDefault'))
+        : (state as AlertOptions).okLabel ?? t('dialogProvider.okLabelDefault');
+    const cancelLabel = isConfirm ? ((state as ConfirmOptions).cancelLabel ?? t('dialogProvider.cancelLabelDefault')) : null;
     const defaultTitle = isConfirm
-        ? (tone === 'danger' ? 'Confirm deletion' : 'Are you sure?')
-        : 'Notice';
+        ? (tone === 'danger' ? t('dialogProvider.titleConfirmDanger') : t('dialogProvider.titleConfirmDefault'))
+        : t('dialogProvider.titleNotice');
 
     return (
         <div
@@ -112,7 +114,7 @@ function DialogShell({ state, onClose }: { state: DialogState; onClose: (answer:
                     type="button"
                     onClick={() => onClose(false)}
                     className="absolute top-3 right-3 size-8 grid place-items-center rounded-md text-ink-400 hover:text-ink-700 dark:hover:text-ink-200 hover:bg-ink-100 dark:hover:bg-ink-800 transition"
-                    aria-label="Close"
+                    aria-label={t('dialogProvider.close')}
                 >
                     <X className="size-4" />
                 </button>
